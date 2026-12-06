@@ -255,7 +255,7 @@ function Multiplayer({
   const [formError, setFormError] = useState("");
   const [copied, setCopied] = useState(false);
   const [noMatch, setNoMatch] = useState(false);
-  const [showServer, setShowServer] = useState(false);
+  const [showServer, setShowServer] = useState(() => !serverUrl.trim());
   const [restoring, setRestoring] = useState(true);
   const [, refresh] = useState(0);
   const launched = useRef(false);
@@ -1195,7 +1195,7 @@ function Multiplayer({
                     />
                     <small>
                       Advanced connection override for development or custom hosting.
-                      A deployed website connects to its public server automatically.
+                      Once a public server is configured, the website connects to it automatically. Without one, single-player remains available.
                     </small>
                   </div>
                 )}

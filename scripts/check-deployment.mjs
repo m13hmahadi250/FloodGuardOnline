@@ -20,7 +20,9 @@ export function validateDeploymentEnvironment(env) {
       urls.add(comparable); addresses.push(region.url.trim());
     }
   }
-  if (!addresses.length) throw new Error('Set VITE_MULTIPLAYER_URL to your secure public backend URL, or configure VITE_MULTIPLAYER_SERVERS in Vercel Environment Variables, then redeploy. See README.md.');
+  // A static single-player deployment must not depend on a running co-op host.
+  // Keep checking any supplied URL (including the invitation URL) below.
+  if (!addresses.length) console.warn('[Flood Guard] No public multiplayer backend configured. Building the website for single-player; set VITE_MULTIPLAYER_URL or VITE_MULTIPLAYER_SERVERS and redeploy to enable automatic online co-op connectivity. See README.md.');
   let publicApp;
   if (env.VITE_PUBLIC_APP_URL) {
     try { publicApp = new URL(env.VITE_PUBLIC_APP_URL); } catch { throw new Error('VITE_PUBLIC_APP_URL must be a valid public HTTPS website URL.'); }

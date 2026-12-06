@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — Vercel deployment hotfix
+
+- Allow Vercel builds with no multiplayer endpoint; continue rejecting malformed, private, placeholder and insecure configured endpoints.
+- Preserve missing-backend connection guidance and expose server settings when no endpoint is configured.
+- Update deployment instructions and regression cases for single-player-first deployment. No dependency, protocol, physics, graphics or asset change.
+- See [hotfix verification](docs/VERCEL_BUILD_HOTFIX.md) for the actual checks and limitations.
+
 ## 1.2.0 — Online cooperation and configurable production release — 6 December 2026
 
 Protocol is now `1.2.0`; deploy matching frontend and backend together. This continues all completed 1.1/1.1.1 work and original assets/missions.

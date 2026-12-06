@@ -73,6 +73,8 @@ export function savePreferences(
 export function connectionError(error: unknown): string {
   const e = error as { message?: string; code?: number };
   const text = e?.message || String(error || "Connection failed.");
+  // Preserve the configuration guidance instead of masking it as a network failure.
+  if (text.startsWith("Online co-op is not configured")) return text;
   if (
     /no rooms found|not found|not available|does not exist|expired|invalid room/i.test(
       text,

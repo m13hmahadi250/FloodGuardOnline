@@ -20,10 +20,18 @@ test('secure pages reject mixed content and credentials while normalizing equiva
   }
 });
 
-test('Vercel build requires a configured secure public backend; local source builds remain possible', () => {
+test('Vercel builds without a backend; supplied production endpoints must still be secure and public', () => {
   validateDeploymentEnvironment({});
+  for (const env of [
+    { VERCEL: '1' },
+    { VERCEL: '1', VITE_MULTIPLAYER_URL: '' },
+    { VERCEL: '1', VITE_MULTIPLAYER_URL: '  ', VITE_MULTIPLAYER_SERVERS: '  ' },
+    { VERCEL: '1', VITE_PUBLIC_APP_URL: 'https://floodguardbd.vercel.app' },
+  ]) assert.doesNotThrow(() => validateDeploymentEnvironment(env));
+  assert.throws(() => validateDeploymentEnvironment({ VERCEL: '1', VITE_PUBLIC_APP_URL: 'http://game.example.com' }));
   validateDeploymentEnvironment({ VERCEL: '1', VITE_MULTIPLAYER_URL: 'wss://crew.onrender.com' });
-  for (const address of ['', 'ws://crew.onrender.com', 'wss://localhost:2567', 'wss://10.0.0.2', 'wss://example.invalid']) {
+  validateDeploymentEnvironment({ VERCEL: '1', VITE_MULTIPLAYER_URL: 'https://crew.onrender.com' });
+  for (const address of ['not-a-url', 'ws://crew.onrender.com', 'wss://localhost:2567', 'wss://10.0.0.2', 'wss://example.invalid', 'wss://user:password@crew.onrender.com', 'wss://crew.onrender.com?token=secret']) {
     assert.throws(() => validateDeploymentEnvironment({ VERCEL: '1', VITE_MULTIPLAYER_URL: address }));
   }
   assert.throws(() => validateDeploymentEnvironment({ VERCEL: '1', VITE_MULTIPLAYER_URL: 'wss://game.example.com', VITE_PUBLIC_APP_URL: 'https://game.example.com' }));

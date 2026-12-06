@@ -21,7 +21,7 @@ Frontend values are public, embedded by Vite during build, and require a rebuild
 
 | Variable | Used by | Required / meaning |
 | --- | --- | --- |
-| `VITE_MULTIPLAYER_URL` | Frontend | Actual public `wss://` or `https://` backend; required on Vercel unless a regional directory is provided |
+| `VITE_MULTIPLAYER_URL` | Frontend | Actual public `wss://` or `https://` backend; optional for a single-player deployment, needed for automatic online co-op unless a regional directory is provided |
 | `VITE_MULTIPLAYER_SERVERS` | Frontend | Optional JSON array of up to 8 unique `{id,name,url}` regions; replaces the single-endpoint lobby selection |
 | `VITE_PUBLIC_APP_URL` | Frontend | Optional canonical HTTPS invitation URL; omit to follow the current website automatically |
 | `NODE_ENV` | Backend | `production` on hosting |
@@ -36,7 +36,7 @@ Frontend values are public, embedded by Vite during build, and require a rebuild
 
 Use `.env.production.example` and `.env.backend.example` as references for hosting dashboards. `.env.example` is local development configuration. Do not commit actual credentials or secret environment files; never put secrets in `VITE_` variables.
 
-A production Vercel build fails with an actionable message when public secure backend configuration is missing/invalid. A public static website without configuration does not silently use itself or localhost as a backend. HTTPS pages reject insecure `ws://` URLs. Local source builds still work for development.
+A production Vercel build warns when public backend configuration is missing and continues the single-player build. A supplied invalid or insecure backend URL/directory still fails with an actionable message. Leave the backend variables unset (do not enter placeholders) until a real backend exists. A public static website without configuration does not silently use itself or localhost as a backend. HTTPS pages reject insecure `ws://` URLs. Local source builds still work for development.
 
 ## Existing domain and future domain
 
@@ -100,7 +100,7 @@ Local simulated network tests are detailed in [docs/FINAL_VERIFICATION.md](docs/
 
 | Symptom | Action |
 | --- | --- |
-| Vercel build asks for backend | Deploy it, set real public `VITE_MULTIPLAYER_URL` or regional directory, then redeploy frontend |
+| Vercel build asks for backend | Use the 1.2.0 deployment hotfix. Omit both backend variables for single-player; for online co-op, deploy the backend, set a real public `VITE_MULTIPLAYER_URL` or regional directory and redeploy. Remove any invalid placeholder values. |
 | Health works but browser join fails | Confirm exact origin allowlist, including scheme/host; plain health probes do not carry browser Origin |
 | HTTP 429 or rejected upgrades | Review retry behavior, trusted proxy settings and admission limits |
 | Region unavailable | Check its health, matching protocol, origin permissions and actual assigned hostname |

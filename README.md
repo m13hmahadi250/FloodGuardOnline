@@ -1,6 +1,8 @@
 # Flood Guard — Online Co-op Final Production Source
 
-**Release 1.2.0 · Multiplayer protocol 1.2.0 · Node.js 24.x**
+**Release 1.2.0 — Vercel deployment hotfix · Multiplayer protocol 1.2.0 · Node.js 24.x**
+
+**Build fix:** Vercel can now build and serve the game before a multiplayer backend is configured. Single-player does not require the backend. Set a real secure backend endpoint later to enable automatic online co-op connections. Invalid or insecure configured endpoints still fail validation. See [hotfix verification](docs/VERCEL_BUILD_HOTFIX.md).
 
 This project continues the completed Flood Guard game: all six original single-player missions, the original vehicles, world and assets remain included. Online play uses a **server-authoritative 2–4-player rescue expedition**, with shared missions, exclusive vehicle controls, passengers, NPC/cargo interactions, flexible crew tasks, team chat/commands, live team map and reconnection.
 
@@ -10,7 +12,7 @@ The final ZIP includes frontend, backend, shared simulation, assets, dependency 
 
 1. Extract the project, open its folder in VS Code, and upload the extracted source to your GitHub repository yourself.
 2. Create the persistent backend using the supplied **Render Blueprint**. Set its allowed website origins and copy its real public URL.
-3. Connect your repository to your existing **Vercel** project, set the backend URL, and deploy. Players then open your website, create/join a room and play from their own internet connections.
+3. Connect your repository to your existing **Vercel** project and deploy. You may do this before step 2 for single-player. Once the backend is deployed, set its real URL and redeploy to enable online co-op from different internet connections.
 
 Players do **not** need the same Wi-Fi/LAN, a local server, port forwarding, a VPN, or a separate game installation after production services are deployed.
 
@@ -27,7 +29,7 @@ Players do **not** need the same Wi-Fi/LAN, a local server, port forwarding, a V
 
 ## 1. Extract and open in VS Code
 
-1. Extract `FloodGuard_Online_Coop_Final_Production.zip` completely.
+1. Extract the complete release ZIP (`FloodGuard_Online_Coop_Final_Production_Fixed.zip` for this hotfix). If updating an existing Git checkout, copy the extracted project contents over its working folder without deleting `.git` or local environment files. Review the changes, commit and push normally; do not initialize Git again.
 2. Open the extracted folder containing `package.json` in VS Code.
 3. Install **Node.js 24** with npm. For an optional local development check, open Terminal → New Terminal:
 
@@ -79,15 +81,15 @@ Use **Manual Deploy → Deploy latest commit** between play sessions when updati
 
 1. Open the existing Vercel project that owns your current game website. Under **Settings → Git**, connect the repository you uploaded.
 2. Root Directory: folder containing `package.json`. Framework: **Vite**. Node.js: **24.x**. `vercel.json` supplies install/build commands and output `dist`.
-3. In **Settings → Environment Variables → Production**, add:
+3. To enable online co-op, in **Settings → Environment Variables → Production**, add the following only after the backend is deployed. If you are deploying single-player first, omit both `VITE_MULTIPLAYER_URL` and `VITE_MULTIPLAYER_SERVERS`:
 
 ```dotenv
 VITE_MULTIPLAYER_URL=wss://YOUR-ACTUAL-BACKEND-HOST
 ```
 
 4. Replace that example with the real backend hostname. The frontend's own website URL, localhost and insecure `ws://` are unsuitable production endpoints. This public Vite variable is not a secret.
-5. Deploy/redeploy. Frontend environment variables are embedded during build, so changing them requires redeployment. The Vercel build rejects missing or insecure backend configuration.
-6. Open the deployed website and choose **Online co-op**. No source-code modification is required.
+5. Deploy/redeploy. Frontend environment variables are embedded during build, so changing them requires redeployment. Missing backend configuration now produces only an informational warning; any supplied malformed or insecure endpoint still fails validation. Remove any placeholder value rather than entering a fake endpoint.
+6. Open the deployed website. Single-player is independent of backend setup. Choose **Online co-op** after deploying the backend and configuring its real URL. No further source-code modification is required.
 
 For Preview deployments, configure the same frontend variables for Preview and add the preview's exact HTTPS origin to backend `ALLOWED_ORIGINS`. Wildcard origins are intentionally rejected.
 

@@ -2,7 +2,7 @@
   "project": "Flood Guard",
   "version": "1.2.0",
   "protocolVersion": "1.2.0",
-  "preparedAt": "2026-12-06T04:45:03.334186+06:00",
+  "preparedAt": "2026-12-06T13:34:52.414960+06:00",
   "archiveRoot": "FloodGuard_Online_Coop_Final_Production",
   "sourceOnly": true,
   "verification": "docs/FINAL_VERIFICATION.md",
@@ -41,8 +41,8 @@
     },
     {
       "path": ".env.production.example",
-      "bytes": 845,
-      "sha256": "1faeb2e0c9f0b4947561a6012e2afabe8ec45da2ab01082de9499299be031dc1"
+      "bytes": 984,
+      "sha256": "d2fd73148f304fa5cb5c2d90eb922b84fe50e5f610e55e5ce4d622a3e6bf36c9"
     },
     {
       "path": ".gitignore",
@@ -66,13 +66,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 18408,
-      "sha256": "8f1e03c39845fc9ea5740e97c3b6ca36d4997f085f041b3aa7d7c967c0c6354a"
+      "bytes": 18938,
+      "sha256": "997c7ec99dbbc2693ad73e34aa40a8eaf212f8c8647415afc4b8b6cc61ce0806"
     },
     {
       "path": "DEPLOYMENT_GUIDE.md",
-      "bytes": 11338,
-      "sha256": "b4a104269f8a61adc57771b75c2e888a778178a3bda0809faca7128b4b021012"
+      "bytes": 11712,
+      "sha256": "d0eb8dcf76c5bf1d34c64fd0f1770c589f91d952cdeea41dbb11136f3168135e"
     },
     {
       "path": "Dockerfile",
@@ -126,8 +126,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12683,
-      "sha256": "5b7071bd366ba08ba0ff5475e5fc285fd8e05e9114f08283f2d79b5eb543a9a4"
+      "bytes": 13806,
+      "sha256": "e1eeda516d4d9c6f596ed528a789216832f2077bb6388260d0a59b63e5bad5b1"
     },
     {
       "path": "START-COOP.bat",
@@ -253,6 +253,11 @@
       "path": "docs/VEHICLE_CHARACTER_UPGRADE.md",
       "bytes": 7473,
       "sha256": "45f5b5c1d1a4fb1fe6afe7a2513bb95fbe58c51e5f5421b2b675a7f9d6466886"
+    },
+    {
+      "path": "docs/VERCEL_BUILD_HOTFIX.md",
+      "bytes": 2889,
+      "sha256": "72e39af16ef88d068019b2a1b5746d95f465d4ecb4095b468a62945165209004"
     },
     {
       "path": "docs/after.jpg",
@@ -1196,8 +1201,8 @@
     },
     {
       "path": "scripts/check-deployment.mjs",
-      "bytes": 3103,
-      "sha256": "51c2bd412c2d53cfe05a09f9b5e68bae53243454aa34b889d1fd27b3c7e85ad2"
+      "bytes": 3317,
+      "sha256": "e8b648d56bbc8d1ec93a7f8a0fcf89976951bd83f5b5f1177258e45fa2d8c1ed"
     },
     {
       "path": "serve.mjs",
@@ -1346,8 +1351,8 @@
     },
     {
       "path": "src/components/Multiplayer.tsx",
-      "bytes": 48670,
-      "sha256": "9227abf7ecb41c8fef40d69218217f36d50935eeb7cf32ac39f195d060656763"
+      "bytes": 48748,
+      "sha256": "64da58aa085de683ed93d2c87e1309264bf5f6d9a7d633e0c2a9e539a54b6081"
     },
     {
       "path": "src/controller.ts",
@@ -1586,8 +1591,8 @@
     },
     {
       "path": "src/network/multiplayerClient.ts",
-      "bytes": 16877,
-      "sha256": "1e40d272e07d4536a8779930dbeb241c1ce519fc3405ea770be7e55a6d0d1c0b"
+      "bytes": 17032,
+      "sha256": "cec383ae72b61485278d935b2b02332389f95cf1bc214430bcc14d5dd96b91ce"
     },
     {
       "path": "src/network/multiplayerHUD.css",
@@ -1846,8 +1851,8 @@
     },
     {
       "path": "tests/serverAddress.test.ts",
-      "bytes": 4063,
-      "sha256": "875a601038951a161b79198699461aae65523eb00c216dad39c6dde88d9e3807"
+      "bytes": 4690,
+      "sha256": "d5804308d16422618c440e76cc694815f00c3b9a546ef2d228f0045bfbf6c6c7"
     },
     {
       "path": "tests/serverDirectory.test.ts",
@@ -1884,5 +1889,7 @@
       "bytes": 2568,
       "sha256": "e4e71ab7b3fed9385fc82e5c8b60dbea0bf00db8aca5ea850b72847e055ed9ae"
     }
-  ]
+  ],
+  "revision": "vercel-deployment-hotfix",
+  "hotfixVerification": "docs/VERCEL_BUILD_HOTFIX.md"
 }
