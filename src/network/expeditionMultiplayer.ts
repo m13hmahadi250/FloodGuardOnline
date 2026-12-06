@@ -5,7 +5,8 @@ import type {
   WorldSnapshot,
 } from "../../shared/gameTypes";
 import { ZERO_INPUT } from "../../shared/gameTypes";
-import { stepPlayer, stepVehicle } from "../../shared/vehiclePhysics";
+import { seatPosition, stepPlayer, stepVehicle } from "../../shared/vehiclePhysics";
+import { localPoint, worldPoint } from "../../shared/expeditionMap";
 import type { MultiplayerClient } from "./multiplayerClient";
 import {
   SnapshotBuffer,
@@ -18,6 +19,8 @@ export class ExpeditionMultiplayer {
   readonly history = new SnapshotBuffer<WorldSnapshot>(100, 40, { adaptive: true, minDelayMs: 70, maxDelayMs: 240, expectedIntervalMs: 50 });
   latest?: WorldSnapshot;
   view?: WorldSnapshot;
+  /** Smoothed render clock for waves/rotors only; never a mission timer. */
+  presentationTime = 0;
   private unsubscribe: () => void;
   private lastRound = -1;
   private lastStamp = "";
@@ -28,11 +31,14 @@ export class ExpeditionMultiplayer {
   private reconciliationError = 0;
   private replaySeconds = 0;
   private stale = false;
+  private controls: { at: number; input: GameInput }[] = [];
   private predicted?: VehicleState | PlayerGameState;
   private predictedId = "";
   private predictionTime = 0;
-  private rendered?: VehicleState | PlayerGameState;
-  private accumulator = 0;
+  private lastAdvanceAt = 0;
+  private lastSnapshotAt = 0;
+  private inputClockOffset?: number;
+  private correction = { x: 0, y: 0, z: 0, heading: 0 };
   private currentInput: GameInput = { ...ZERO_INPUT };
   private disconnected = false;
   private inputTimer: ReturnType<typeof setInterval>;
@@ -53,6 +59,7 @@ export class ExpeditionMultiplayer {
   }
 
   private transmit(now: number): void {
+    now = Math.max(this.lastAdvanceAt, now);
     if (
       !this.latest ||
       this.latest.done ||
@@ -61,11 +68,15 @@ export class ExpeditionMultiplayer {
       now + 1 < this.nextSend
     )
       return;
+    this.advancePrediction(now);
+    // Do not let animation frame / timer phase continuously move the send
+    // deadline. A late callback sends one current input, never a stale burst.
     this.nextSend = now + 1000 / 30;
     this.currentInput = {
       ...(this.inputSource?.() || this.currentInput),
       seq: ++this.seq,
     };
+    this.rememberControl(now);
     this.client.sendInput(this.currentInput);
     const duration = this.lastInputAt ? Math.max(1 / 120, Math.min(.1, (now - this.lastInputAt) / 1000)) : 1 / 30;
     this.lastInputAt = now;
@@ -80,23 +91,29 @@ export class ExpeditionMultiplayer {
     const stamp = `${world.round}:${world.elapsed}:${world.revision}`;
     if (stamp === this.lastStamp) return;
     this.lastStamp = stamp;
+    const now = Math.max(this.lastAdvanceAt, performance.now());
+    this.advancePrediction(now);
     this.latest = world;
+    this.lastSnapshotAt = now;
     if (this.lastRound !== world.round) {
       this.lastRound = world.round;
       this.history.clear();
       this.pending.length = 0;
-      this.predicted = this.rendered = undefined;
+      this.predicted = undefined;
       this.predictedId = "";
-      this.accumulator = 0;
+      this.controls.length = 0;
+      this.inputClockOffset = undefined;
+      this.correction = { x: 0, y: 0, z: 0, heading: 0 };
       this.lastInputAt = 0;
       this.reconciliationError = this.replaySeconds = 0;
     }
-    const now = performance.now();
     this.history.push(world, now, world.elapsed * 1000);
     const player = world.players[this.client.sessionId];
     if (!player) return;
     this.seq = Math.max(this.seq, player.ack || 0);
-    this.pending = this.pending.filter((p) => p.seq > player.ack && now - p.at < 1500);
+    // Retain the acknowledged entry as a clock anchor. Only retaining entries
+    // after ack loses the partially simulated duration of that same control.
+    this.pending = this.pending.filter((p) => p.seq >= player.ack && now - p.at < 1500);
     const own =
       player.vehicleId && player.seat === -1
         ? world.vehicles[player.vehicleId]
@@ -104,30 +121,94 @@ export class ExpeditionMultiplayer {
     const id =
       own && own.kind !== "crane" ? own.id : player.vehicleId ? "" : player.id;
     if (!id) {
-      this.predicted = this.rendered = undefined;
+      this.predicted = undefined;
       this.predictedId = "";
+      this.correction = { x: 0, y: 0, z: 0, heading: 0 };
       return;
     }
-    if (id !== this.predictedId) {
+    const switched = id !== this.predictedId;
+    if (switched) {
       this.pending.length = 0;
-      this.rendered = undefined;
+      this.controls.length = 0;
+      this.inputClockOffset = undefined;
+      this.correction = { x: 0, y: 0, z: 0, heading: 0 };
       this.predictedId = id;
     }
     // Only movement is predicted. Rescue, ownership, cargo, damage and checkpoints wait for the server.
     const previousPrediction = this.predicted;
     this.predicted = structuredClone(own || player);
     this.predictionTime = world.elapsed;
-    // A loss/stall must not replay seconds of obsolete movement or monopolize
-    // the main thread. Replay at most 500 ms of recent unacknowledged controls.
-    const replay: { input: GameInput; duration: number }[] = [];
-    let remaining = .5;
-    for (let i = this.pending.length - 1; i >= 0 && remaining > .00001; i--) {
-      const duration = Math.min(remaining, this.pending[i].duration);
-      replay.push({ input: this.pending[i].input, duration }); remaining -= duration;
+    const anchor = this.pending.find((p) => p.seq === player.ack);
+    const precise = anchor && Number.isFinite(player.ackSince);
+    if (precise) {
+      const observedOffset = anchor.at - player.ackSince! * 1000;
+      if (this.inputClockOffset === undefined || Math.abs(observedOffset - this.inputClockOffset) > 500)
+        this.inputClockOffset = observedOffset;
+      else {
+        // Arrival jitter must not move the prediction clock by a whole input
+        // packet on every acknowledgement. Slowly track path/clock drift,
+        // while genuine long interruptions reset the anchor above.
+        this.inputClockOffset += Math.max(-2, Math.min(2, (observedOffset - this.inputClockOffset) * .08));
+      }
     }
-    this.replaySeconds = .5 - remaining;
-    for (let i = replay.length - 1; i >= 0; i--) this.integrate(this.predicted, replay[i].input, replay[i].duration, world);
-    this.reconciliationError = previousPrediction ? Math.hypot(previousPrediction.x - this.predicted.x, previousPrediction.z - this.predicted.z) : 0;
+    const fallback = this.pending.filter((p) => p.seq > player.ack).reduce((sum, p) => sum + p.duration, 0);
+    // Map the authoritative acknowledgement back to the local control clock.
+    // Render delta is never added a second time after this replay. This also
+    // keeps 30/60/144 Hz clients on the same prediction timeline.
+    const from = Math.max(now - 500, Math.min(now, precise
+      ? world.elapsed * 1000 + this.inputClockOffset!
+      : now - Math.min(.5, fallback) * 1000));
+    this.replaySeconds = (now - from) / 1000;
+    let cursor = from;
+    let input = anchor?.input || this.controls[0]?.input || this.currentInput;
+    for (const control of this.controls) {
+      if (control.at <= from) { input = control.input; continue; }
+      if (control.at > now) break;
+      this.integrate(this.predicted, input, (control.at - cursor) / 1000, world);
+      cursor = control.at;
+      input = control.input;
+    }
+    this.integrate(this.predicted, input, (now - cursor) / 1000, world);
+    this.lastAdvanceAt = now;
+    this.reconciliationError = previousPrediction && !switched ? Math.hypot(previousPrediction.x - this.predicted.x, previousPrediction.y - this.predicted.y, previousPrediction.z - this.predicted.z) : 0;
+    if (previousPrediction && !switched && this.reconciliationError < 12) {
+      // Smooth only the correction, not the player's entire movement. A
+      // chasing-position lerp adds control lag and turns packet phase into a
+      // repeating acceleration/braking pulse even at constant speed.
+      this.correction.x += previousPrediction.x - this.predicted.x;
+      this.correction.y += previousPrediction.y - this.predicted.y;
+      this.correction.z += previousPrediction.z - this.predicted.z;
+      this.correction.heading += angleDelta(this.predicted.heading, previousPrediction.heading);
+      if (Math.hypot(this.correction.x, this.correction.y, this.correction.z) >= 12)
+        this.correction = { x: 0, y: 0, z: 0, heading: 0 };
+    } else this.correction = { x: 0, y: 0, z: 0, heading: 0 };
+  }
+
+  private rememberControl(now: number): void {
+    const last = this.controls[this.controls.length - 1]?.input;
+    if (!last || (Object.keys(this.currentInput) as (keyof GameInput)[])
+      .some((key) => key !== "seq" && last[key] !== this.currentInput[key]))
+      this.controls.push({ at: now, input: { ...this.currentInput } });
+    // Keep one entry before the retention boundary to know the held control.
+    while (this.controls.length > 1 && this.controls[1].at < now - 1500) this.controls.shift();
+    if (this.controls.length > 180) this.controls.splice(0, this.controls.length - 180);
+  }
+
+  private advancePrediction(now: number): void {
+    now = Math.max(this.lastAdvanceAt, now);
+    if (!this.predicted || !this.latest || this.latest.done || !this.client.connected || document.hidden) {
+      this.lastAdvanceAt = now;
+      return;
+    }
+    const seconds = Math.min(.25, Math.max(0, (now - this.lastAdvanceAt) / 1000));
+    this.lastAdvanceAt = now;
+    if (now - this.lastSnapshotAt > 500) return;
+    this.integrate(this.predicted, this.currentInput, seconds, this.latest);
+    const decay = Math.exp(-8 * seconds);
+    this.correction.x *= decay;
+    this.correction.y *= decay;
+    this.correction.z *= decay;
+    this.correction.heading *= decay;
   }
 
   private integrate(
@@ -141,7 +222,7 @@ export class ExpeditionMultiplayer {
     // Only this shallow context's elapsed is changed; authority is immutable.
     const context = { ...world, elapsed: this.predictionTime };
     for (
-      let remaining = Math.min(dt, 0.1);
+      let remaining = Math.min(dt, 0.5);
       remaining > 0.00001;
       remaining -= 1 / 120
     ) {
@@ -159,18 +240,28 @@ export class ExpeditionMultiplayer {
     raw: Omit<GameInput, "seq">,
   ): WorldSnapshot | undefined {
     if (!this.latest) return;
+    // requestAnimationFrame's timestamp can precede a network callback that
+    // ran earlier in the same browser frame. Never integrate that time twice.
+    now = Math.max(this.lastAdvanceAt, now);
     const connected = this.client.connected && !document.hidden;
+    this.advancePrediction(now);
     this.currentInput = { ...(connected ? raw : ZERO_INPUT), seq: this.seq };
+    this.rememberControl(now);
     if (connected) this.transmit(now);
     if (!connected && !this.disconnected) {
       this.client.sendInput({ ...ZERO_INPUT, seq: ++this.seq });
       this.pending.length = 0;
-      this.predicted = this.rendered = undefined;
+      this.predicted = undefined;
+      this.controls.length = 0;
+      this.correction = { x: 0, y: 0, z: 0, heading: 0 };
     }
     this.disconnected = !connected;
     const sample = this.history.sample(now);
     this.stale = !!sample?.stale;
     const base = this.latest;
+    this.presentationTime = sample
+      ? sample.a.elapsed + (sample.b.elapsed - sample.a.elapsed) * sample.alpha
+      : base.elapsed;
     const vehicles: WorldSnapshot["vehicles"] = {},
       players: WorldSnapshot["players"] = {};
     for (const [id, target] of Object.entries(base.vehicles)) {
@@ -213,47 +304,46 @@ export class ExpeditionMultiplayer {
       players[id].hold = target.hold;
     }
     if (this.predicted && connected && !base.done && !sample?.stale) {
-      this.integrate(this.predicted, this.currentInput, dt, base);
-      if (
-        !this.rendered ||
-        Math.hypot(
-          this.rendered.x - this.predicted.x,
-          this.rendered.z - this.predicted.z,
-        ) > 12
-      ) {
-        this.rendered = { ...this.predicted };
-      } else {
-        const weight = 1 - Math.exp(-22 * dt);
-        this.rendered.x += (this.predicted.x - this.rendered.x) * weight;
-        this.rendered.y += (this.predicted.y - this.rendered.y) * weight;
-        this.rendered.z += (this.predicted.z - this.rendered.z) * weight;
-        this.rendered.heading +=
-          angleDelta(this.rendered.heading, this.predicted.heading) * weight;
-      }
+      const pose = {
+        x: this.predicted.x + this.correction.x,
+        y: this.predicted.y + this.correction.y,
+        z: this.predicted.z + this.correction.z,
+        heading: this.predicted.heading + this.correction.heading,
+      };
       if ("kind" in this.predicted) {
         const key = this.predicted.id;
         vehicles[key] = {
           ...this.predicted,
-          x: this.rendered.x,
-          y: this.rendered.y,
-          z: this.rendered.z,
-          heading: this.rendered.heading,
+          ...pose,
         };
-        const me = players[this.client.sessionId];
-        if (me) {
-          me.x = vehicles[key].x;
-          me.y = vehicles[key].y;
-          me.z = vehicles[key].z;
-        }
       } else
         players[this.client.sessionId] = {
           ...this.predicted,
-          x: this.rendered.x,
-          y: this.rendered.y,
-          z: this.rendered.z,
-          heading: this.rendered.heading,
+          ...pose,
           target: base.players[this.client.sessionId]?.target,
         };
+    }
+    // A carrier, its load and occupants must use one presentation transform.
+    // Interpolating a truck/boat/passenger independently from the predicted
+    // ferry made the models slide against their deck between state patches.
+    for (let pass = 0; pass < 2; pass++) for (const [id, target] of Object.entries(base.vehicles)) {
+      const parent = vehicles[target.parentId], sourceParent = base.vehicles[target.parentId];
+      if (!parent || !sourceParent || target.id === parent.id) continue;
+      const local = localPoint(sourceParent, target.x, target.y, target.z);
+      Object.assign(vehicles[id], worldPoint(parent, local.x, local.y, local.z), {
+        heading: parent.heading + angleDelta(sourceParent.heading, target.heading),
+      });
+    }
+    for (const [id, player] of Object.entries(players)) {
+      const vehicle = vehicles[player.vehicleId];
+      if (vehicle) {
+        Object.assign(player, seatPosition(vehicle, player.seat));
+        player.heading = vehicle.heading;
+      } else if (id === this.client.sessionId && player.supportId === "ferry" && this.predicted) {
+        const ferry = vehicles.ferry, source = base.vehicles.ferry;
+        const local = localPoint(source, player.x, player.y, player.z);
+        Object.assign(player, worldPoint(ferry, local.x, local.y, local.z));
+      }
     }
     const items: WorldSnapshot["items"] = {};
     for (const [id, target] of Object.entries(base.items)) {
@@ -263,6 +353,15 @@ export class ExpeditionMultiplayer {
       // Static/attached cargo needs current authoritative parent/location, not
       // independent presentation work. Moving free/hook cargo remains smooth.
       items[id] = stable && !target.parentId ? interpolateCurrentPose(a, b, target, sample?.alpha ?? 1) : { ...target };
+    }
+    for (let pass = 0; pass < 2; pass++) for (const [id, target] of Object.entries(base.items)) {
+      const parent = vehicles[target.parentId] || items[target.parentId];
+      const sourceParent = base.vehicles[target.parentId] || base.items[target.parentId];
+      if (!parent || !sourceParent || id === target.parentId) continue;
+      const local = localPoint(sourceParent, target.x, target.y, target.z);
+      Object.assign(items[id], worldPoint(parent, local.x, local.y, local.z), {
+        heading: parent.heading + angleDelta(sourceParent.heading, target.heading),
+      });
     }
     const crane = { ...base.crane };
     if (sample && sample.a.crane.liftId === sample.b.crane.liftId && sample.b.crane.liftId === base.crane.liftId) {
@@ -281,8 +380,10 @@ export class ExpeditionMultiplayer {
   }
 
   get diagnostics() {
-    return { ...this.history.statistics, unacknowledgedInputs: this.pending.length, replaySeconds: this.replaySeconds,
-      reconciliationErrorM: this.reconciliationError, stale: this.stale };
+    const ack = this.latest?.players[this.client.sessionId]?.ack ?? -1;
+    return { ...this.history.statistics, unacknowledgedInputs: this.pending.filter((input) => input.seq > ack).length, replaySeconds: this.replaySeconds,
+      reconciliationErrorM: this.reconciliationError, correctionOffsetM: Math.hypot(this.correction.x, this.correction.z),
+      snapshotAgeMs: Math.max(0, performance.now() - this.lastSnapshotAt), stale: this.stale };
   }
 
   /** Teammates share the existing moving minimap projection. */
@@ -313,5 +414,6 @@ export class ExpeditionMultiplayer {
     this.unsubscribe();
     this.history.clear();
     this.pending.length = 0;
+    this.controls.length = 0;
   }
 }

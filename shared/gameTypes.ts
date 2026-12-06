@@ -37,6 +37,8 @@ export interface PlayerGameState {
   seat: number;
   connected: boolean;
   ack: number;
+  /** Server simulation time when the acknowledged control first took effect. */
+  ackSince?: number;
   hold: number;
   interaction: string;
   animation: string;

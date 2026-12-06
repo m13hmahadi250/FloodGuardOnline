@@ -60,15 +60,23 @@ export function normalizeGraphics(value:unknown, fallback:GraphicsOptions=qualit
 }
 
 /** Runtime budgets never overwrite saved preferences or enter the simulation. */
-export function adaptiveGraphics(options:GraphicsOptions, tier:number):GraphicsOptions {
+export function adaptiveGraphics(options:GraphicsOptions, tier:number, nativePixelRatio?:number):GraphicsOptions {
   const level=options.adaptive&&Number.isFinite(tier)?Math.max(0,Math.min(4,Math.floor(tier))):0;
   const result={...options};
-  result.pixelRatio=Math.max(.5,options.pixelRatio*[1,.9,.8,.72,.65][level]);
-  if(level>=1)result.depthOfField=false;
-  if(level>=2)result.ambientOcclusion=false;
-  if(level>=3){
-    result.reflections=false;
+  // Remove additional scene/post passes before making the entire image blurry.
+  // A manually selected low scale remains supported; Auto does not silently
+  // push an otherwise readable view below 0.75 CSS pixels per display pixel.
+  const actualScale=nativePixelRatio!==undefined&&Number.isFinite(nativePixelRatio)&&nativePixelRatio>0
+    ?Math.min(options.pixelRatio,nativePixelRatio):options.pixelRatio;
+  const floor=Math.min(actualScale,.75);
+  if(level>0)result.pixelRatio=Math.max(floor,actualScale*[1,1,.95,.85,.75][level]);
+  if(level>=1){
+    result.depthOfField=false;result.ambientOcclusion=false;result.bloom=false;
     result.shadowSize=Math.min(options.shadowSize,1024);
+  }
+  if(level>=2)result.reflections=false;
+  if(level>=3){
+    result.shadowSize=512;
     result.particles=options.particles*.7;
     result.vegetation=Math.max(.2,options.vegetation*.85);
   }
@@ -92,10 +100,11 @@ export function adaptiveGraphics(options:GraphicsOptions, tier:number):GraphicsO
 export class AdaptiveGraphicsBudget {
   tier=0;
   private seconds=0;private frames=0;private cpu=0;private gpu=0;private gpuFrames=0;
+  private slowFrames=0;private busyFrames=0;
   private healthySeconds=0;private warmup=2;private stallGrace=0;
   reset(){this.tier=0;this.resetTiming();}
   resetTiming(){this.clearWindow();this.healthySeconds=0;this.warmup=2;this.stallGrace=0;}
-  private clearWindow(){this.seconds=0;this.frames=0;this.cpu=0;this.gpu=0;this.gpuFrames=0;}
+  private clearWindow(){this.seconds=0;this.frames=0;this.cpu=0;this.gpu=0;this.gpuFrames=0;this.slowFrames=0;this.busyFrames=0;}
   sample(options:GraphicsOptions,intervalMs:number,workMs:number,gpuMs:number|null):boolean {
     if(!options.adaptive)return false;
     if(!Number.isFinite(intervalMs)||intervalMs<=0||!Number.isFinite(workMs)||workMs<0){this.resetTiming();return false;}
@@ -108,14 +117,19 @@ export class AdaptiveGraphicsBudget {
       intervalMs=1000;workMs=Math.min(workMs,1000);
     }else this.stallGrace=Math.max(0,this.stallGrace-intervalMs/1000);
     if(this.warmup>0){this.warmup-=intervalMs/1000;return false;}
+    const budget=1000/Math.min(60,options.frameLimit||60);
     this.seconds+=intervalMs/1000;this.frames++;this.cpu+=workMs;
+    if(intervalMs>budget*1.2)this.slowFrames++;
+    if(workMs>budget*.92)this.busyFrames++;
     if(gpuMs!==null&&Number.isFinite(gpuMs)&&gpuMs>=0){this.gpu+=gpuMs;this.gpuFrames++;}
     if(this.seconds<2||(this.frames<12&&this.stallGrace===0))return false;
-    const budget=1000/Math.min(60,options.frameLimit||60);
     const interval=this.seconds*1000/this.frames,cpu=this.cpu/this.frames;
     const gpu=this.gpuFrames?this.gpu/this.gpuFrames:null,seconds=this.seconds;
+    const sustainedSlow=this.slowFrames/this.frames>=.4,sustainedWork=this.busyFrames/this.frames>=.4;
     this.clearWindow();
-    const overloaded=interval>budget*1.2||cpu>budget*.92||(gpu!==null&&gpu>budget*.95);
+    // A rare network/asset/main-thread stall must not cause four successive
+    // drops in image quality. Reducing resolution cannot repair those stalls.
+    const overloaded=interval>budget*1.2&&sustainedSlow||cpu>budget*.92&&sustainedWork||(gpu!==null&&gpu>budget*.95);
     if(overloaded){
       this.healthySeconds=0;
       if(this.tier<4){this.tier++;return true;}

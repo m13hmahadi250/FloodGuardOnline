@@ -3761,8 +3761,12 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
   const pauseCard = document.createElement('section');
   pauseCard.id = 'pauseCard';
   pauseCard.hidden = true;
+  pauseCard.setAttribute('role','dialog');
+  pauseCard.setAttribute('aria-modal','true');
+  pauseCard.setAttribute('aria-label','Expedition pause menu');
+  pauseCard.dataset.gameMenu='true';
   pauseCard.innerHTML =
-    '<small>RIVER ATLAS OF BANGLADESH</small><h2>Pause</h2><p></p><button>▶　Resume</button><button id="pauseControls">Controls</button><button id="retryCheckpoint">Restart checkpoint</button><button id="atlasMenu">Main menu</button>';
+    '<small>RIVER ATLAS OF BANGLADESH</small><h2>Pause</h2><p></p><button>▶　Resume</button><button id="pauseControls">Controls</button><button id="pauseGraphics">Graphics &amp; performance</button><button id="retryCheckpoint">Restart checkpoint</button><button id="atlasMenu">Main menu</button>';
   el('op').append(pauseCard);
   const keys = new Set<string>();
   let touchMode = matchMedia('(pointer: coarse)').matches;
@@ -3846,6 +3850,8 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
   let finger: {id:number,x:number,y:number}|undefined;
   const touchCanvas = renderer.domElement;
   touchCanvas.style.touchAction='none';
+  touchCanvas.tabIndex=0;
+  touchCanvas.setAttribute('aria-label','Flood Guard game view');
   touchCanvas.addEventListener('pointerdown', e => {
     if(e.pointerType==='touch' && started && !paused && !done) { touchCanvas.setPointerCapture(e.pointerId); finger={id:e.pointerId,x:e.clientX,y:e.clientY}; }
   });
@@ -3872,27 +3878,46 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
       elapsed+=45;lastBow=NaN;snapCam=true;saveCkpt();pause();return;
     }
   };
+  // Some browsers consume Escape to release pointer lock before dispatching
+  // the key event. Do not interpret that same gesture as an immediate resume.
+  let pointerUnlockPauseAt = -Infinity;
   const pause = () => {
     if (done || !started) return;
     paused = !paused;
     if(paused)tow.hidden=!!multiplayer || ctl!=='boat' || !!practice;
-    if (paused) {clearTouch(); throttleWater=0; pad.feedback.stop(); voice.stop();}else replayCaption();
+    if (paused) {
+      clearTouch(); throttleWater=0; padInteract=false; pad.feedback.stop(); voice.stop();
+      if(coopHUD)coopHUD.interacting=false;
+    }else replayCaption();
     audio?.active(!muted && !paused);
     if (paused) document.exitPointerLock?.();
     keys.clear();
     hold = 0;
     pauseCard.hidden = !paused;
+    op.classList.toggle('local-paused',paused);
+    if(coopHUD)coopHUD.root.inert=paused;
     if(paused) {
       (el('retryCheckpoint') as HTMLButtonElement).disabled = !!multiplayer || !loadSaved();
       pauseCard.querySelector('button')!.focus();
-    }
+    } else renderer.domElement.focus({preventScroll:true});
     pauseCard.querySelector('p')!.textContent = level.name + (multiplayer ? ' · Your controls are paused; the shared expedition continues.' : '');
     el('pause').innerText = paused ? 'Resume' : 'Pause';
   };
   pauseCard.querySelector('button')!.onclick = pause;
+  // Keep keyboard navigation inside the visible menu without swallowing
+  // Escape/P. The gameplay handler below owns those shortcuts even on buttons.
+  pauseCard.addEventListener('keydown',event=>{
+    if(event.key!=='Tab')return;
+    const controls=Array.from(pauseCard.querySelectorAll<HTMLElement>('button:not(:disabled),input,summary'))
+      .filter(node=>node.getClientRects().length&&!node.closest('[hidden]'));
+    const first=controls[0],last=controls[controls.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+  });
   el('pauseControls').onclick = () => {
     guideBtn.click();
   };
+  el('pauseGraphics').onclick = () => displayPanel.toggle(true);
   function reloadMission(resume:boolean){
     if(multiplayer){ location.href=location.pathname+'#multiplayer';location.reload();return; }
     const url=new URL(location.pathname+'?campaign='+mission+(resume?'&continue=1':'')+'#relief',location.href);
@@ -3919,7 +3944,7 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     last=lastInput=performance.now();adaptiveBudget.resetTiming();
     resize();scheduleFrame();
   });
-  el('exit').onclick = () => location.assign(location.pathname);
+  el('exit').onclick = leaveExpedition;
   const homeOf = new Map<string, { parent: T.Object3D; pos: T.Vector3; rot: T.Euler; scale: T.Vector3 }>();
   const rememberHome = (it: Item) =>
     homeOf.set(it.id, {
@@ -3947,12 +3972,22 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     cr.block = '';
   }
   window.onkeydown = (e) => {
-    if(isGameMenuFocus(e.target)||coopHUD?.blocksGameplayInput)return;
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
-    if (e.code === 'KeyP' && !e.repeat) {
+    if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat) {
+      if(e.defaultPrevented||coopHUD?.blocksGameplayInput)return;
+      if(!settings.hidden){
+        if(e.code==='Escape'){e.preventDefault();displayPanel.toggle(false);el('quality').focus();}
+        return;
+      }
+      // P is text while typing; Escape always remains a way out of gameplay.
+      if(e.code==='KeyP' && e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable="true"]'))return;
+      e.preventDefault();
+      if(e.code==='Escape'&&paused&&performance.now()-pointerUnlockPauseAt<200)return;
       pause();
-      if (!paused && started && !done) lock();
+      if (e.code==='KeyP' && !paused && started && !done) lock();
+      return;
     }
+    if(isGameMenuFocus(e.target)||coopHUD?.blocksGameplayInput||!settings.hidden)return;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     if (paused) return;
     if (e.code === 'KeyL' && !e.repeat && atmo) setLook(atmo.look === 'day' ? 'dusk' : 'day');
     if (e.code === 'KeyM' && !e.repeat) el('sound').click();
@@ -4036,7 +4071,7 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
                 : []),
               ...(multiplayer ? [[g?'X':'V / F','Take controls / exit'],[g?'D-pad ↑':'G','Ride as passenger']] : [[g ? 'X' : crane ? 'Q' : 'L', crane ? 'Leave crane' : 'Day / dusk']]),
               [g ? 'Y' : crane ? 'C' : 'H', crane ? 'Change crane angle' : 'Toggle guide'],
-              [g ? 'Start' : 'P', 'Pause / resume'],
+              [g ? 'Start' : 'Esc / P', 'Pause / resume'],
             ];
     html(
       'keys',
@@ -4087,7 +4122,9 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     pitch = T.MathUtils.clamp(pitch + pad.lookY * dt * 1.65, -0.28, 1.2);
   }
   document.onpointerlockchange = () => {
-    if (!document.pointerLockElement && started && !paused && !done&&!coopHUD?.blocksGameplayInput) pause();
+    if (!document.pointerLockElement && started && !paused && !done&&!coopHUD?.blocksGameplayInput&&settings.hidden) {
+      pointerUnlockPauseAt=performance.now();pause();
+    }
   };
   window.onkeyup = (e) => keys.delete(e.code);
   window.onblur = () => {
@@ -4122,7 +4159,7 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     displayPanel.setRuntimeQuality(adaptiveBudget.tier,ratio);
   }
   function applyRenderBudget(){
-    effectiveGraphics=adaptiveGraphics(graphics,adaptiveBudget.tier);
+    effectiveGraphics=adaptiveGraphics(graphics,adaptiveBudget.tier,devicePixelRatio||1);
     low=effectiveGraphics.detail==='Low';
     landscape.setDetail(low||effectiveGraphics.vegetation<.4);
     environmentVisual.setQuality(effectiveGraphics.detail);
@@ -4140,14 +4177,14 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     el('quality').textContent='Graphics: '+graphics.preset;
   }
   el('quality').onclick=()=>{audio?.uiCue('tap');displayPanel.toggle();};
-  settings.querySelector('button')!.onclick=()=>{displayPanel.toggle(false);el('quality').focus();};
+  settings.querySelector('button')!.onclick=()=>{displayPanel.toggle(false);(paused?el('pauseGraphics'):el('quality')).focus();};
   window.onresize=resize;window.visualViewport?.addEventListener('resize',resize);applyDisplay();
   window.addEventListener('pagehide',disposePresentation,{once:true});
   // BFCache restores a document whose GPU/audio/network resources were released on pagehide.
   window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
   if(new URLSearchParams(location.search).has('debug'))(window as any).__floodGraphics={
-    get:()=>({...presentation.measure(),quality:{...graphics},effectiveQuality:{...effectiveGraphics},adaptiveTier:adaptiveBudget.tier,weather:{...environmentSample},assetFailures:[...assetStatus.failed],capabilities:{...presentation.capabilities}}),
-    resetMeasurements:()=>presentation.resetMeasurements(),
+    get:()=>({...presentation.measure(),quality:{...graphics},effectiveQuality:{...effectiveGraphics},adaptiveTier:adaptiveBudget.tier,reflection:water.reflectionStats,weather:{...environmentSample},assetFailures:[...assetStatus.failed],capabilities:{...presentation.capabilities}}),
+    resetMeasurements:()=>{presentation.resetMeasurements();water.resetReflectionStats();},
   };
   setupVillagers();
   if (!multiplayer) showBriefing();
@@ -4164,7 +4201,7 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     void t;
   }
   const keysDefault =
-    'W/S throttle · A/D steer · Space brake · hold E interact · crane: W/S hoist, A/D trolley, E hook, Q leave, R restart · L day/dusk · P pause';
+    'W/S throttle · A/D steer · Space brake · hold E interact · crane: W/S hoist, A/D trolley, E hook, Q leave, R restart · L day/dusk · Esc / P pause';
   el('keys').textContent = keysDefault;
 
   // ================================================================= HUD, minimap, simulation
@@ -4963,13 +5000,14 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
   // debug-only free camera used by the screenshot tests (never set during normal play)
   let dbgCam: { p: [number, number, number]; l: [number, number, number] } | null = null;
   const revCam = new T.PerspectiveCamera(72, 16 / 9, 0.2, 260);
+  revCam.userData.skipPlanarReflection=true;
   let snapCam = true;
   let last = performance.now(),lastInput=last,frameHandle=0;
   camera.position.set(roadX(startZ), 8, startZ + 12);
   // The online adapter owns no mission decisions. It projects server facts into the existing models.
   const liveGamepad=new LiveGamepad();
   const onlineInput=()=>{
-    const controlsPaused=paused||!!coopHUD?.blocksGameplayInput||isGameMenuFocus();
+    const controlsPaused=paused||!settings.hidden||!!coopHUD?.blocksGameplayInput||isGameMenuFocus();
     const controller=pad.active?liveGamepad.sample():undefined;
     const selected=multiplayer?.world?.players[multiplayer.sessionId]?.vehicleId||'';
     const crane=selected==='crane',flying=selected==='heli',walking=!selected||crane;
@@ -5009,6 +5047,8 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
       S.aboard=[];S.sheltered=[];S.seat=[null,null,null,null];
       passengers.forEach(p=>{setVillagerPostureAndVest(p,false,false);p.rotation.set(0,0,0);p.scale.setScalar(1);});
       setupVillagers();paused=false;done=false;garage.hidden=true;pauseCard.hidden=true;snapCam=true;
+      op.classList.remove('local-paused');if(coopHUD)coopHUD.root.inert=false;
+      if(pauseCard.contains(document.activeElement))renderer.domElement.focus({preventScroll:true});
       transfers.forEach(f=>{f.line.removeFromParent();f.line.geometry.dispose();});transfers.length=0;
       networkPallet?.removeFromParent();bundle=null;stowN=0;hold=0;
       depotRt.forEach(d=>{d.collected=false;d.sign.visible=d.opposite.visible=true;});
@@ -5016,7 +5056,7 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
       vesselFoam.reset();for(const foam of remoteFoam.values())foam.reset();
     }
     const previousAboard=[...S.aboard], previousSheltered=[...S.sheltered];
-    stage=world.stage;elapsed=world.elapsed;clock=world.elapsed;
+    stage=world.stage;elapsed=world.elapsed;clock=mp?.presentationTime??world.elapsed;
     inspection=world.inspection;channelGate=world.channelGate;dockPhase=world.dockPhase;
     hull=world.hull;heliPhase=world.heliPhase;heliHealth=world.heliHealth;
     hoverT=world.hoverT;winchT=world.winchT;shipPhase=world.shipPhase;foodArrival=world.foodArrival;
@@ -5137,6 +5177,8 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     window.addEventListener('pagehide',previousPageHide,{once:true});
     if(new URLSearchParams(location.search).has('debug'))(window as any).__floodCoop={
       get:()=>structuredClone(mp?.latest),
+      network:()=>({...mp!.diagnostics,pingMs:multiplayer.latency,connection:multiplayer.connectionStatus}),
+      controls:()=>({paused,inputs:onlineInput(),pointerLocked:!!document.pointerLockElement}),
       rendered:()=>Object.fromEntries(Object.entries(networkRoots).filter(([,o])=>o).map(([id,o])=>{const p=o!.getWorldPosition(new T.Vector3());return[id,{x:p.x,y:p.y,z:p.z}];})),
       fleet:()=>({truck:fleetTruck,boat:fleetBoat,truckBodies:truckOptions.map(g=>g.visible),boatBodies:boatOptions.map(g=>g.visible),thirdAxle:rig.thirdAxle.visible}),
       avatars:()=>scene.children.filter(o=>o.name.startsWith('CoopPlayer:')).map(o=>({id:o.name.slice(11),visible:o.visible,x:o.position.x,y:o.position.y,z:o.position.z})),
@@ -5151,7 +5193,7 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
   scene.traverse(node=>{if(node.userData.selectFoliage)foliageGroups.push(node.userData.selectFoliage);});
   function updatePresentationArt(dt:number){
     const world=mp?.view,night=environmentSample.daylight<.55||atmo?.look==='dusk';
-    const base={time:multiplayer?elapsed:clock,dt,rain:environmentSample.rain,night,emergency:started};
+    const base={time:clock,dt,rain:environmentSample.rain,night,emergency:started};
     const truckState=world?.vehicles.truck;
     updateVehicleRealism(rig.root,{...base,speed:truckState?.speed??(ctl==='truck'?speed:0),steering:truckState?.curSteer??curSteer,rpm:truckState?.dynamics.rpm});
     updateVehicleRealism(boat.root,{...base,speed:world?.vehicles.boat?.speed??(ctl==='boat'?speed:0),rpm:world?.vehicles.boat?.dynamics.rpm});
@@ -5233,7 +5275,12 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     const frameStart=performance.now();
     if(budgetChangePending)applyRenderBudget();
     const frameSeconds=Math.max(0,(now-last)/1000),dt=Math.min(frameSeconds,.1);last=now;
-    if(mp?.latest)applyNetworkState(mp.latest);
+    if(mp){
+      // Project one coherent predicted/interpolated view. Applying raw authority
+      // first reset every vehicle and cargo parent twice in the same frame.
+      const onlineWorld=mp.update(dt,now,onlineInput());
+      if(onlineWorld)applyNetworkState(onlineWorld);
+    }
     updateGuide();
     if((paused||done)&&!multiplayer){
       radio.hidden=true;pad.feedback.stop();renderer.setScissorTest(false);
@@ -5261,7 +5308,7 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     if (!started) {
       clock += dt;
       water.update(dt, false);
-    if(multiplayer)water.setTime(elapsed);
+    if(multiplayer)water.setTime(clock);
       const tp = truck.position;
       camera.position.set(tp.x + 6.5, 4.6, tp.z + 8);
       camera.lookAt(tp.x, 2.1, tp.z);
@@ -5270,7 +5317,7 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
       return;
     }
     if(!multiplayer) elapsed += dt;
-    clock = multiplayer ? elapsed : clock + dt;
+    clock = multiplayer ? mp?.presentationTime??elapsed : clock + dt;
     hitAge += dt;
     animateLoading(dt);
     if(!low && immersion>0 && fall.wet)wake.spawnAtBoat(truck.position.x,truck.position.z,heading,6,dt,'High');
@@ -5283,7 +5330,7 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
       ring.visible = hitAge < 1.18;
     }
     water.update(dt, false);
-    if(multiplayer)water.setTime(elapsed);
+    if(multiplayer)water.setTime(clock);
     marketBoat.position.y=sampleWaterHeight(-160,-350,water.time)-.14;
     marketBoat.rotation.z=.04*Math.sin(water.time*.91);
     chevTex.offset.x -= dt * 0.35;
@@ -5321,10 +5368,6 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
     const prevSpeed = speed;
     aground = false;
     failMsg = failMsg && hitAge < 2.5 ? failMsg : '';
-    if(mp){
-      const onlineWorld=mp.update(dt,now,onlineInput());
-      if(onlineWorld)applyNetworkState(onlineWorld);
-    }
     if(!multiplayer) accum += dt;
     let steps = 0;
     while (accum >= FIX && steps < 16) {
@@ -6468,7 +6511,12 @@ export function startRelief(host: HTMLElement, multiplayer?: MultiplayerClient) 
       lines[0].textContent=`Wind ${(Math.hypot(environmentSample.windX,environmentSample.windZ)*3.6).toFixed(0)} km/h · road ${environmentSample.wetness>.4?'wet':environmentSample.wetness>.15?'damp':'dry'}`;
       const dynamics=mp?.latest?.vehicles[ctl]?.dynamics;
       lines[1].textContent=dynamics?`${(dynamics.massKg/1000).toFixed(1)} t · ${Math.round(dynamics.traction*100)}% grip`: `Water ${Math.round(environmentSample.waveHeight*100)} cm · ${environmentSample.hour.toFixed(1)} h`;
-      if(graphics.performance)performancePanel.textContent=formatPerformance(presentation.measure());
+      if(graphics.performance){
+        const network=mp?.diagnostics;
+        performancePanel.textContent=formatPerformance(presentation.measure())+(network&&multiplayer
+          ? `\nNetwork ${multiplayer.latency} ms RTT · jitter ${network.jitterMs.toFixed(0)} ms\nBuffer ${network.delayMs.toFixed(0)} ms · update age ${network.snapshotAgeMs.toFixed(0)} ms\nCorrection ${network.reconciliationErrorM.toFixed(2)} m${network.stale?' · waiting for server':''}`
+          : '');
+      }
     }
     if (dbgCam) { camera.position.set(...dbgCam.p); camera.lookAt(...dbgCam.l); }
     const drew= presentation.render(dt,now,true);

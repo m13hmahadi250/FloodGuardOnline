@@ -6,6 +6,7 @@ import { exposure,zoneShader } from '../world/waterZones';
 import type { EnvironmentSample } from '../world/environment';
 import { Water } from 'three/addons/objects/Water.js';
 import * as THREE from 'three';
+import { ReflectionBudget } from './reflectionBudget';
 
 /**
  * Generates a fallback tileable normal map in case the external waternormals.jpg
@@ -116,6 +117,10 @@ export class FloodWaterSurface {
   private weatherFlow = 1;
   private currentFlow = 1;
   private detail = '';
+  private reflectionRate = 20;
+  private readonly reflectionBudget = new ReflectionBudget();
+  private mirrorRenders = 0;
+  private mirrorReuses = 0;
   private ownedNormal?: THREE.Texture;
   private disposed = false;
 
@@ -141,27 +146,19 @@ export class FloodWaterSurface {
       distortionScale: 2.4,
       fog: true,
     });
-    // Reuse the last mirror image for one frame during slow camera motion.
-    // The surface waves still animate each frame. Turns and camera cuts refresh immediately.
+    // Driving used to invalidate the mirror on every frame once the camera
+    // moved 30 cm, doubling scene submission precisely while controls were in
+    // use. A bounded colour-pass cadence keeps the main view responsive.
     const renderMirror = this.reflection.onBeforeRender.bind(this.reflection);
-    const lastEye = new THREE.Vector3();
-    const lastRotation = new THREE.Quaternion();
-    let canReuse = false;
     this.reflection.onBeforeRender = (...args) => {
       // AO and depth-of-field render this same scene with an override
       // material. A nested mirror render there would replace the colour
       // reflection with normals/depth, then leak it into the next main frame.
-      if (args[1].overrideMaterial) return;
+      if (args[1].overrideMaterial || args[2].userData.skipPlanarReflection) return;
       const camera = args[2];
-      if (canReuse && camera.position.distanceToSquared(lastEye) < 0.09 &&
-          lastRotation.angleTo(camera.quaternion) < 0.006) {
-        canReuse = false;
-        return;
-      }
+      if (!this.reflectionBudget.ready(performance.now(), camera.position, camera.quaternion, this.reflectionRate)) { this.mirrorReuses++; return; }
       renderMirror(...args);
-      lastEye.copy(camera.position);
-      lastRotation.copy(camera.quaternion);
-      canReuse = true;
+      this.mirrorRenders++;
     };
     // Water.js projects reflected light from world positions. Displace those same vertices
     // before projection so the reflection, skyline silhouette and boat share one river surface.
@@ -289,6 +286,7 @@ export class FloodWaterSurface {
   /** Independent geometry budget: reflections may be disabled at any detail.
    * Old GPU buffers are released exactly when the selected budget changes. */
   public setDetail(quality: string) {
+    this.reflectionRate = quality === 'Cinematic' ? 30 : quality === 'Ultra' ? 24 : 20;
     const segments = ({ Low: 48, Medium: 96, High: 144, Ultra: 176, Cinematic: 192 } as Record<string,number>)[quality] ?? 144;
     const key=String(segments);
     if(this.detail===key)return;
@@ -399,6 +397,9 @@ export class FloodWaterSurface {
   }
 
   public get time() { return this.timeUniform.value; }
+
+  public get reflectionStats() { return {refreshCalls:this.mirrorRenders,reused:this.mirrorReuses,limitHz:this.reflectionRate,enabled:this.reflection.visible}; }
+  public resetReflectionStats(): void { this.mirrorRenders=0;this.mirrorReuses=0; }
 
   public update(dt: number, freezeAnimation: boolean): void {
     if (!freezeAnimation) {

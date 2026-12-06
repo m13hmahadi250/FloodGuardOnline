@@ -16,6 +16,7 @@ export class SnapshotBuffer<T> {
   private jitter = 0;
   private delay: number;
   private lastTarget = -Infinity;
+  private lastSample?: number;
   private readonly minimum: number;
   private readonly maximum: number;
   constructor(private readonly initialDelayMs = 100, readonly maxFrames = 40, private readonly options: SnapshotBufferOptions = {}) {
@@ -30,6 +31,13 @@ export class SnapshotBuffer<T> {
     if (!Number.isFinite(at)) return;
     const arrival = at;
     const hasSource = Number.isFinite(sourceTimeMs);
+    if (this.options.adaptive && hasSource && this.lastArrival !== undefined && this.lastSource !== undefined) {
+      const wallGap = arrival - this.lastArrival, sourceGap = sourceTimeMs! - this.lastSource;
+      // A whole-team disconnect pauses the authoritative mission clock. The
+      // old source offset cannot interpolate a resumed stream several seconds
+      // behind the render cursor; refill from the first recovered snapshot.
+      if (wallGap > 1000 && wallGap - sourceGap > 500) this.clear();
+    }
     if (this.options.adaptive && this.lastArrival !== undefined) {
       const arrivalGap = Math.max(0, arrival - this.lastArrival);
       const sourceGap = hasSource && this.lastSource !== undefined ? sourceTimeMs! - this.lastSource : undefined;
@@ -64,11 +72,24 @@ export class SnapshotBuffer<T> {
   clear(): void {
     this.frames.length = 0; this.lastArrival = this.lastSource = this.sourceOffset = undefined;
     this.lastTarget = -Infinity; this.jitter = 0; this.interval = this.options.expectedIntervalMs ?? 50;
+    this.lastSample = undefined;
     this.delay = this.options.adaptive ? Math.max(this.minimum, Math.min(this.maximum, this.initialDelayMs)) : this.initialDelayMs;
   }
   sample(now: number): { a: T; b: T; alpha: number; stale: boolean } | undefined {
     if (!this.frames.length || !Number.isFinite(now)) return;
-    const target = this.options.adaptive ? Math.max(this.lastTarget, now - this.delay) : now - this.delay;
+    let target = now - this.delay;
+    if (this.options.adaptive && this.lastSample !== undefined && Number.isFinite(this.lastTarget)) {
+      const elapsed = Math.max(0, now - this.lastSample);
+      if (elapsed <= 500) {
+        const natural = this.lastTarget + elapsed;
+        // Changing buffer depth must not freeze a moving teammate and then
+        // leap forward. Fill/drain the reservoir with a bounded 10% playback
+        // adjustment; authoritative interactions still use the newest state.
+        const rate = 1 + Math.max(-.1, Math.min(.1, (target - natural) / 200));
+        target = this.lastTarget + elapsed * rate;
+      } else target = Math.max(this.lastTarget, target);
+    }
+    this.lastSample = now;
     this.lastTarget = target;
     while (this.frames.length > 2 && this.frames[1].at <= target) this.frames.shift();
     const a = this.frames[0], b = this.frames[1] || a;

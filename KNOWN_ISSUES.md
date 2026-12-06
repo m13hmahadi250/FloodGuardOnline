@@ -1,3 +1,7 @@
+# Release 1.2.1 update
+
+The current movement/graphics/pause verification is [SMOOTHNESS_VERIFICATION.md](docs/SMOOTHNESS_VERIFICATION.md). The previous 1.2.0 reports remain historical. Protocol 1.2.1 requires deploying both frontend and backend. Real Render Free performance and the user’s own GPU/network have not been measured here; local simulated latency and software-rendered browser checks are identified separately.
+
 # Known issues and implementation boundaries — 1.2
 
 The release contains actual single-player and 2–4 player shared expedition gameplay. These tables state the remaining differences and limits. See [UPGRADE_STATUS.md](UPGRADE_STATUS.md) for the complete scope and [docs/FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md) for current executed evidence.
@@ -35,7 +39,7 @@ The spatial engine mixer uses distance attenuation and panning with a capped voi
 - **Guest identities are not accounts.** Private codes invite players; they are not account passwords or persistent bans. Origin restrictions do not authenticate native clients. Keep reconnect tokens private.
 - **Proxy rate limits require correct ingress configuration.** HTTP, WebSocket and room checks share normalized client addressing. The supplied Render configuration trusts one ingress hop; direct hosting ignores forwarded headers. Verify the proxy topology before adding another CDN/proxy.
 - **Endpoint settings are embedded at frontend build time.** Rebuild after changing `VITE_MULTIPLAYER_URL`, `VITE_MULTIPLAYER_SERVERS` or an explicit `VITE_PUBLIC_APP_URL`. Public play uses a common secure internet endpoint and never requires a shared LAN.
-- **Protocol versions must match.** Release 1.2 adds server-authored coordination state and requires the 1.2 frontend and backend. Deploy them together between sessions.
+- **Protocol versions must match.** Release 1.2.1 adds authoritative input timing and requires the 1.2.1 frontend and backend. Deploy them together between sessions.
 
 ## Verification and performance
 

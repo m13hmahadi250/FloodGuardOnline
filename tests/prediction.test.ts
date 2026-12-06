@@ -145,6 +145,9 @@ test("smoothed foot motion preserves current animation and authoritative interac
       now = performance.now();
     bridge.update(1 / 60, now, ZERO_INPUT);
     bridge.update(1 / 60, now + 17, { ...ZERO_INPUT, throttle: 1 });
+    // A newly sampled control applies from its timestamp, never retroactively
+    // across the previous render interval (which may have been a long stall).
+    bridge.update(1 / 60, now + 34, { ...ZERO_INPUT, throttle: 1 });
     assert.equal(bridge.view!.players.local.animation, "walk");
     world = structuredClone(world);
     world.elapsed = 0.2;
@@ -152,7 +155,8 @@ test("smoothed foot motion preserves current animation and authoritative interac
     world.players.local.hold = 0.6;
     world.players.local.interaction = "enter:truck";
     for (const callback of listeners) callback();
-    bridge.update(1 / 60, now + 34, ZERO_INPUT);
+    bridge.update(1 / 60, now + 51, ZERO_INPUT);
+    bridge.update(1 / 60, now + 68, ZERO_INPUT);
     assert.equal(bridge.view!.players.local.animation, "idle");
     assert.equal(bridge.view!.players.local.hold, 0.6);
     assert.equal(bridge.view!.players.local.interaction, "enter:truck");

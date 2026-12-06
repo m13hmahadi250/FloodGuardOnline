@@ -18,6 +18,7 @@ export class PlayerSchema extends schema(
     vehicleId: t.string().default(""),
     seat: t.int8().default(-1),
     ack: t.int32().default(-1),
+    ackSince: t.float64().default(0),
     hold: t.float32().default(0),
     interaction: t.string().default(""),
     animation: t.string().default("idle"),

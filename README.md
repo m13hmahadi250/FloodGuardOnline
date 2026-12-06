@@ -1,6 +1,8 @@
 # Flood Guard — Online Co-op Final Production Source
 
-**Release 1.2.0 — Vercel hotfix + free-hosting configuration · Multiplayer protocol 1.2.0 · Node.js 24.x**
+**Release 1.2.1 — co-op movement, rendering and Escape fixes · Multiplayer protocol 1.2.1 · Node.js 24.x**
+
+**Updating your existing live game:** follow [UPDATE_BANGLA.md](UPDATE_BANGLA.md). Deploy BOTH the Render backend and the Vercel frontend from this release; the acknowledgement timing fix requires matching protocol 1.2.1. Keep your existing real backend endpoint and current origin settings. The Free plan remains unchanged. See [current verification and limits](docs/SMOOTHNESS_VERIFICATION.md).
 
 **Start here:** [Free deployment in Bangla](FREE_HOSTING_BANGLA.md). The Render Blueprint now explicitly uses `plan: free`, one instance, one room (2–4 players), and the exact website origin `https://floodguardonline.vercel.app`. Stay within free-tier limits, use a free workspace without a payment method, and do not approve paid resources. Free compute is not a performance or uptime guarantee.
 
@@ -8,7 +10,7 @@
 
 This project continues the completed Flood Guard game: all six original single-player missions, the original vehicles, world and assets remain included. Online play uses a **server-authoritative 2–4-player rescue expedition**, with shared missions, exclusive vehicle controls, passengers, NPC/cargo interactions, flexible crew tasks, team chat/commands, live team map and reconnection.
 
-The final ZIP includes frontend, backend, shared simulation, assets, dependency lockfile, tests and deployment configuration. **No GitHub upload or live cloud deployment was performed.** Read [Final verification](docs/FINAL_VERIFICATION.md) for actual executed checks and remaining limits. This is a configurable source release; hosting must be set up once before friends can play over the internet.
+The final ZIP includes frontend, backend, shared simulation, assets, dependency lockfile, tests and deployment configuration. **No GitHub upload or live cloud deployment was performed.** Read [1.2.1 verification](docs/SMOOTHNESS_VERIFICATION.md) for current checks and [1.2.0 verification](docs/FINAL_VERIFICATION.md) for the historical original release checks. This is a configurable source release; hosting must be set up once before friends can play over the internet.
 
 ## Deployment in three steps
 
@@ -31,7 +33,7 @@ Players do **not** need the same Wi-Fi/LAN, a local server, port forwarding, a V
 
 ## 1. Extract and open in VS Code
 
-1. Extract the complete release ZIP (`FloodGuard_Online_Coop_Free_Hosting.zip` for this release). If updating an existing Git checkout, copy the extracted project contents over its working folder without deleting `.git` or local environment files. Review the changes, commit and push normally; do not initialize Git again.
+1. Extract the complete release ZIP (`FloodGuard_Online_Coop_Final_Production.zip` for this release). If updating an existing Git checkout, copy the extracted project contents over its working folder without deleting `.git` or local environment files. Review the changes, commit and push normally; do not initialize Git again.
 2. Open the extracted folder containing `package.json` in VS Code.
 3. Install **Node.js 24** with npm. For an optional local development check, open Terminal → New Terminal:
 
@@ -63,7 +65,7 @@ ALLOWED_ORIGINS=https://floodguardonline.vercel.app
 ```
 
 4. Create the service and wait until it is Live. Copy the **actual assigned public HTTPS URL**, including any service-name suffix.
-5. Open `https://YOUR-ACTUAL-BACKEND-HOST/health`. Expect `"ok": true`, `"game": "Flood Guard"` and `"protocolVersion": "1.2.0"`.
+5. Open `https://YOUR-ACTUAL-BACKEND-HOST/health`. Expect `"ok": true`, `"game": "Flood Guard"` and `"protocolVersion": "1.2.1"`.
 6. Use that same real hostname with `wss://` in Vercel. Do not append `/health`. Render provides public TLS; the Node process uses HTTP/WS privately.
 
 | Backend setting | Supplied value |

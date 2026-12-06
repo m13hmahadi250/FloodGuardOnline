@@ -29,6 +29,7 @@ export class PresentationRenderer {
   private frames:{ms:number;cpu:number}[]=[];
   private calls=0;private triangles=0;private lastRender:number|null=null;
   private gpuMs:number|null=null;private gl:WebGL2RenderingContext;private ext:any;
+  private freshGpuSample=false;
   private pending:WebGLQuery[]=[];private active?:WebGLQuery;private queryFrame=0;
   private readonly pacer=new FramePacer();
   private readonly previousAutoReset:boolean;
@@ -72,6 +73,7 @@ export class PresentationRenderer {
     return !this.disposed&&!this.contextLost&&this.pacer.ready(now,limit);
   }
   private beginGpuSample(){
+    this.freshGpuSample=false;
     const tick=this.queryFrame++;
     // Asynchronous sampling avoids a GPU timer/readback on every submitted frame.
     if(!this.ext||(tick%12!==0&&(!this.pending.length||tick%3!==0)))return;
@@ -82,6 +84,7 @@ export class PresentationRenderer {
     const q=this.pending[0];
     if(q&&this.gl.getQueryParameter(q,this.gl.QUERY_RESULT_AVAILABLE)){
       this.gpuMs=this.gl.getQueryParameter(q,this.gl.QUERY_RESULT)/1e6;
+      this.freshGpuSample=true;
       this.gl.deleteQuery(q);this.pending.shift();
     }
     if(tick%12===0&&this.pending.length<3){
@@ -108,14 +111,17 @@ export class PresentationRenderer {
   }
   /** Include an optional reverse-camera pass in the frame's renderer counters. */
   recordDraws(){this.calls=this.renderer.info.render.calls;this.triangles=this.renderer.info.render.triangles;}
-  get latestGpuMs(){return this.gpuMs;}
+  // A query result is one observation, not twelve repeated observations.
+  // In particular an expensive startup shader query must not keep lowering
+  // quality while the following, already smooth frames await another query.
+  get latestGpuMs(){return this.freshGpuSample?this.gpuMs:null;}
   measure():RenderMeasurement{
     const sorted=this.frames.map(v=>v.ms).sort((a,b)=>a-b),n=sorted.length;
     const seconds=this.frames.reduce((a,v)=>a+v.ms,0)/1000;
     return {frames:n,seconds,fps:seconds?n/seconds:0,medianFrameMs:n?sorted[Math.floor(n*.5)]:0,p95FrameMs:n?sorted[Math.min(n-1,Math.floor(n*.95))]:0,renderCpuMs:n?this.frames.reduce((a,v)=>a+v.cpu,0)/n:0,gpuMs:this.gpuMs,drawCalls:this.calls,triangles:this.triangles,geometries:this.renderer.info.memory.geometries,textures:this.renderer.info.memory.textures,pixelRatio:this.ratio,renderer:this.rendererName,postProcessing:!!this.effects};
   }
   resetMeasurements(){this.frames=[];this.lastRender=null;}
-  resetTiming(){this.resetMeasurements();this.pacer.reset();this.queryFrame=0;this.gpuMs=null;}
+  resetTiming(){this.resetMeasurements();this.pacer.reset();this.queryFrame=0;this.gpuMs=null;this.freshGpuSample=false;}
   dispose(){
     if(this.disposed)return;this.disposed=true;
     this.renderer.domElement.removeEventListener('webglcontextlost',this.onContextLost);

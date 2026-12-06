@@ -1,0 +1,413 @@
+{
+  "release": "1.2.1",
+  "verificationDate": "2026-12-06",
+  "timezone": "Asia/Dhaka",
+  "runtime": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "chromium": "158.0.8127.0",
+    "graphics": "ANGLE Vulkan SwiftShader software WebGL2"
+  },
+  "builds": {
+    "frontendTypecheck": "passed",
+    "backendTypecheck": "passed",
+    "viteProduction": "passed",
+    "compiledNodeBackend": "passed"
+  },
+  "nodeTests": {
+    "passed": 150,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 23747.340581
+  },
+  "browserTests": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "compiledFrontendAndBackend": true,
+    "cases": [
+      {
+        "title": "two browsers enter the original expedition, drive one truck and restart together",
+        "status": "passed",
+        "durationMs": 96292
+      },
+      {
+        "title": "Escape resumes single player, settings render High/Ultra, and Main menu exits",
+        "status": "passed",
+        "durationMs": 51307
+      }
+    ]
+  },
+  "predictionSimulation": {
+    "scope": "Deterministic actual simulation+bridge, synthetic render clocks and ordered delivery; not GPU or WAN measurements",
+    "cases": [
+      {
+        "renderFps": 15,
+        "rttMs": 50,
+        "correctionP95M": 0.03244203620954522,
+        "correctionMaxM": 0.04915741614729541,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 15,
+        "rttMs": 100,
+        "correctionP95M": 0.037647088709036325,
+        "correctionMaxM": 0.046616149861279155,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 15,
+        "rttMs": 150,
+        "correctionP95M": 0.03396063651757686,
+        "correctionMaxM": 0.04673214144827398,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 15,
+        "rttMs": 200,
+        "correctionP95M": 0.034717333977937415,
+        "correctionMaxM": 0.0421797188837445,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 15,
+        "rttMs": 300,
+        "correctionP95M": 0.04189118526096536,
+        "correctionMaxM": 0.04923686222650758,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 30,
+        "rttMs": 50,
+        "correctionP95M": 0.013200596937963383,
+        "correctionMaxM": 0.046961954121456984,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 30,
+        "rttMs": 100,
+        "correctionP95M": 0.03365025896448515,
+        "correctionMaxM": 0.04087787566061252,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 30,
+        "rttMs": 150,
+        "correctionP95M": 0.03568071651943683,
+        "correctionMaxM": 0.04587815376908111,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 30,
+        "rttMs": 200,
+        "correctionP95M": 0.03021727211967118,
+        "correctionMaxM": 0.0492116359572492,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 30,
+        "rttMs": 300,
+        "correctionP95M": 0.035272244236125516,
+        "correctionMaxM": 0.06079169307804477,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 60,
+        "rttMs": 50,
+        "correctionP95M": 0.013210784628768124,
+        "correctionMaxM": 0.0469651715566215,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 60,
+        "rttMs": 100,
+        "correctionP95M": 0.034608913873739766,
+        "correctionMaxM": 0.040871242175853695,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 60,
+        "rttMs": 150,
+        "correctionP95M": 0.035690744372232075,
+        "correctionMaxM": 0.04589947631700397,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 60,
+        "rttMs": 200,
+        "correctionP95M": 0.030240806546771637,
+        "correctionMaxM": 0.049239193285984584,
+        "backwardFrames": 0
+      },
+      {
+        "renderFps": 60,
+        "rttMs": 300,
+        "correctionP95M": 0.03627532572181735,
+        "correctionMaxM": 0.06074018243248247,
+        "backwardFrames": 0
+      }
+    ]
+  },
+  "networkBenchmark": {
+    "measuredAt": "2026-12-06T08:18:26.531Z",
+    "runtime": "v24.22.3",
+    "measurement": "WebSocket message payload bytes only; excludes TCP/TLS framing and initial full state. Server and four SDK clients run in one local process. No GPU/FPS inference.",
+    "idle": {
+      "scenario": "Mission 2: four crew seated, truck stationary",
+      "clients": 4,
+      "wallSeconds": 3.054,
+      "simulationSeconds": 3.067,
+      "incomingBytesPerSecondPerClient": [
+        4336,
+        4336,
+        4336,
+        4336
+      ],
+      "incomingMessagesPerSecondPerClient": [
+        19.65,
+        19.65,
+        19.65,
+        19.65
+      ],
+      "simulationTicks": 92,
+      "simulationTickMs": {
+        "p50": 1.0555,
+        "p95": 2.0756,
+        "max": 3.7474
+      },
+      "samplesWithChangedDiscreteGameJSON": 0
+    },
+    "driving": {
+      "scenario": "Mission 2: authoritative truck acceleration, four crew",
+      "clients": 4,
+      "wallSeconds": 3.043,
+      "simulationSeconds": 3.033,
+      "incomingBytesPerSecondPerClient": [
+        8890,
+        8890,
+        8890,
+        8890
+      ],
+      "incomingMessagesPerSecondPerClient": [
+        19.72,
+        19.72,
+        19.72,
+        19.72
+      ],
+      "simulationTicks": 91,
+      "simulationTickMs": {
+        "p50": 0.4477,
+        "p95": 1.3824,
+        "max": 4.0416
+      },
+      "samplesWithChangedDiscreteGameJSON": 0
+    }
+  },
+  "graphicsSmoke": {
+    "scope": "Two frame intervals per preset during a paused SP mission at640x400; functional shader/pass check, not representative FPS or comparable with the800x600 baseline",
+    "samples": [
+      {
+        "preset": "High",
+        "frames": 2,
+        "seconds": 2.899899999999998,
+        "fps": 0.6896789544467056,
+        "medianFrameMs": 2866.600000000002,
+        "p95FrameMs": 2866.600000000002,
+        "renderCpuMs": 29.300000000046566,
+        "gpuMs": 8984.168133,
+        "drawCalls": 314,
+        "triangles": 1176806,
+        "geometries": 670,
+        "textures": 110,
+        "pixelRatio": 1,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "postProcessing": true,
+        "quality": {
+          "pixelRatio": 1.35,
+          "adaptive": false,
+          "shadows": true,
+          "shadowSize": 1024,
+          "reflections": true,
+          "textureQuality": "4k",
+          "water": "High",
+          "vegetation": 0.8,
+          "viewDistance": 680,
+          "detail": "High",
+          "antialias": true,
+          "ambientOcclusion": false,
+          "weather": true,
+          "particles": 0.8,
+          "postProcessing": true,
+          "bloom": true,
+          "depthOfField": false,
+          "focusDistance": 15,
+          "cameraShake": 0.65,
+          "fov": 54,
+          "cameraMode": "Chase",
+          "frameLimit": 60,
+          "performance": false,
+          "preset": "Custom"
+        },
+        "effectiveQuality": {
+          "pixelRatio": 1.35,
+          "adaptive": false,
+          "shadows": true,
+          "shadowSize": 1024,
+          "reflections": true,
+          "textureQuality": "4k",
+          "water": "High",
+          "vegetation": 0.8,
+          "viewDistance": 680,
+          "detail": "High",
+          "antialias": true,
+          "ambientOcclusion": false,
+          "weather": true,
+          "particles": 0.8,
+          "postProcessing": true,
+          "bloom": true,
+          "depthOfField": false,
+          "focusDistance": 15,
+          "cameraShake": 0.65,
+          "fov": 54,
+          "cameraMode": "Chase",
+          "frameLimit": 60,
+          "performance": false,
+          "preset": "Custom"
+        },
+        "adaptiveTier": 0,
+        "reflection": {
+          "refreshCalls": 2,
+          "reused": 1,
+          "limitHz": 20,
+          "enabled": true
+        },
+        "weather": {
+          "rain": 0,
+          "wetness": 0.08,
+          "windX": 1.4667861888434572,
+          "windZ": 0.5541450646230255,
+          "currentScale": 0.92,
+          "waveHeight": 0.05918302200891988,
+          "visibility": 1672,
+          "daylight": 1,
+          "hour": 8.5,
+          "sunElevation": 0.6087614290087207,
+          "cloud": 0.1513279612658452,
+          "lightning": 0
+        },
+        "assetFailures": [],
+        "capabilities": {
+          "software": true,
+          "coarse": false,
+          "maxTextureSize": 8192,
+          "hdr": true
+        }
+      },
+      {
+        "preset": "Ultra",
+        "frames": 2,
+        "seconds": 1.6333000000000029,
+        "fps": 1.224514786016039,
+        "medianFrameMs": 1433.300000000003,
+        "p95FrameMs": 1433.300000000003,
+        "renderCpuMs": 57.5,
+        "gpuMs": null,
+        "drawCalls": 2020,
+        "triangles": 4039726,
+        "geometries": 670,
+        "textures": 116,
+        "pixelRatio": 1,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "postProcessing": true,
+        "quality": {
+          "pixelRatio": 1.65,
+          "adaptive": false,
+          "shadows": true,
+          "shadowSize": 2048,
+          "reflections": true,
+          "textureQuality": "4k",
+          "water": "Ultra",
+          "vegetation": 1,
+          "viewDistance": 850,
+          "detail": "Ultra",
+          "antialias": true,
+          "ambientOcclusion": true,
+          "weather": true,
+          "particles": 1,
+          "postProcessing": true,
+          "bloom": true,
+          "depthOfField": false,
+          "focusDistance": 15,
+          "cameraShake": 0.65,
+          "fov": 54,
+          "cameraMode": "Chase",
+          "frameLimit": 60,
+          "performance": false,
+          "preset": "Custom"
+        },
+        "effectiveQuality": {
+          "pixelRatio": 1.65,
+          "adaptive": false,
+          "shadows": true,
+          "shadowSize": 2048,
+          "reflections": true,
+          "textureQuality": "4k",
+          "water": "Ultra",
+          "vegetation": 1,
+          "viewDistance": 850,
+          "detail": "Ultra",
+          "antialias": true,
+          "ambientOcclusion": true,
+          "weather": true,
+          "particles": 1,
+          "postProcessing": true,
+          "bloom": true,
+          "depthOfField": false,
+          "focusDistance": 15,
+          "cameraShake": 0.65,
+          "fov": 54,
+          "cameraMode": "Chase",
+          "frameLimit": 60,
+          "performance": false,
+          "preset": "Custom"
+        },
+        "adaptiveTier": 0,
+        "reflection": {
+          "refreshCalls": 3,
+          "reused": 0,
+          "limitHz": 24,
+          "enabled": true
+        },
+        "weather": {
+          "rain": 0,
+          "wetness": 0.08,
+          "windX": 1.4667861888434572,
+          "windZ": 0.5541450646230255,
+          "currentScale": 0.92,
+          "waveHeight": 0.05918302200891988,
+          "visibility": 1672,
+          "daylight": 1,
+          "hour": 8.5,
+          "sunElevation": 0.6087614290087207,
+          "cloud": 0.1513279612658452,
+          "lightning": 0
+        },
+        "assetFailures": [],
+        "capabilities": {
+          "software": true,
+          "coarse": false,
+          "maxTextureSize": 8192,
+          "hdr": true
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "No live Render or Vercel deployment, live public WSS/WAN session or real cross-country test performed for this release.",
+    "No consumer-GPU60FPS claim; software-rendered samples are slow and very short.",
+    "No fresh Firefox/Safari/Edge/mobile-hardware runs or multi-hour soak.",
+    "No Docker image execution; compiled backend tested directly.",
+    "Full manual completion of every mission by four human players remains untested."
+  ]
+}

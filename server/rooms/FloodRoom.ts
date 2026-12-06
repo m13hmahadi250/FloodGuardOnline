@@ -47,6 +47,7 @@ const motionFields = [
   "vehicleId",
   "seat",
   "ack",
+  "ackSince",
   "hold",
   "interaction",
   "animation",

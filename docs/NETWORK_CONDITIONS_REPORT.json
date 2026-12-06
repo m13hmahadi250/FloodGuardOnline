@@ -1,25 +1,27 @@
 {
-  "capturedAtUTC": "2026-12-05T22:28:33.094Z",
-  "protocolVersion": "1.2.0",
+  "capturedAtUTC": "2026-12-06T08:17:51.864Z",
+  "protocolVersion": "1.2.1",
   "scope": "Real local Colyseus HTTP matchmaking + four WebSocket clients through an ordered bidirectional delay/jitter relay. Original truck control, braking, shared mission facts, bounded client prediction and same-session reconnect.",
   "conditions": [
     {
       "targetRttMs": 50,
       "jitterPerDirectionMs": 6,
       "measuredPingRttMs": [
-        58.14772500000004,
-        57.57962099999986
+        61.91609100000005,
+        70.79736200000002
       ],
-      "travelledMetres": 3.3414929647339022,
-      "maxStoppedClientDiscrepancyMetres": 0.005555464733902227,
+      "travelledMetres": 3.3415042106563533,
+      "maxStoppedClientDiscrepancyMetres": 0.00556671065635328,
       "hostPresentation": {
-        "delayMs": 141.4991301140966,
-        "jitterMs": 16.309092220509207,
-        "intervalMs": 54.69819452076201,
-        "bufferedFrames": 5,
-        "unacknowledgedInputs": 2,
-        "replaySeconds": 0.06689287600000032,
-        "reconciliationErrorM": 0.000022155198621476302,
+        "delayMs": 157.45026992127976,
+        "jitterMs": 16.313764934368812,
+        "intervalMs": 55.738187116576256,
+        "bufferedFrames": 4,
+        "unacknowledgedInputs": 3,
+        "replaySeconds": 0.0711416474721741,
+        "reconciliationErrorM": 0.00011243291055507143,
+        "correctionOffsetM": 0.000013939389999609342,
+        "snapshotAgeMs": 21.888840000000073,
         "stale": false
       }
     },
@@ -27,19 +29,21 @@
       "targetRttMs": 100,
       "jitterPerDirectionMs": 12,
       "measuredPingRttMs": [
-        80.73237500000005,
-        104.60284699999966
+        125.32662299999993,
+        94.68023700000003
       ],
-      "travelledMetres": 3.124026715954301,
-      "maxStoppedClientDiscrepancyMetres": 0.013920559594453152,
+      "travelledMetres": 3.585215349133364,
+      "maxStoppedClientDiscrepancyMetres": 0.035789384008467096,
       "hostPresentation": {
-        "delayMs": 163.4331988149369,
-        "jitterMs": 18.397017646608738,
-        "intervalMs": 55.40403985824631,
+        "delayMs": 170.06026030337546,
+        "jitterMs": 20.175185455056543,
+        "intervalMs": 57.61794821027629,
         "bufferedFrames": 4,
         "unacknowledgedInputs": 4,
-        "replaySeconds": 0.09974600199999983,
-        "reconciliationErrorM": 0.00004840823396534688,
+        "replaySeconds": 0.08133749078131404,
+        "reconciliationErrorM": 0.00009685399948011764,
+        "correctionOffsetM": 0.0060205454949482946,
+        "snapshotAgeMs": 33.996854999999414,
         "stale": false
       }
     },
@@ -47,19 +51,21 @@
       "targetRttMs": 150,
       "jitterPerDirectionMs": 18,
       "measuredPingRttMs": [
-        135.50175199999921,
-        137.55183099999977
+        136.69793599999957,
+        155.26959700000043
       ],
-      "travelledMetres": 3.1213355611193947,
-      "maxStoppedClientDiscrepancyMetres": 0.07446510508884785,
+      "travelledMetres": 3.582356182489434,
+      "maxStoppedClientDiscrepancyMetres": 0.0355650000916512,
       "hostPresentation": {
-        "delayMs": 186.20706563389666,
-        "jitterMs": 18.02615315060618,
-        "intervalMs": 56.10858455394335,
-        "bufferedFrames": 4,
-        "unacknowledgedInputs": 7,
-        "replaySeconds": 0.1979922029999998,
-        "reconciliationErrorM": 0.000041393126707589545,
+        "delayMs": 200.87942766939724,
+        "jitterMs": 28.5763635629329,
+        "intervalMs": 55.54345114245301,
+        "bufferedFrames": 5,
+        "unacknowledgedInputs": 6,
+        "replaySeconds": 0.13001739259632722,
+        "reconciliationErrorM": 0.000049108428697763884,
+        "correctionOffsetM": 0.011732749550588414,
+        "snapshotAgeMs": 32.279663000000255,
         "stale": false
       }
     },
@@ -67,19 +73,21 @@
       "targetRttMs": 200,
       "jitterPerDirectionMs": 24,
       "measuredPingRttMs": [
-        229.5784220000005,
-        190.59512199999972
+        197.4831269999995,
+        211.52379999999994
       ],
-      "travelledMetres": 3.5787794257859105,
-      "maxStoppedClientDiscrepancyMetres": 0.03538564415600831,
+      "travelledMetres": 3.3440255149301947,
+      "maxStoppedClientDiscrepancyMetres": 0.05299139392809593,
       "hostPresentation": {
-        "delayMs": 180.6743592567371,
-        "jitterMs": 15.4727325951076,
-        "intervalMs": 55.06690379699337,
-        "bufferedFrames": 4,
+        "delayMs": 195.14789926143808,
+        "jitterMs": 19.357089678591944,
+        "intervalMs": 55.11723394375452,
+        "bufferedFrames": 5,
         "unacknowledgedInputs": 7,
-        "replaySeconds": 0.23281691800000048,
-        "reconciliationErrorM": 0.000057854343140206765,
+        "replaySeconds": 0.19810701938137026,
+        "reconciliationErrorM": 0.00001106719309973414,
+        "correctionOffsetM": 0.013507574515669647,
+        "snapshotAgeMs": 9.133590000001277,
         "stale": false
       }
     },
@@ -87,27 +95,29 @@
       "targetRttMs": 300,
       "jitterPerDirectionMs": 36,
       "measuredPingRttMs": [
-        293.60378499999933,
-        324.36466500000097
+        313.5805270000001,
+        313.4402620000001
       ],
-      "travelledMetres": 3.577473212797031,
-      "maxStoppedClientDiscrepancyMetres": 0.07050045851553932,
+      "travelledMetres": 3.820022507574663,
+      "maxStoppedClientDiscrepancyMetres": 0.004544663221508927,
       "hostPresentation": {
-        "delayMs": 221.96409395402412,
-        "jitterMs": 19.748609567519402,
-        "intervalMs": 57.3601910988777,
+        "delayMs": 205.92588343971616,
+        "jitterMs": 20.60319348766746,
+        "intervalMs": 62.74344771244938,
         "bufferedFrames": 4,
-        "unacknowledgedInputs": 11,
-        "replaySeconds": 0.299465877999999,
-        "reconciliationErrorM": 0.000070501557956959,
+        "unacknowledgedInputs": 8,
+        "replaySeconds": 0.26735679312564387,
+        "reconciliationErrorM": 0.00004633403898424149,
+        "correctionOffsetM": 0.010327042813697626,
+        "snapshotAgeMs": 2.7658840000003693,
         "stale": false
       }
     }
   ],
   "applicationLoss": {
-    "snapshots": 810,
+    "snapshots": 804,
     "skippedSnapshots": 79,
-    "inputs": 1213,
+    "inputs": 1207,
     "skippedInputs": 91,
     "snapshotPolicy": "Every tenth complete snapshot withheld from presentation after SDK decoding.",
     "inputPolicy": "Every thirteenth complete held input omitted before WebSocket send.",

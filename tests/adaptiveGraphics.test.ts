@@ -87,3 +87,38 @@ test('adaptive effects remain presentation-only and the requested graphics setti
   assert.deepEqual(adaptiveGraphics(options,NaN),options);
   assert.deepEqual(Object.keys(reduced).sort(),Object.keys(options).sort());
 });
+
+test('isolated network/asset hitches do not progressively blur otherwise healthy frames',()=>{
+  const options=qualityPreset('High'),budget=new AdaptiveGraphicsBudget();
+  for(let second=0;second<40;second++){
+    // A burst stalls one callback, but the renderer itself remains cheap.
+    for(let i=0;i<35;i++)budget.sample(options,1000/60,5,null);
+    budget.sample(options,400,300,null);
+  }
+  assert.equal(budget.tier,0,'an expensive isolated callback is not sustained graphics overload');
+  for(let i=0;i<400;i++)budget.sample(options,40,27,null);
+  assert.equal(budget.tier,4,'sustained slow rendering still lowers the bounded graphics budget');
+});
+
+test('adaptation removes costly extra passes before resolution and preserves a readable automatic floor',()=>{
+  const options={...qualityPreset('Ultra'),depthOfField:true};
+  const first=adaptiveGraphics(options,1),second=adaptiveGraphics(options,2);
+  assert.equal(first.pixelRatio,options.pixelRatio);
+  assert.equal(first.detail,options.detail);assert.equal(first.water,options.water);
+  assert.equal(first.ambientOcclusion,false);assert.equal(first.depthOfField,false);assert.equal(first.bloom,false);
+  assert.equal(second.reflections,false);
+  assert.equal(second.textureQuality,options.textureQuality);
+  assert.equal(adaptiveGraphics(qualityPreset('Low'),4).pixelRatio,.75);
+  assert.equal(adaptiveGraphics({...options,pixelRatio:.5},4).pixelRatio,.5,'explicit manual scale is respected');
+});
+
+test('resolution adaptation lowers the actual display scale rather than an unused HiDPI preset ceiling',()=>{
+  const high=qualityPreset('High');
+  assert.equal(high.pixelRatio,1.35);
+  assert.deepEqual(adaptiveGraphics(high,0,1),high,'saved settings stay unchanged');
+  assert.equal(adaptiveGraphics(high,1,1).pixelRatio,1,'first tier keeps native detail');
+  assert.equal(adaptiveGraphics(high,2,1).pixelRatio,.95);
+  assert.equal(adaptiveGraphics(high,4,1).pixelRatio,.75);
+  assert.equal(adaptiveGraphics(high,4,2).pixelRatio,1.0125000000000002);
+  assert.deepEqual(adaptiveGraphics(high,4,NaN),adaptiveGraphics(high,4));
+});

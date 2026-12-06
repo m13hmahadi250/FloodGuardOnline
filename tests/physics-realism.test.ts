@@ -380,21 +380,17 @@ test("prediction advances environmental time without changing the received autho
   );
   try {
     const now = performance.now();
-    for (let i = 0; i < 12; i++)
+    bridge.update(0, now, { ...ZERO_INPUT, throttle: 1 });
+    for (let i = 1; i <= 12; i++)
       bridge.update(1 / 60, now + (i * 1000) / 60, {
         ...ZERO_INPUT,
         throttle: 1,
       });
     integrate(expected, "truck", 0.2, { throttle: 1 });
-    assert.equal(
-      bridge.view!.vehicles.truck.speed,
-      expected.vehicles.truck.speed,
-    );
-    assert.deepEqual(
-      bridge.view!.vehicles.truck.dynamics,
-      expected.vehicles.truck.dynamics,
-      "predicted wetness/trim matches advancing fixed-step authority rather than frozen packet time",
-    );
+    assert.ok(Math.abs(bridge.view!.vehicles.truck.speed - expected.vehicles.truck.speed) < .001);
+    for (const key of Object.keys(expected.vehicles.truck.dynamics) as (keyof typeof expected.vehicles.truck.dynamics)[])
+      assert.ok(Math.abs(bridge.view!.vehicles.truck.dynamics[key] - expected.vehicles.truck.dynamics[key]) < .01,
+        `predicted ${key} follows advancing physical time within the fractional render-step tolerance`);
     assert.deepEqual(world, baseline);
     assert.ok(bridge.view!.vehicles.truck.dynamics.massKg > 5000);
   } finally {

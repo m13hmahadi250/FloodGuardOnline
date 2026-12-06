@@ -279,7 +279,8 @@ test("client replay predicts the selected fleet and foot jump without mutating a
           jump: index === 1,
         };
         const now = performance.now();
-        for (let i = 0; i < 12; i++)
+        bridge.update(0, now, raw);
+        for (let i = 1; i <= 12; i++)
           bridge.update(1 / 60, now + (i * 1000) / 60, raw);
         for (let i = 0; i < 24; i++) {
           expected.elapsed += h;
@@ -288,15 +289,9 @@ test("client replay predicts the selected fleet and foot jump without mutating a
           else stepPlayer(expected.players.walker, raw, h, expected);
         }
         if (index === 0)
-          assert.equal(
-            bridge.view!.vehicles.truck.speed,
-            expected.vehicles.truck.speed,
-          );
+          assert.ok(Math.abs(bridge.view!.vehicles.truck.speed - expected.vehicles.truck.speed) < .001);
         else {
-          assert.equal(
-            bridge.view!.players.walker.jumpOffset,
-            expected.players.walker.jumpOffset,
-          );
+          assert.ok(Math.abs(bridge.view!.players.walker.jumpOffset - expected.players.walker.jumpOffset) < .001);
           assert.ok(bridge.view!.players.walker.jumpOffset > 0.7);
         }
         assert.deepEqual(world, original);

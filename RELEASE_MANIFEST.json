@@ -1,11 +1,11 @@
 {
   "project": "Flood Guard",
-  "version": "1.2.0",
-  "protocolVersion": "1.2.0",
-  "preparedAt": "2026-12-06T13:49:23.471580+06:00",
+  "version": "1.2.1",
+  "protocolVersion": "1.2.1",
+  "preparedAt": "2026-12-06T14:23:13.273389+06:00",
   "archiveRoot": "FloodGuard_Online_Coop_Final_Production",
   "sourceOnly": true,
-  "verification": "docs/FINAL_VERIFICATION.md",
+  "verification": "docs/SMOOTHNESS_VERIFICATION.md",
   "originalPreservation": "docs/FINAL_SOURCE_PRESERVATION.json",
   "excludes": [
     ".cache",
@@ -66,13 +66,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 19439,
-      "sha256": "c113eb892cdfab28a266377b29fa6d9be75a734eddc7e6ab9b4d27fbc07f5500"
+      "bytes": 21338,
+      "sha256": "a9e1a10e5b426bc62cc17871b016ad901478b1df8ed5ee8abcea9dee35536549"
     },
     {
       "path": "DEPLOYMENT_GUIDE.md",
-      "bytes": 12031,
-      "sha256": "aa3bfee8327832c2854acdcbae71575fc4a1f196923f18ab37df1d90d56c75e7"
+      "bytes": 12513,
+      "sha256": "baf72bafad4a7e233d31d4542d3b620a4303c6841cd82f6828071b48f5c83eec"
     },
     {
       "path": "Dockerfile",
@@ -81,8 +81,8 @@
     },
     {
       "path": "FREE_HOSTING_BANGLA.md",
-      "bytes": 4951,
-      "sha256": "58cc61e789f1fb22e9702e9435784d044ec59c6411236698bc7858bc81c3b540"
+      "bytes": 5444,
+      "sha256": "ac5448e2f71f9e56f88bdd175690bbeee10015142faeb870e8408980ec54efb4"
     },
     {
       "path": "GRAPHICS_ARCHITECTURE.md",
@@ -96,8 +96,8 @@
     },
     {
       "path": "KNOWN_ISSUES.md",
-      "bytes": 9884,
-      "sha256": "ebbece7b1793bf814ca20f4f4fc129f8d03b2d8d8ce17fb02bdae4f50bb9feb5"
+      "bytes": 10306,
+      "sha256": "25f24e2eeade56bf151309e17f81702965457d1d88f078e20997d4f5115ef7ba"
     },
     {
       "path": "MULTIPLAYER_ARCHITECTURE.md",
@@ -111,8 +111,8 @@
     },
     {
       "path": "PERFORMANCE_REPORT.md",
-      "bytes": 15586,
-      "sha256": "1c528b83ce462dd2d81ad1c7067579e54516ba966d43a8b9342b117be9842925"
+      "bytes": 15683,
+      "sha256": "b2733f4888d1d347b975007c2d26961b32bdb02a3736519acea442845fbcbffa"
     },
     {
       "path": "PHYSICS_ARCHITECTURE.md",
@@ -131,8 +131,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14867,
-      "sha256": "70450c8bf7ad43c1b25d3f53c8e19d988bd890f44b94cb3284b9fabcdcdb0cb4"
+      "bytes": 15341,
+      "sha256": "ff0fe0e92871208ce1e03309fa85477de6d5738d044a10098b548643a5a8bdfa"
     },
     {
       "path": "START-COOP.bat",
@@ -148,6 +148,11 @@
       "path": "TEST_REPORT.md",
       "bytes": 17851,
       "sha256": "41a9c993135adb25da027828e7d790b762cf50eac7c11a14e91a2394e4ad7fb9"
+    },
+    {
+      "path": "UPDATE_BANGLA.md",
+      "bytes": 7185,
+      "sha256": "4620af8317fdee27e1a55943a8b631943256047dc1fe5936a06acb23f3d605ad"
     },
     {
       "path": "UPGRADE_STATUS.md",
@@ -168,6 +173,11 @@
       "path": "docs/BROWSER_ENGINE_PROBE.json",
       "bytes": 2835,
       "sha256": "2eb6c43bdb6da9fcdb7bf766bca8e92a762f55c0138c27e98b3f97daf0c5d756"
+    },
+    {
+      "path": "docs/BUILD_WARNINGS.md",
+      "bytes": 3847,
+      "sha256": "1e371ce62f8ac0f3147d9f0f624391adfdaeb7e8f96c9b0d791a409207d05d30"
     },
     {
       "path": "docs/COMPILED_SERVER_SMOKE.json",
@@ -226,8 +236,13 @@
     },
     {
       "path": "docs/NETWORK_CONDITIONS_REPORT.json",
-      "bytes": 4448,
-      "sha256": "9818e2d6bf1d3dc8cba1368c43cb36bd09c26af4333476dd8a4c30576466498a"
+      "bytes": 4933,
+      "sha256": "93bd0422e13703d200dc2183cae92a1eb60d7840e09b09e4e58dd0d4515b21b0"
+    },
+    {
+      "path": "docs/NETWORK_SMOOTHNESS_FIX.md",
+      "bytes": 5366,
+      "sha256": "661922bb51d1575f4f92a8dacaa7b814c2699cf80a01cb5f3c959e4e0d351113"
     },
     {
       "path": "docs/PHYSICS_PARITY.md",
@@ -250,9 +265,24 @@
       "sha256": "4c915c929a25e4035e8f5e3ee4c1a50f9747a412cce983263187f31bec09bcab"
     },
     {
+      "path": "docs/SMOOTHNESS_RESULTS.json",
+      "bytes": 11775,
+      "sha256": "e4e99aa465e598d5930b23a3a6e0f7a424dda8450e91e50eab7dddd204820369"
+    },
+    {
+      "path": "docs/SMOOTHNESS_VERIFICATION.md",
+      "bytes": 8229,
+      "sha256": "135bb8a608ff3d1bbeb4c100ae9c5bf23ffd72a463d0623272fffbc68c0286ac"
+    },
+    {
       "path": "docs/SOURCE_PRESERVATION.json",
       "bytes": 29958,
       "sha256": "efdde4ed15cc0857ceaa2f05bdbb0110adc353934f0498b7662e04f208033e41"
+    },
+    {
+      "path": "docs/SOURCE_PRESERVATION_1_2_1.json",
+      "bytes": 1731,
+      "sha256": "d7d121699159946123ae9f22310f347e4888a6b74d112136e88755ca0b491f48"
     },
     {
       "path": "docs/VALIDATION.md",
@@ -462,12 +492,12 @@
     {
       "path": "package-lock.json",
       "bytes": 134711,
-      "sha256": "df09c8140412366870a5ef6ae026dfa97ea0310d501b26300e63619438a3207e"
+      "sha256": "7e74ec717450c40a97119cb9f25e0f1723de6cfb5793510f2b5e61f5140556b8"
     },
     {
       "path": "package.json",
-      "bytes": 2237,
-      "sha256": "1c1a20097b234225a07cde2c4e5dd1b6ea54c3d75dea4a68a5af7e48f61cf441"
+      "bytes": 2325,
+      "sha256": "6d82acd402925abcd987280c2ccc77581e9a91d7dd83917d5fecff6e7e58c99a"
     },
     {
       "path": "playwright.config.ts",
@@ -1222,7 +1252,7 @@
     {
       "path": "server/DEPLOYMENT_NOTES.md",
       "bytes": 10557,
-      "sha256": "775268e249db0509cbb0e0f149dbcc99078409b5fddaa748c9e8548079088bd3"
+      "sha256": "8c691ec78c34c580735cfbc6395cd566f42a3d7162c0ae9accb24dd33890001a"
     },
     {
       "path": "server/config/config.ts",
@@ -1236,8 +1266,8 @@
     },
     {
       "path": "server/rooms/FloodRoom.ts",
-      "bytes": 25386,
-      "sha256": "9d93dbb2b1284737e97abbc3b20b6b5aa0f29b369831c5d9409c8cad158e03f9"
+      "bytes": 25400,
+      "sha256": "57c19111274cfcc15511449791f4dbe38cce88faaf92aefbb51bde02c6e5620c"
     },
     {
       "path": "server/services/clientAddress.ts",
@@ -1276,23 +1306,23 @@
     },
     {
       "path": "shared/expeditionSimulation.ts",
-      "bytes": 82746,
-      "sha256": "66a821b06db42f3820afd21010030901ddd421b50fffe46b860a8cc38fcd057f"
+      "bytes": 83173,
+      "sha256": "937583dd1199772877f38f0304285287cc0bf6f479064611eda380192414d0af"
     },
     {
       "path": "shared/gameTypes.ts",
-      "bytes": 4648,
-      "sha256": "65d2a778ec7eb8b7e4f73ec0941886dc6913907b75c2b29864f9944f1dd1eb56"
+      "bytes": 4750,
+      "sha256": "d5bf44f53a97cf73bba318da0de65392377796ba9cf995c8ae4f0a33d90ee043"
     },
     {
       "path": "shared/networkSchemas.ts",
-      "bytes": 5261,
-      "sha256": "800148373d05cb4031aca3fead92d76c4967ccd0475b6ef995b604944034d463"
+      "bytes": 5299,
+      "sha256": "89d07bc0bb56fb16fbdc92069550d8ba2c0a969446143f3edebb2a1e5f7c7879"
     },
     {
       "path": "shared/networkTypes.ts",
       "bytes": 3065,
-      "sha256": "5c070f9a64d34d73c73141cb3467326994b84c4e39ed542eccd9dbe668406ad9"
+      "sha256": "bbe54ce61b6f839e7662efabd59ae1c6ca676a53e759361b376414adbb9c5a4d"
     },
     {
       "path": "shared/vehicleDynamics.ts",
@@ -1311,8 +1341,8 @@
     },
     {
       "path": "src/atlas.css",
-      "bytes": 17503,
-      "sha256": "cecdabd747353d22d25865caf4f1107a595b1ddb893df5d514fd335dee51e536"
+      "bytes": 17595,
+      "sha256": "a3eb693d0025e97902f3f7d14c870f021cfc1e1d250239fa1e2d25ef0340b4bf"
     },
     {
       "path": "src/audio/radioLines.json",
@@ -1476,13 +1506,13 @@
     },
     {
       "path": "src/graphics/postEffects.ts",
-      "bytes": 3552,
-      "sha256": "9f6f292338716f92b9e3d618c5c587e35c025731778e3b7804a18de48cce3e25"
+      "bytes": 4712,
+      "sha256": "e5db63de7a5d0148ac82aec0f4bf6fbca9ab6c59284b998014724c04d35675f9"
     },
     {
       "path": "src/graphics/presentationRenderer.ts",
-      "bytes": 7751,
-      "sha256": "3cb9ee1980ea91f7b90f36e5a3a4cfafb6f3942b6250a21ed43c150023a80e3d"
+      "bytes": 8124,
+      "sha256": "8d8d06a1b5cb0e3950dbad8019b8618b29450d7cef10dce44eddd5b6cdf77933"
     },
     {
       "path": "src/graphics/proceduralAssets.ts",
@@ -1491,13 +1521,18 @@
     },
     {
       "path": "src/graphics/quality.ts",
-      "bytes": 7617,
-      "sha256": "c048d2e66344668b4db35963171e4a167b5606d7e09f9bc5e6963789a232dc82"
+      "bytes": 8614,
+      "sha256": "513f427bd3eaa06320a52dc3b09cfed146c8d5e725f341c191ffde6aef8608c3"
     },
     {
       "path": "src/graphics/rainFront.ts",
       "bytes": 2895,
       "sha256": "8204ee73e3641f42002754efdba9993dc3c40a0462983fbf065c670521775fe3"
+    },
+    {
+      "path": "src/graphics/reflectionBudget.ts",
+      "bytes": 1410,
+      "sha256": "7dbf8c3848f9ae524a449c8d6bd4cae061e29f8aaad032e533317d27c3104a60"
     },
     {
       "path": "src/graphics/riverArt.ts",
@@ -1556,8 +1591,8 @@
     },
     {
       "path": "src/graphics/waterAndEffects.ts",
-      "bytes": 25931,
-      "sha256": "400ba2e7ef302d1e49f6b4a3f9303404fad3cae9242329471a695c40f86aeb85"
+      "bytes": 26342,
+      "sha256": "03f76d40f79a3a0cd8e223d36692437c1d53011ffc9646b0aaf41b97a37824f7"
     },
     {
       "path": "src/haptics.ts",
@@ -1591,8 +1626,8 @@
     },
     {
       "path": "src/network/expeditionMultiplayer.ts",
-      "bytes": 12314,
-      "sha256": "2052a109ab695d707beb5bf7318b23a7767030fa1990de1f31b2a4b7e73ea6a5"
+      "bytes": 18463,
+      "sha256": "d9122ff25f87983fe68ec4864c5b9cbc5ad9f4982f106a3d63c08c0689660a6c"
     },
     {
       "path": "src/network/liveGamepad.ts",
@@ -1616,8 +1651,8 @@
     },
     {
       "path": "src/network/networkInterpolation.ts",
-      "bytes": 5413,
-      "sha256": "560a73c137dbcf2829639ab8c6c46fd06715b7e14be30db555c797eed477c93a"
+      "bytes": 6613,
+      "sha256": "d014fe36cc80a1883c582a71b7918ab8ee2703044e2743606760defe9030ada1"
     },
     {
       "path": "src/network/playerReplication.ts",
@@ -1666,8 +1701,8 @@
     },
     {
       "path": "src/relief.ts",
-      "bytes": 300725,
-      "sha256": "4272122d6febf1d2240879258dbedabb0ea21f5eae6d69519c2bc0c9e12a2f5d"
+      "bytes": 303991,
+      "sha256": "d1b3d9fae57da29055882f804e8c5a2a4e1e0b259e16c64321be8a1760ca0411"
     },
     {
       "path": "src/roadSurface.ts",
@@ -1761,8 +1796,8 @@
     },
     {
       "path": "tests/adaptiveGraphics.test.ts",
-      "bytes": 4932,
-      "sha256": "34b48658f34acc8a6c92c8e84083c619cce4516cdb55f055e85b1db5dfe5c3ce"
+      "bytes": 7023,
+      "sha256": "0eaa231173ac8ff21573ccd6d9ed56c937f8bea32e3f22421c9637e0d5851d08"
     },
     {
       "path": "tests/browser/compatibility.spec.ts",
@@ -1771,8 +1806,8 @@
     },
     {
       "path": "tests/browser/expedition.spec.ts",
-      "bytes": 8742,
-      "sha256": "88aebb336a4d9e2d98e991dc49a4383692ba6d438734d4bae3adcf247ff73316"
+      "bytes": 9810,
+      "sha256": "e7ff2abe5b1874ffe4117eb57a1db06b0e753494c224d9d9cbcc326d62864767"
     },
     {
       "path": "tests/browser/lobby.spec.ts",
@@ -1783,6 +1818,11 @@
       "path": "tests/browser/menu-loading.spec.ts",
       "bytes": 6019,
       "sha256": "9eafbcd9c09c5d16acbc92ffbdac527b51bfab427195906f0775db4d212759c2"
+    },
+    {
+      "path": "tests/browser/pause-and-graphics.spec.ts",
+      "bytes": 3098,
+      "sha256": "86f26a25d26308fd8d4f0bb0f8cbce32c10cc7b0fb06b4166a04985f94eeb7fc"
     },
     {
       "path": "tests/browser/realism.spec.ts",
@@ -1806,8 +1846,8 @@
     },
     {
       "path": "tests/fleet-jump.test.ts",
-      "bytes": 16539,
-      "sha256": "9a1dc9a409206ef1a85195f596b653a05d0d57580d87dea89161687165c3d5e1"
+      "bytes": 16532,
+      "sha256": "c1172d5b705a5dc9090c3a84905e4059debef4ab2f45a2e3aa4a66ee6329929e"
     },
     {
       "path": "tests/gameplay.test.ts",
@@ -1851,13 +1891,23 @@
     },
     {
       "path": "tests/physics-realism.test.ts",
-      "bytes": 17041,
-      "sha256": "8775ce402549e8d301db4fae34380daa5c540120452851a4498dcbf982196a9b"
+      "bytes": 17224,
+      "sha256": "4449407c6e37e580ceee0853b4288ab65d662063205b0711d7f1e9c3f78a65e8"
     },
     {
       "path": "tests/prediction.test.ts",
-      "bytes": 11403,
-      "sha256": "1d25594f2ce8d570acd17ae0efaab054edfd4a214f2a3c335e3bf2f53a2998d3"
+      "bytes": 11679,
+      "sha256": "fc254603657b2712dcc5f427be93f0b9847bdc547c0d7d17757bc985a92c44f6"
+    },
+    {
+      "path": "tests/predictionSmoothness.test.ts",
+      "bytes": 12032,
+      "sha256": "ac8c1271f9ec1e847690ffbf441c699e68e7505f8fdd1cc0d320ed7a9795ff9f"
+    },
+    {
+      "path": "tests/renderBudget.test.ts",
+      "bytes": 3447,
+      "sha256": "ea198e6d5d3db353b82d513e9d84883b9203b17192d38ee4142fb38496db6f0d"
     },
     {
       "path": "tests/serverAddress.test.ts",
@@ -1891,8 +1941,8 @@
     },
     {
       "path": "vercel.json",
-      "bytes": 1012,
-      "sha256": "b3d746604173a89132cf6982f2713d522190410e4f1c497902b28c88647e8131"
+      "bytes": 1116,
+      "sha256": "a9a9f2e4542a2e2d469704f2718416f544e759d8668f077a28d2f41198b7ef3a"
     },
     {
       "path": "vite.config.ts",
@@ -1900,7 +1950,11 @@
       "sha256": "e4e71ab7b3fed9385fc82e5c8b60dbea0bf00db8aca5ea850b72847e055ed9ae"
     }
   ],
-  "revision": "free-hosting-configuration",
+  "revision": "co-op-smoothness-graphics-pause",
   "hotfixVerification": "docs/VERCEL_BUILD_HOTFIX.md",
-  "freeHostingVerification": "docs/FREE_HOSTING_VERIFICATION.md"
+  "freeHostingVerification": "docs/FREE_HOSTING_VERIFICATION.md",
+  "archiveName": "FloodGuard_Online_Coop_Final_Production.zip",
+  "verificationResults": "docs/SMOOTHNESS_RESULTS.json",
+  "currentSourcePreservation": "docs/SOURCE_PRESERVATION_1_2_1.json",
+  "historicalVerification": "docs/FINAL_VERIFICATION.md"
 }

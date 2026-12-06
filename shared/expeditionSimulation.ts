@@ -385,6 +385,7 @@ export class ExpeditionSimulation {
       seat: -2,
       connected: true,
       ack: 0,
+      ackSince: this.world.elapsed,
       hold: 0,
       interaction: "",
       animation: "idle",
@@ -603,7 +604,14 @@ export class ExpeditionSimulation {
         input.seq = raw.seq;
       }
       effective.set(p.id, input);
-      if (p.connected) p.ack = input.seq;
+      if (p.connected) {
+        // Echo when the control actually entered the fixed simulation. The
+        // client can replay the remaining control interval without counting
+        // an entire packet duration again on every state patch. This clock is
+        // exclusively authoritative; no client time controls simulation speed.
+        if (p.ack !== input.seq) p.ackSince = w.elapsed - h;
+        p.ack = input.seq;
+      }
       if (!input.interact) this.interactLatch.delete(p.id);
     }
     const ferry = w.vehicles.ferry,

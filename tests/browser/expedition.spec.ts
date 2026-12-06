@@ -119,7 +119,22 @@ test("two browsers enter the original expedition, drive one truck and restart to
         ? Math.hypot(rendered.x - current.x, rendered.z - current.z)
         : Infinity;
     }), { timeout: 30000 }).toBeLessThan(1);
+    // Escape must work without pointer lock, while menu buttons have focus,
+    // and on a second press. Local pause brakes the driver, never the room.
+    await host.keyboard.press("Escape");
+    await expect(host.getByRole('dialog', { name: 'Expedition pause menu' })).toBeVisible();
+    await expect.poll(async () => (await world(host)).vehicles.truck.brake).toBe(true);
+    const pauseTime = (await world(guest)).elapsed;
+    await host.locator('#pauseControls').focus();
+    await host.keyboard.press("Escape");
+    await expect(host.locator('#pauseCard')).toBeHidden();
+    await host.keyboard.press("Escape");
+    await expect(host.locator('#pauseCard')).toBeVisible();
     await host.keyboard.press("KeyP");
+    await expect(host.locator('#pauseCard')).toBeHidden();
+    await expect.poll(async () => (await world(guest)).elapsed).toBeGreaterThan(pauseTime);
+    await host.keyboard.press("Escape");
+    await expect(host.locator('#pauseCard')).toBeVisible();
     await host
       .getByRole("button", { name: "Restart team expedition", exact: true })
       .click();
@@ -130,6 +145,8 @@ test("two browsers enter the original expedition, drive one truck and restart to
       .poll(async () => (await world(guest)).round)
       .toBe(initial.round + 1);
     expect((await world(guest)).stage).toBe(0);
+    await expect(host.locator('#pauseCard')).toBeHidden();
+    await expect(host.locator('.coop-hud')).not.toHaveAttribute('inert', '');
     // Read-only diagnostics are available only with ?debug; no client teleport or completion API exists.
     expect(await host.evaluate(() => typeof (window as any).__flood)).toBe(
       "undefined",

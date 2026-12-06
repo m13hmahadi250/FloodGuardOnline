@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.1 — co-op motion, rendering and pause maintenance — 6 December 2026
+
+- Fix packet/frame phase errors in local prediction with a server-authored acknowledgement timestamp; smooth correction offsets without filtering all local movement. Preserve bounded authoritative reconciliation.
+- Smooth adaptive snapshot playback, reset its clock after a whole-team outage, and keep passengers/cargo attached to the rendered carrier. Use a separate continuous clock for decorative online animation.
+- Apply one coherent network view per rendered frame instead of resetting models to raw authority and then applying a second presentation pose.
+- Budget full-world planar reflection refreshes independently of driving frame rate; skip redundant reverse-camera mirror work. Allocate AO, bloom and DOF passes only while enabled and release their resources when disabled.
+- Reduce costly optional effects before image resolution, honor the actual display scale, preserve a 0.75 automatic clarity floor, and prevent isolated stalls or repeated old GPU samples from needlessly lowering quality.
+- Implement Escape/P pause/resume, focused-menu keyboard navigation, controls release/braking, accessible graphics settings from pause, and clean co-op room exit. Online local pause continues the shared room.
+- Add visible network timing instruments alongside rendering diagnostics. Approve the two exact locked dependency install scripts and remove only the obsolete Vercel npm cache variable.
+- Bump project/protocol to 1.2.1; deploy both services from this package. Render remains Free, one room, with configurable endpoints/origins. All original assets and missions remain included.
+- See [current verification](docs/SMOOTHNESS_VERIFICATION.md), [network measurements](docs/NETWORK_SMOOTHNESS_FIX.md), and [Bangla update instructions](UPDATE_BANGLA.md). No GitHub upload or live cloud deployment performed.
+
 ## 1.2.0 — Free-hosting configuration
 
 - Change Render Blueprint from paid compute to Free, one instance and one 2–4-player room.

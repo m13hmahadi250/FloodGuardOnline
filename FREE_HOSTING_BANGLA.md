@@ -2,6 +2,8 @@
 
 বর্তমান ওয়েবসাইট: https://floodguardonline.vercel.app
 
+আগের game ইতিমধ্যে deploy করা থাকলে **[1.2.1 update নির্দেশনা](UPDATE_BANGLA.md)** আগে পড়ুন। Lag ও input timing-এর সংশোধন পেতে Render backend ও Vercel frontend দুটোই নতুন সংস্করণে deploy করতে হবে। নিচের নির্দেশনা নতুন করে Free hosting setup করার জন্যও প্রযোজ্য।
+
 ## ১. GitHub আপডেট
 
 ZIP extract করে ভেতরের project folder-এর ফাইলগুলো আগের VS Code project-এ Replace করুন। `.git` বা নিজের `.env` মুছবেন না। আগের Git repository-তেই Terminal থেকে:
@@ -18,7 +20,7 @@ git push origin main
 - Configuration-এ `plan: free`, এক instance, Singapore, এক room (২–৪ জন), `/health` এবং `ALLOWED_ORIGINS=https://floodguardonline.vercel.app` আগে থেকেই দেওয়া আছে।
 - Deploy/Sync করার আগে Free ($0 compute) দেখাচ্ছে কি না নিশ্চিত করুন। Paid workspace, database, disk বা compute নির্বাচন করবেন না। Payment method যোগ করবেন না। কোনো charge দেখালে থামুন। আগে Blueprint তৈরি করলে সেটিতে updated config sync করুন; দ্বিতীয় paid service তৈরি করবেন না।
 - Blueprint UI ব্যবহার করা না গেলে New → Web Service থেকে একই repository, main, Docker runtime, Singapore, Free নির্বাচন করুন; Health Check Path `/health` দিন। `render.yaml`-এর envVars থেকে সব key/value হুবহু দিন। এক instance রাখুন, Auto Deploy বন্ধ রাখুন। Root directory ফাঁকা (repository root), Dockerfile `./Dockerfile`।
-- Service Live হলে Render যে প্রকৃত HTTPS address দেয় সেটি কপি করুন। Browser-এ তার শেষে `/health` যোগ করে খুলুন; `ok: true` এবং `protocolVersion: 1.2.0` দেখা প্রয়োজন। Server ঘুমিয়ে থাকলে প্রায় এক মিনিট বা তার বেশি সময় লাগতে পারে; JSON আসার পরেই room তৈরি করুন।
+- Service Live হলে Render যে প্রকৃত HTTPS address দেয় সেটি কপি করুন। Browser-এ তার শেষে `/health` যোগ করে খুলুন; `ok: true` এবং `protocolVersion: 1.2.1` দেখা প্রয়োজন। Server ঘুমিয়ে থাকলে প্রায় এক মিনিট বা তার বেশি সময় লাগতে পারে; JSON আসার পরেই room তৈরি করুন।
 
 ## ৩. Vercel — আগের website-এ সংযোগ
 

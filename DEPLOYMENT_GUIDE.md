@@ -1,12 +1,16 @@
-# Flood Guard 1.2 — production deployment guide
+# Flood Guard 1.2.1 — production deployment guide
 
 The shortest complete VS Code → GitHub → Render → Vercel instructions are in [README.md](README.md). This guide explains deployment behavior, configurable values and verification. Nothing in this release uploads to GitHub or changes your current website.
+
+## Updating 1.2.0 to 1.2.1
+
+Deploy the backend and frontend together between games. The new server-authoritative input acknowledgement timestamp requires protocol 1.2.1 on both ends. Because `autoDeployTrigger` is off, explicitly use Render **Manual Deploy → Deploy latest commit**, check `/health` for `1.2.1`, then deploy the same commit on Vercel. No endpoint change is needed if your backend hostname is unchanged. See [Bangla update instructions](UPDATE_BANGLA.md).
 
 ## Topology
 
 The Vercel frontend serves the website and bundled assets. A persistent Node.js 24 service runs Colyseus rooms and the authoritative simulation. The public browser connection uses **WSS**, through managed TLS at the backend host. Rooms do not depend on a player's computer, LAN or router. A single public backend supports friends on different networks and in different countries.
 
-Vercel supports WebSockets; this project chooses a separate persistent process because its simulation continuously ticks and rooms reside in memory with process affinity. The supplied Render Docker Blueprint is the minimal supported configuration. Other public persistent Docker/Node hosts can run the same server if they forward WebSocket upgrades, provide TLS and keep one process per service.
+This project deploys a static Vercel frontend and a separate persistent multiplayer process: the simulation continuously ticks and rooms reside in memory with process affinity. The supplied Render Docker Blueprint is the minimal supported configuration. Other public persistent Docker/Node hosts can run the same server if they forward WebSocket upgrades, provide TLS and keep one process per service.
 
 | Component | Build | Runtime |
 | --- | --- | --- |
@@ -54,7 +58,7 @@ For a Vercel Preview, set the backend URL in the Preview environment and explici
 
 `render.yaml` now uses one `free` Docker web service in Singapore, `/health`, automatic redeploy off, and `MAX_ROOMS=1`. It preconfigures `ALLOWED_ORIGINS=https://floodguardonline.vercel.app`. Confirm Free ($0 compute), avoid paid resources and do not add a payment method for this hobby setup. Free service limits include idle spin-down after 15 minutes, roughly minute-long wake-up, possible restarts, and shared hours/bandwidth/build quotas. Open `/health` and wait for JSON before creating a room. Performance on the 0.1 CPU/512 MB instance has not been verified. See [Render Free limits](https://render.com/docs/free).
 
-After deploying, copy the actual assigned HTTPS backend hostname. Open `/health` and confirm `ok`, game `Flood Guard`, protocol `1.2.0`. Enter that hostname with `wss://` in Vercel, without `/health`, then build the frontend. Match client/backend versions. Use manual backend deployment between play sessions because restarting the process ends current rooms.
+After deploying, copy the actual assigned HTTPS backend hostname. Open `/health` and confirm `ok`, game `Flood Guard`, protocol `1.2.1`. Enter that hostname with `wss://` in Vercel, without `/health`, then build the frontend. Match client/backend versions. Use manual backend deployment between play sessions because restarting the process ends current rooms.
 
 For another provider, configure these environment variables, the Dockerfile, public HTTPS and WebSocket upgrade forwarding. The provider must keep the service running independently of a user's terminal. The backend listens privately on HTTP/WS; managed ingress terminates TLS. Do not expose an insecure URL to the HTTPS website.
 

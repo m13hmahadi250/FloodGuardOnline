@@ -1,6 +1,6 @@
 # Flood Guard performance evidence — 1.1
 
-> Historical v1.1 report. For the final 1.2.0 source and current checks, read [docs/FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md). Prior observations below are not re-labelled as current benchmark results.
+> Historical v1.1 report. For current 1.2.1 movement, rendering and pause checks, read [docs/SMOOTHNESS_VERIFICATION.md](docs/SMOOTHNESS_VERIFICATION.md). The [1.2.0 verification](docs/FINAL_VERIFICATION.md) also remains historical. Prior observations below are not re-labelled as current benchmark results.
 
 The upgrade has measured rendering, model-inventory and multiplayer-cost evidence. **It does not have a measured consumer-GPU 60 FPS result.** The available browser uses ANGLE/SwiftShader software rendering. Its short advanced-rendering samples were approximately 1–3 FPS, which establishes that the pipeline renders correctly in this environment, not that it meets the intended playability targets on real hardware.
 

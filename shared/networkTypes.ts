@@ -5,7 +5,7 @@ import type {
   TrafficState,
   VehicleDynamicsState,
 } from "./gameTypes";
-export const PROTOCOL_VERSION = "1.2.0";
+export const PROTOCOL_VERSION = "1.2.1";
 export const ROOM_TYPE = "floodguard";
 export const PLAYER_COLORS = [
   "#efb64e",

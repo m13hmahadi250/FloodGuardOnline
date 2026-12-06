@@ -39,7 +39,8 @@
 .atlas-plate{float:right;width:49%;margin:0 0 10px 24px;position:relative;border:3px double #aca382}.atlas-plate canvas{display:block;width:100%}.atlas-plate figcaption{padding:6px 9px;font:italic 16px Georgia;border-top:1px solid #a39978}
 #op #end .brief-head{padding-bottom:7px}#op #end .brief-goal{font-size:14px}#op #end .brief-goal b{font-size:19px}
 #op #end .brief-steps{border-color:#799988}#op #end .brief-steps b{font-size:15px}#op #end .brief-steps span{font-size:12px}
-#op #pauseCard{left:auto;right:1%;top:2%;bottom:2%;width:min(360px,46vw);transform:none;border-right:8px double #a04032;display:flex;flex-direction:column;justify-content:center;padding:24px}
+#op #pauseCard{left:auto;right:1%;top:2%;bottom:2%;width:min(360px,46vw);transform:none;border-right:8px double #a04032;display:flex;flex-direction:column;justify-content:flex-start;padding:24px;overflow-y:auto;z-index:100}
+#op.local-paused .coop-hud{opacity:.45;pointer-events:none}
 #op #pauseCard[hidden]{display:none}#op #pauseCard p{font-style:italic;margin-bottom:24px}#op #pauseCard button{font-size:20px}#op #pauseCard button:disabled{opacity:.45}
 #op:has(#pauseCard:not([hidden])) footer#keys{left:14px;right:auto;bottom:20px}
 #op:has(#end:not([hidden]))>:is(#topbar,aside,#speedo,article,footer,nav,#phase,#panel,#storyRadio),#op:has(#pauseCard:not([hidden]))>:is(#topbar,aside,#speedo,article,nav,#phase,#panel,#storyRadio){visibility:hidden}
