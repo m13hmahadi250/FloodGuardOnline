@@ -1,12 +1,12 @@
 # Create this backend through Render > New > Blueprint after YOU push the repo.
-# This paid, always-on plan avoids Free-plan idle shutdown/cold-start delays.
-# Review the provider's current price before creating the service.
+# Free hobby deployment: no paid compute or database. Cold starts are expected.
+# Confirm Free ($0) and use a free workspace without a payment method.
 services:
   - type: web
     name: floodguard-multiplayer
     runtime: docker
     region: singapore
-    plan: 0.5c-512mb
+    plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
     numInstances: 1
@@ -21,13 +21,12 @@ services:
       - key: PORT
         value: "10000"
       - key: ALLOWED_ORIGINS
-        # Render prompts for the current exact HTTPS frontend origin(s).
-        # Change this environment value when moving the website domain.
-        sync: false
+        # Public website origin, not a secret. Edit here if the domain changes.
+        value: https://floodguardonline.vercel.app
       - key: TRUST_PROXY_HOPS
         value: "1"
       - key: MAX_ROOMS
-        value: "12"
+        value: "1"
       - key: RECONNECT_SECONDS
         value: "30"
       - key: LOBBY_IDLE_MINUTES

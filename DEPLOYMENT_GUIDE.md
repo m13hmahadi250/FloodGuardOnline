@@ -30,7 +30,7 @@ Frontend values are public, embedded by Vite during build, and require a rebuild
 | `ALLOWED_ORIGINS` | Backend | Required exact HTTPS website origins, comma separated, no wildcard/path/trailing slash |
 | `TRUST_PROXY_HOPS` | Backend | `1` for supplied Render ingress; `0` for direct hosting; configure only for a known trusted proxy topology |
 | `RECONNECT_SECONDS` | Backend | `30` by default, range 1–120; same-session reconnect reservation |
-| `MAX_ROOMS` | Backend | Supplied Render cap `12`; this is admission control, not measured capacity |
+| `MAX_ROOMS` | Backend | Supplied Render Free cap `1`; this is admission control, not measured capacity |
 | `LOBBY_IDLE_MINUTES` | Backend | Supplied Render value `15`; disposes abandoned lobbies |
 | `PUBLIC_ADDRESS` | Backend | Leave unset for this deployment; optional advertised public hostname/port only, without scheme or path |
 
@@ -38,23 +38,21 @@ Use `.env.production.example` and `.env.backend.example` as references for hosti
 
 A production Vercel build warns when public backend configuration is missing and continues the single-player build. A supplied invalid or insecure backend URL/directory still fails with an actionable message. Leave the backend variables unset (do not enter placeholders) until a real backend exists. A public static website without configuration does not silently use itself or localhost as a backend. HTTPS pages reject insecure `ws://` URLs. Local source builds still work for development.
 
-## Existing domain and future domain
+## Current domain and future changes
 
-Current website: `https://floodguardbd.vercel.app`. Planned website: `https://floodguardonline.vercel.app`.
-
-During migration set the backend environment to:
+Current website: `https://floodguardonline.vercel.app`. The Blueprint already sets the exact backend origin:
 
 ```dotenv
-ALLOWED_ORIGINS=https://floodguardbd.vercel.app,https://floodguardonline.vercel.app
+ALLOWED_ORIGINS=https://floodguardonline.vercel.app
 ```
 
-Update the Vercel project/domain settings normally. Keep `VITE_MULTIPLAYER_URL` unchanged if the backend stays at the same host. With `VITE_PUBLIC_APP_URL` omitted, new invitation links automatically follow whichever deployed website is open. If it is configured, update its value to the new website and redeploy the frontend. Update every optional regional backend's allowlist. Remove the retired origin after migration and provide a redirect if old invitation URLs must continue working. No source-code edit is needed.
+If the website changes again, update `render.yaml` and synchronize the Blueprint; update the Vercel domain settings normally. Keep `VITE_MULTIPLAYER_URL` unchanged if the backend stays at the same host. With `VITE_PUBLIC_APP_URL` omitted, new invitation links automatically follow whichever deployed website is open. If it is configured, update its value to the new website and redeploy the frontend. Update every optional regional backend's allowlist. Remove the retired origin after migration and provide a redirect if old invitation URLs must continue working. No source-code edit is needed.
 
 For a Vercel Preview, set the backend URL in the Preview environment and explicitly authorize that preview's exact HTTPS origin. Arbitrary previews are not trusted automatically.
 
 ## Render and persistent-host details
 
-`render.yaml` uses a paid always-on `0.5c-512mb` Docker service in Singapore, one instance, `/health`, and automatic redeploy off. Review current pricing before creating it. Free/sleeping hosts can incur cold-start delays and are not the recommended reliable session host. The Blueprint prompts you for `ALLOWED_ORIGINS`; it does not assume either website domain.
+`render.yaml` now uses one `free` Docker web service in Singapore, `/health`, automatic redeploy off, and `MAX_ROOMS=1`. It preconfigures `ALLOWED_ORIGINS=https://floodguardonline.vercel.app`. Confirm Free ($0 compute), avoid paid resources and do not add a payment method for this hobby setup. Free service limits include idle spin-down after 15 minutes, roughly minute-long wake-up, possible restarts, and shared hours/bandwidth/build quotas. Open `/health` and wait for JSON before creating a room. Performance on the 0.1 CPU/512 MB instance has not been verified. See [Render Free limits](https://render.com/docs/free).
 
 After deploying, copy the actual assigned HTTPS backend hostname. Open `/health` and confirm `ok`, game `Flood Guard`, protocol `1.2.0`. Enter that hostname with `wss://` in Vercel, without `/health`, then build the frontend. Match client/backend versions. Use manual backend deployment between play sessions because restarting the process ends current rooms.
 
@@ -72,7 +70,7 @@ Compose's published port is HTTP/WS; public use still needs a TLS reverse proxy.
 
 A regional directory is optional. Deploy separate identical services, then supply actual secure endpoints in `VITE_MULTIPLAYER_SERVERS`. The lobby probes `/health` with bounded HTTP round trips and chooses the lowest measured healthy region in Auto mode. This is a selection hint, not a latency guarantee. In-game ping uses its own heartbeat.
 
-A room stays on its host region. Invitations include that region identifier; never move an active room just because a joining player is nearer another server. Joining a room code searches configured regions unless a link explicitly pins one. Auto quick matching can also search the directory. Regions have independent room registries and bills; no replicated global registry, live migration or cross-region failover is implemented. Server-side shared authority and client prediction/interpolation help hide jitter but cannot remove geographic latency.
+A room stays on its host region. Invitations include that region identifier; never move an active room just because a joining player is nearer another server. Joining a room code searches configured regions unless a link explicitly pins one. Auto quick matching can also search the directory. Regions have independent room registries and usage quotas or bills; the supplied free setup uses one region only; no replicated global registry, live migration or cross-region failover is implemented. Server-side shared authority and client prediction/interpolation help hide jitter but cannot remove geographic latency.
 
 ## Session security and lifetime
 

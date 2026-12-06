@@ -2,7 +2,7 @@
   "project": "Flood Guard",
   "version": "1.2.0",
   "protocolVersion": "1.2.0",
-  "preparedAt": "2026-12-06T13:34:52.414960+06:00",
+  "preparedAt": "2026-12-06T13:49:23.471580+06:00",
   "archiveRoot": "FloodGuard_Online_Coop_Final_Production",
   "sourceOnly": true,
   "verification": "docs/FINAL_VERIFICATION.md",
@@ -31,8 +31,8 @@
     },
     {
       "path": ".env.backend.example",
-      "bytes": 631,
-      "sha256": "285573de0a204117607d8e0ef602c4a982248bb90b3cc053fc9639d08fe337d6"
+      "bytes": 618,
+      "sha256": "ead92d1dae1cac755370e9873dccde4f84364e9bc769dc4379f3b050b7fc939e"
     },
     {
       "path": ".env.example",
@@ -41,8 +41,8 @@
     },
     {
       "path": ".env.production.example",
-      "bytes": 984,
-      "sha256": "d2fd73148f304fa5cb5c2d90eb922b84fe50e5f610e55e5ce4d622a3e6bf36c9"
+      "bytes": 990,
+      "sha256": "d615f62d1cf3a87712c6b73775bfeadcf506eca8ccf75c39472740436bd709ec"
     },
     {
       "path": ".gitignore",
@@ -66,18 +66,23 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 18938,
-      "sha256": "997c7ec99dbbc2693ad73e34aa40a8eaf212f8c8647415afc4b8b6cc61ce0806"
+      "bytes": 19439,
+      "sha256": "c113eb892cdfab28a266377b29fa6d9be75a734eddc7e6ab9b4d27fbc07f5500"
     },
     {
       "path": "DEPLOYMENT_GUIDE.md",
-      "bytes": 11712,
-      "sha256": "d0eb8dcf76c5bf1d34c64fd0f1770c589f91d952cdeea41dbb11136f3168135e"
+      "bytes": 12031,
+      "sha256": "aa3bfee8327832c2854acdcbae71575fc4a1f196923f18ab37df1d90d56c75e7"
     },
     {
       "path": "Dockerfile",
       "bytes": 895,
       "sha256": "d080910a00e3084ce9d389f04ee308085e213ea46dbc56575882d74762ec6dd0"
+    },
+    {
+      "path": "FREE_HOSTING_BANGLA.md",
+      "bytes": 4951,
+      "sha256": "58cc61e789f1fb22e9702e9435784d044ec59c6411236698bc7858bc81c3b540"
     },
     {
       "path": "GRAPHICS_ARCHITECTURE.md",
@@ -91,8 +96,8 @@
     },
     {
       "path": "KNOWN_ISSUES.md",
-      "bytes": 9746,
-      "sha256": "e33d22d069e7fe70a147624ab3f38c3a55218d12186fd7e38f97862a199b5751"
+      "bytes": 9884,
+      "sha256": "ebbece7b1793bf814ca20f4f4fc129f8d03b2d8d8ce17fb02bdae4f50bb9feb5"
     },
     {
       "path": "MULTIPLAYER_ARCHITECTURE.md",
@@ -126,8 +131,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13806,
-      "sha256": "e1eeda516d4d9c6f596ed528a789216832f2077bb6388260d0a59b63e5bad5b1"
+      "bytes": 14867,
+      "sha256": "70450c8bf7ad43c1b25d3f53c8e19d988bd890f44b94cb3284b9fabcdcdb0cb4"
     },
     {
       "path": "START-COOP.bat",
@@ -193,6 +198,11 @@
       "path": "docs/FINAL_VERIFICATION.md",
       "bytes": 16525,
       "sha256": "09a499388414b1370d498ab513b62aa59046ddaf78fb487337ca6b372b865d9c"
+    },
+    {
+      "path": "docs/FREE_HOSTING_VERIFICATION.md",
+      "bytes": 1920,
+      "sha256": "6497342a1e0e789d9655bc20a668bfe90b7ffaa3c32a899b66261192e32a1ab3"
     },
     {
       "path": "docs/LOCAL_WSS_VERIFICATION.json",
@@ -1196,8 +1206,8 @@
     },
     {
       "path": "render.yaml",
-      "bytes": 1089,
-      "sha256": "162b653288785e9584fc713dc51cdf67e0bd6bd22063dba844c9f86246ea3e0f"
+      "bytes": 1054,
+      "sha256": "62f61497573639a112eb1e78373ff59a7a713cac3e13ade6b58e279b0a755012"
     },
     {
       "path": "scripts/check-deployment.mjs",
@@ -1211,8 +1221,8 @@
     },
     {
       "path": "server/DEPLOYMENT_NOTES.md",
-      "bytes": 10364,
-      "sha256": "62b5faaa445cf89c42728d1617620ccbf54ff435aaa53376cd5faaedb0f93a25"
+      "bytes": 10557,
+      "sha256": "775268e249db0509cbb0e0f149dbcc99078409b5fddaa748c9e8548079088bd3"
     },
     {
       "path": "server/config/config.ts",
@@ -1890,6 +1900,7 @@
       "sha256": "e4e71ab7b3fed9385fc82e5c8b60dbea0bf00db8aca5ea850b72847e055ed9ae"
     }
   ],
-  "revision": "vercel-deployment-hotfix",
-  "hotfixVerification": "docs/VERCEL_BUILD_HOTFIX.md"
+  "revision": "free-hosting-configuration",
+  "hotfixVerification": "docs/VERCEL_BUILD_HOTFIX.md",
+  "freeHostingVerification": "docs/FREE_HOSTING_VERIFICATION.md"
 }

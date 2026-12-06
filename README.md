@@ -1,6 +1,8 @@
 # Flood Guard — Online Co-op Final Production Source
 
-**Release 1.2.0 — Vercel deployment hotfix · Multiplayer protocol 1.2.0 · Node.js 24.x**
+**Release 1.2.0 — Vercel hotfix + free-hosting configuration · Multiplayer protocol 1.2.0 · Node.js 24.x**
+
+**Start here:** [Free deployment in Bangla](FREE_HOSTING_BANGLA.md). The Render Blueprint now explicitly uses `plan: free`, one instance, one room (2–4 players), and the exact website origin `https://floodguardonline.vercel.app`. Stay within free-tier limits, use a free workspace without a payment method, and do not approve paid resources. Free compute is not a performance or uptime guarantee.
 
 **Build fix:** Vercel can now build and serve the game before a multiplayer backend is configured. Single-player does not require the backend. Set a real secure backend endpoint later to enable automatic online co-op connections. Invalid or insecure configured endpoints still fail validation. See [hotfix verification](docs/VERCEL_BUILD_HOTFIX.md).
 
@@ -11,7 +13,7 @@ The final ZIP includes frontend, backend, shared simulation, assets, dependency 
 ## Deployment in three steps
 
 1. Extract the project, open its folder in VS Code, and upload the extracted source to your GitHub repository yourself.
-2. Create the persistent backend using the supplied **Render Blueprint**. Set its allowed website origins and copy its real public URL.
+2. Create the backend using the supplied **Render Free Blueprint**. The current website origin is already configured; copy the real public backend URL.
 3. Connect your repository to your existing **Vercel** project and deploy. You may do this before step 2 for single-player. Once the backend is deployed, set its real URL and redeploy to enable online co-op from different internet connections.
 
 Players do **not** need the same Wi-Fi/LAN, a local server, port forwarding, a VPN, or a separate game installation after production services are deployed.
@@ -25,11 +27,11 @@ Players do **not** need the same Wi-Fi/LAN, a local server, port forwarding, a V
 | Invitation website | Current page by default; optional canonical URL | `VITE_PUBLIC_APP_URL` |
 | Optional regional directory | Separately deployed compatible servers | `VITE_MULTIPLAYER_SERVERS` |
 
-**There are no hardcoded production website or server hosts in application code.** The current website is `https://floodguardbd.vercel.app`; the planned website is `https://floodguardonline.vercel.app`. Both are examples for your hosting settings, not fixed runtime destinations.
+**There are no hardcoded production website or server hosts in application code.** The current website is `https://floodguardonline.vercel.app`. The previous domain is retired for this configuration. The exact current origin is preconfigured in `render.yaml`, not hardcoded into game logic.
 
 ## 1. Extract and open in VS Code
 
-1. Extract the complete release ZIP (`FloodGuard_Online_Coop_Final_Production_Fixed.zip` for this hotfix). If updating an existing Git checkout, copy the extracted project contents over its working folder without deleting `.git` or local environment files. Review the changes, commit and push normally; do not initialize Git again.
+1. Extract the complete release ZIP (`FloodGuard_Online_Coop_Free_Hosting.zip` for this release). If updating an existing Git checkout, copy the extracted project contents over its working folder without deleting `.git` or local environment files. Review the changes, commit and push normally; do not initialize Git again.
 2. Open the extracted folder containing `package.json` in VS Code.
 3. Install **Node.js 24** with npm. For an optional local development check, open Terminal → New Terminal:
 
@@ -53,11 +55,11 @@ Upload the extracted project, not only the ZIP. Keep `package.json`, `render.yam
 ## 3. Deploy the multiplayer backend
 
 1. Open [Render](https://dashboard.render.com), choose **New → Blueprint**, connect your repository and select its branch.
-2. Review the service from `render.yaml`: Docker, Singapore region, **one instance**, `/health`, and an always-on **billable** `0.5c-512mb` plan. Review the provider's current price before creation. A sleeping/free service introduces cold starts and is not the recommended production configuration.
-3. When Render asks for **`ALLOWED_ORIGINS`**, enter your actual HTTPS website origin without a trailing slash. For your current and future websites during migration:
+2. Review the service from `render.yaml`: Docker, Singapore region, **one Free instance ($0 compute)**, `/health`, and one room. Use a free workspace, no payment method, no paid resources; stop if the confirmation shows a charge.
+3. **`ALLOWED_ORIGINS`** is already supplied by the Blueprint. Verify it matches your actual HTTPS website without a trailing slash:
 
 ```dotenv
-ALLOWED_ORIGINS=https://floodguardbd.vercel.app,https://floodguardonline.vercel.app
+ALLOWED_ORIGINS=https://floodguardonline.vercel.app
 ```
 
 4. Create the service and wait until it is Live. Copy the **actual assigned public HTTPS URL**, including any service-name suffix.
@@ -68,12 +70,14 @@ ALLOWED_ORIGINS=https://floodguardbd.vercel.app,https://floodguardonline.vercel.
 | --- | --- |
 | `NODE_ENV` | `production` |
 | `HOST` / `PORT` | `0.0.0.0` / `10000` |
-| `ALLOWED_ORIGINS` | You supply exact HTTPS website origins |
+| `ALLOWED_ORIGINS` | `https://floodguardonline.vercel.app` |
 | `TRUST_PROXY_HOPS` | `1` for supplied Render ingress; `0` for direct hosting |
 | `RECONNECT_SECONDS` | `30` |
-| `MAX_ROOMS` | `12` admission cap; not a measured capacity guarantee |
+| `MAX_ROOMS` | `1` room, 2–4 players; not a measured capacity guarantee |
 | `LOBBY_IDLE_MINUTES` | `15` |
 | Instances / automatic redeploy | `1` / off |
+
+Free services can sleep after 15 minutes without incoming requests/messages. Open the backend `/health` URL and wait until it returns JSON before creating a room; waking may take about a minute or longer. Restarts erase in-memory rooms. Free compute is 0.1 CPU and 512 MB; four-player performance on this plan has not been measured. Free hours, bandwidth and build minutes are limited; without a payment method Render suspends services or new builds instead of charging for those overages. Keep Vercel on Hobby for personal, non-commercial use. See [Render Free limits](https://render.com/docs/free).
 
 Use **Manual Deploy → Deploy latest commit** between play sessions when updating the backend. A backend restart ends its in-memory rooms. Deploy compatible frontend and backend versions together. Leave `PUBLIC_ADDRESS` unset for this topology. Manual Docker Web Service and other persistent-host instructions are in [Backend deployment notes](server/DEPLOYMENT_NOTES.md).
 
@@ -93,12 +97,12 @@ VITE_MULTIPLAYER_URL=wss://YOUR-ACTUAL-BACKEND-HOST
 
 For Preview deployments, configure the same frontend variables for Preview and add the preview's exact HTTPS origin to backend `ALLOWED_ORIGINS`. Wildcard origins are intentionally rejected.
 
-## 5. Move to the new website domain
+## 5. Future domain changes (not needed for this release)
 
-1. In Vercel, configure/rename the project or domain to serve `floodguardonline.vercel.app` using Vercel's normal domain settings.
-2. Add `https://floodguardonline.vercel.app` to backend **`ALLOWED_ORIGINS`** and restart/deploy the backend between sessions. Retain the old origin during the transition if it remains active.
+1. The current website `floodguardonline.vercel.app` is already configured. If you move again, configure the new domain in Vercel.
+2. Update `ALLOWED_ORIGINS` in `render.yaml` (or in the backend dashboard if not using a Blueprint) to the exact new origin and deploy between sessions. Retain the old origin during the transition only if it remains active.
 3. Keep `VITE_MULTIPLAYER_URL` unchanged unless the backend also moves. If using regions, update each region's origin allowlist.
-4. **Leave `VITE_PUBLIC_APP_URL` unset** to make new invitation links automatically follow the website currently open. If you deliberately use a canonical invitation URL, change that variable to `https://floodguardonline.vercel.app` and redeploy the frontend.
+4. **Leave `VITE_PUBLIC_APP_URL` unset** to make new invitation links automatically follow the website currently open. If you deliberately use a canonical invitation URL, change that variable to the new domain and redeploy the frontend.
 5. Verify the new domain with two devices, then remove the old allowed origin when it is retired. Old links require an appropriate Vercel redirect or the old domain to remain available.
 
 Only hosting settings/environment variables change. Room codes, matchmaking, maps, secure connections and new invitations do not depend on either domain being hardcoded.
@@ -115,7 +119,7 @@ Two players can complete supported co-op missions; three or four can divide more
 
 ## 7. Optional multiple server regions
 
-A single public backend already supports worldwide connections. For several regions, deploy this same backend separately in each chosen region, with one instance per service and the same exact frontend allowlist. Each service incurs its own hosting cost.
+A single public backend already supports worldwide connections. For several regions, deploy this same backend separately in each chosen region, with one instance per service and the same exact frontend allowlist. For the zero-cost configuration, use only the single supplied service. Additional services consume shared free quotas or incur charges if paid resources are selected.
 
 Set **`VITE_MULTIPLAYER_SERVERS`** in Vercel to a JSON array and redeploy. Use actual public addresses:
 

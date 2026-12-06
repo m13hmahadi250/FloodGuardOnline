@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — Free-hosting configuration
+
+- Change Render Blueprint from paid compute to Free, one instance and one 2–4-player room.
+- Preconfigure the active HTTPS origin `https://floodguardonline.vercel.app` and update setup instructions, examples and free-tier caveats. Preserve Vercel hotfix, all source, assets, dependency lockfile and multiplayer protocol.
+- See [Bangla quickstart](FREE_HOSTING_BANGLA.md) and [verification](docs/FREE_HOSTING_VERIFICATION.md). No cloud deployment performed.
+
 ## 1.2.0 — Vercel deployment hotfix
 
 - Allow Vercel builds with no multiplayer endpoint; continue rejecting malformed, private, placeholder and insecure configured endpoints.

@@ -6,10 +6,10 @@ The supported topology is **one persistent Node.js 24 process**, behind the host
 
 1. Extract the final project. Upload its contents to your own GitHub repository through VS Code, with `package.json`, `Dockerfile`, `render.yaml` and `vercel.json` at the repository root.
 2. Sign in to [Render](https://dashboard.render.com), choose **New → Blueprint**, connect that repository and select its branch. Render reads the root `render.yaml`.
-3. Review the service creation screen. The Blueprint selects a paid, always-on `0.5c-512mb` plan, Singapore region and **one** instance. Review Render's current price before creating it. No service, account or payment has been created by supplying this project.
-4. Set the required `ALLOWED_ORIGINS` value to your exact current HTTPS website origin(s), without paths or trailing slashes. During a domain migration, include both the old and new origins, separated by a comma. Create the Blueprint. Wait for the `floodguard-multiplayer` service to show **Live**. Docker performs `npm ci`, compiles the server, and starts the compiled entry point as an unprivileged user. Render forwards both HTTP and WebSockets through its HTTPS endpoint.
+3. Review the service creation screen. The Blueprint selects `plan: free`, Singapore region and **one** instance. Verify Free ($0 compute) and use a free workspace without a payment method; do not approve paid resources. No service, account or payment has been created by supplying this project.
+4. Verify the preconfigured `ALLOWED_ORIGINS=https://floodguardonline.vercel.app`, without a trailing slash. If the domain changes, update the Blueprint with the exact new origin. Create the Blueprint. Wait for the `floodguard-multiplayer` service to show **Live**. Docker performs `npm ci`, compiles the server, and starts the compiled entry point as an unprivileged user. Render forwards both HTTP and WebSockets through its HTTPS endpoint.
 5. Copy the **actual public URL shown by Render**. It can include an automatically chosen suffix; do not assume the example hostname is yours. Open `https://YOUR-ACTUAL-SERVICE.onrender.com/health`. Expect JSON with `ok: true` and protocol `1.2.0`.
-6. In your existing Vercel project, set the production environment variable `VITE_MULTIPLAYER_URL=wss://YOUR-ACTUAL-SERVICE.onrender.com` and deploy/redeploy the frontend. Use only the hostname here, with no `/health` suffix. The bundled build validation rejects missing or insecure production backend addresses.
+6. In your existing Vercel project, set the production environment variable `VITE_MULTIPLAYER_URL=wss://YOUR-ACTUAL-SERVICE.onrender.com` and deploy/redeploy the frontend. Use only the hostname here, with no `/health` suffix. The bundled build validation permits a missing endpoint for single-player-first deployment, but rejects supplied invalid or insecure production addresses.
 7. Open your deployed website and choose Online co-op on two devices, create a room, join its room code, mark both players Ready, and start. Add a third/fourth player to exercise your intended room size. The deployment checklist below is the final check of **your** real hosting, TLS, mobile/Wi-Fi and latency.
 
 ### Settings already included
@@ -22,16 +22,16 @@ The supported topology is **one persistent Node.js 24 process**, behind the host
 | Host / port | `0.0.0.0` / `10000` | Render ingress reaches the HTTP/WebSocket server |
 | Health path | `/health` | Hosting readiness/liveness |
 | `NODE_ENV` | `production` | Enforces explicit secure frontend origins |
-| `ALLOWED_ORIGINS` | You configure exact HTTPS origin(s) | No hardcoded production website |
+| `ALLOWED_ORIGINS` | `https://floodguardonline.vercel.app` | Exact browser origin; configurable |
 | `TRUST_PROXY_HOPS` | `1` | Reads the final ingress-added address, not a caller-supplied first address |
-| `MAX_ROOMS` | `12` | Conservative room admission cap, **not** a measured capacity guarantee |
+| `MAX_ROOMS` | `1` | One room for 2–4 players; **not** a measured capacity guarantee |
 | `RECONNECT_SECONDS` | `30` | Holds a disconnected player's seat briefly |
 | `LOBBY_IDLE_MINUTES` | `15` | Disposes abandoned lobbies |
 | Auto deploy | Off | Deploy backend updates manually between play sessions |
 
 Use **Manual Deploy → Deploy latest commit** after future backend changes. Keep the app client and backend protocol compatible. If you add a second public frontend domain, append its exact `https://...` origin to `ALLOWED_ORIGINS`, comma separated, and redeploy the backend. Preview URLs are intentionally not authorized automatically.
 
-The supplied plan avoids Render Free's documented idle spin-down. A Free service can be used for evaluation, but its wake-up delay and discretionary restarts are unsuitable for a claim of reliable production sessions. Runtime compute, bandwidth and provider availability remain hosting requirements, not properties that a ZIP can guarantee.
+This release deliberately uses Render Free for hobby use. After 15 idle minutes the service may sleep; open `/health` and wait for JSON before playing. Cold starts and discretionary restarts can interrupt sessions. The free 0.1 CPU/512 MB plan has not been load-tested for four players. Runtime compute, bandwidth and provider availability remain hosting requirements, not properties that a ZIP can guarantee. See [Render Free limits](https://render.com/docs/free).
 
 ## HTTPS/WSS and reverse-proxy behavior
 
