@@ -1,0 +1,28 @@
+{
+  "measuredAt": "2026-12-05T20:41:54.165Z",
+  "runtime": "v24.22.3",
+  "measurement": "WebSocket message payload bytes only; excludes TCP/TLS framing and initial full state. Server and four SDK clients run in one local process. No GPU/FPS inference. Original moving road traffic and the new physical telemetry are synchronized in both scenarios.",
+  "command": "node --import tsx tests/network-benchmark.ts",
+  "idle": {
+    "scenario": "Mission 2: four crew seated, truck stationary",
+    "clients": 4,
+    "wallSeconds": 3.037,
+    "simulationSeconds": 3,
+    "incomingBytesPerSecondPerClient": [4189, 4189, 4189, 4189],
+    "incomingMessagesPerSecondPerClient": [19.76, 19.76, 19.76, 19.76],
+    "simulationTicks": 90,
+    "simulationTickMs": {"p50": 0.4278, "p95": 1.7786, "max": 7.4543},
+    "samplesWithChangedDiscreteGameJSON": 0
+  },
+  "driving": {
+    "scenario": "Mission 2: authoritative truck acceleration, four crew",
+    "clients": 4,
+    "wallSeconds": 3.021,
+    "simulationSeconds": 3.033,
+    "incomingBytesPerSecondPerClient": [5744, 5744, 5744, 5744],
+    "incomingMessagesPerSecondPerClient": [19.86, 19.86, 19.86, 19.86],
+    "simulationTicks": 91,
+    "simulationTickMs": {"p50": 0.3635, "p95": 0.7383, "max": 3.0586},
+    "samplesWithChangedDiscreteGameJSON": 0
+  }
+}

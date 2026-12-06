@@ -1,0 +1,52 @@
+{
+  "scope": "Blank-canvas capability probe only. Not game compatibility, real Safari/Firefox, or performance verification.",
+  "results": [
+    {
+      "engine": "firefox",
+      "options": {},
+      "launch": true,
+      "version": "159.0",
+      "capabilities": {
+        "webgl2": false,
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0"
+      },
+      "error": null
+    },
+    {
+      "engine": "firefox-forced-software",
+      "options": {
+        "firefoxUserPrefs": {
+          "gfx.webrender.software": true,
+          "webgl.force-enabled": true
+        }
+      },
+      "launch": true,
+      "version": "159.0",
+      "capabilities": {
+        "webgl2": false,
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0"
+      },
+      "error": null
+    },
+    {
+      "engine": "webkit",
+      "options": {},
+      "launch": false,
+      "version": null,
+      "capabilities": null,
+      "error": "Error: browserType.launch: \n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551 Host system is missing dependencies to run browsers. \u2551\n\u2551 Please install them with the following command:      \u2551\n\u2551                                                      \u2551\n\u2551     sudo npx playwright install-deps                 \u2551\n\u2551                                                      \u2551\n\u2551 Alternatively, use apt:                              \u2551\n\u2551     sudo apt-get install libgtk-4-1\\                 \u2551\n\u2551         libgraphene-1.0-0                            \u2551\n\u2551                                                      \u2551\n\u2551 <3 Playwright Team                                   \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d"
+    }
+  ],
+  "webkitAfterLocalHostDependencies": {
+    "engine": "webkit",
+    "localDependencies": "/workspace/scratch/dcae9d9270cf/webkit-libs/usr/lib/x86_64-linux-gnu",
+    "launch": true,
+    "version": "27.2",
+    "capabilities": {
+      "webgl2": true,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "renderer": "Apple GPU"
+    },
+    "error": null
+  }
+}

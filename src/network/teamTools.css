@@ -1,0 +1,84 @@
+/* The field tools open only on request; the expedition's compact HUD stays visible. */
+#op .team-tools-dialog[hidden],#op .team-tools-dialog [hidden]{display:none!important}
+#op .team-tools-dialog{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:#061c27c9;backdrop-filter:blur(7px);pointer-events:auto;color:#edf3e8;font:13px/1.45 system-ui,sans-serif;text-shadow:none;overscroll-behavior:contain}
+#op .team-dialog-shell{width:min(900px,100%);max-height:calc(100dvh - 36px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #779e8d80;border-radius:16px;background:#102d37;box-shadow:0 24px 80px #0007}
+#op .team-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px 14px;border-bottom:1px solid #71978c44;background:#153942}
+#op .team-dialog-heading small{font-size:10px;letter-spacing:.18em;color:#d4bc7f}
+#op .team-tools-dialog h2{font:500 30px/1.1 Georgia,serif;margin:6px 0 8px;color:#fbf1d4}
+#op .team-tools-dialog h3{font:600 14px/1.4 system-ui;margin:0;color:#f2eed9}
+#op .team-dialog-heading p{margin:0;font-size:11px;color:#bbd0c8}
+#op .team-tools-dialog button,#op .team-tools-dialog select,#op .team-tools-dialog input{font:inherit;appearance:auto;border:1px solid #86ac9b70;border-radius:6px;background:#1a424a;color:#f0f3df;min-height:36px;padding:8px 11px;touch-action:manipulation}
+#op .team-tools-dialog button{cursor:pointer;white-space:normal;line-height:1.3}
+#op .team-tools-dialog button:hover{background:#2b5b5b;border-color:#e3c887}
+#op .team-tools-dialog button:disabled{opacity:.5;cursor:default}
+#op .team-tools-dialog button:focus-visible,#op .team-tools-dialog input:focus-visible,#op .team-tools-dialog select:focus-visible,#op .team-tools-dialog canvas:focus-visible{outline:2px solid #f3cd78;outline-offset:3px}
+#op .team-tools-dialog button[aria-pressed="true"],#op .team-tools-dialog button[aria-selected="true"]{border-color:#efcc7c;background:#34594d;color:#fff3cd}
+#op .team-tools-dialog .team-close{flex:0 0 auto;font-size:12px;min-height:34px}
+#op .team-tabs{display:flex;gap:6px;padding:12px 24px 0}
+#op .team-tabs button{flex:1}
+#op .team-feedback{min-height:18px;color:#ecd48f;font-size:11px;padding:0 24px;margin:10px 0 0}
+#op .team-feedback:empty{display:none}
+#op .team-tab-body{overflow:auto;min-height:0;padding:16px 24px 24px;scrollbar-color:#71978c #12303a}
+#op .team-explanation{margin:0 0 16px;color:#c0d1c9;font-size:12px;max-width:74ch}
+#op .team-command-context{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-bottom:16px}
+#op .team-command-context label,#op .team-role-picker label,#op .team-chat-form label{display:flex;flex-direction:column;gap:5px;color:#c2d2c9;font-size:11px}
+#op .team-command-context select{width:100%;min-width:0;font-size:12px}
+#op .team-command-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#op .team-command-grid button{min-height:52px;text-align:left;padding:12px 14px;background:#1b454b}
+#op .team-command-grid button[data-team-command="help"],#op .team-command-grid button[data-team-command="danger"]{background:#5d3f34;border-color:#d69f64}
+#op .team-role-picker{border-top:1px solid #73938744;margin-top:18px;padding-top:16px;max-width:300px}
+#op .team-role-picker select{font-size:12px}
+#op .team-task-list{display:grid;gap:10px}
+#op .team-task-list:empty:before{content:'Task assignments will appear when the crew starts its expedition.';display:block;padding:25px 15px;color:#bed1c9;text-align:center}
+#op .team-task-card{padding:14px;border:1px solid #6a938654;border-radius:9px;background:#14333c}
+#op .team-task-card[data-task-status="accepted"]{border-left:3px solid #74c7ad}
+#op .team-task-card[data-task-status="complete"]{background:#153d37;border-color:#6fb88966}
+#op .team-task-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#op .team-task-top small{font-size:10px;color:#bbd0bd;text-align:right}
+#op .team-task-description{margin:7px 0 10px;color:#c5d3cc;font-size:12px}
+#op .team-task-card progress{display:block;appearance:auto;height:7px;width:100%;border:0;border-radius:9px;accent-color:#78cfb0;background:#0a222b}
+#op .team-task-progress{font-size:10px;color:#bfd4c7;margin:5px 0 10px}
+#op .team-task-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#op .team-task-actions button,#op .team-task-actions select{min-height:32px;padding:6px 9px;font-size:11px;max-width:100%}
+#op .team-task-actions select{max-width:180px}
+#op .team-report{margin-top:16px;background:#2b4c41;border:1px solid #b8bf7b88;border-radius:8px;padding:16px;color:#f1e7bc}
+#op .team-chat-log{height:clamp(180px,42dvh,390px);overflow:auto;background:#0b2530;border:1px solid #6e958866;border-radius:8px;padding:12px 14px;scrollbar-color:#71978c #12303a}
+#op .team-chat-log:empty:before{content:'Crew commands and messages appear here.';color:#a2beb6}
+#op .team-chat-log p{display:flex;flex-direction:column;gap:3px;margin:0;padding:10px 0;border-bottom:1px solid #6b958526;overflow-wrap:anywhere}
+#op .team-chat-log p:last-child{border-bottom:0}
+#op .team-chat-log strong{font-size:11px;font-weight:600}
+#op .team-chat-log span{font-size:13px;color:#ebf1e7}
+#op .team-chat-log [data-message-kind="command"] span{color:#d3cfac;font-style:italic}
+#op .team-chat-form{margin-top:14px}
+#op .team-chat-form input{width:100%;font-size:14px;min-height:42px}
+#op .team-chat-form>div{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+#op .team-chat-count{font-size:10px;color:#b3cbbf}
+#op .team-chat-form button{min-width:132px;background:#315e50}
+#op .team-map-dialog .team-dialog-shell{width:min(1260px,100%);height:min(860px,calc(100dvh - 36px))}
+#op .team-map-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid #71978c44}
+#op .team-map-toolbar button,#op .team-map-toolbar select{min-height:32px;font-size:11px;padding:6px 9px}
+#op .team-map-toolbar label{font-size:11px;color:#c7d8ca;margin-left:auto;display:flex;gap:6px;align-items:center}
+#op .team-map-content{display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:0;flex:1}
+#op .team-map-surface{min-height:0;position:relative;overflow:hidden;background:#d7ccb0;display:flex;flex-direction:column}
+#op .team-map-surface canvas{display:block;width:100%;height:0;min-height:0;flex:1 1 0;touch-action:none;cursor:grab}
+#op .team-map-caption{flex:0 0 auto;pointer-events:none;background:#123b3b;color:#f2ebd0;font-size:10px;padding:7px 12px;border-top:1px solid #789b8866}
+#op .team-map-sidebar{display:flex;flex-direction:column;min-height:0;border-left:1px solid #779b8855;padding:12px;gap:10px;overflow:hidden}
+#op .team-map-filters{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#op .team-map-filters label{display:flex;gap:6px;align-items:center;font-size:10px;color:#cedccd;cursor:pointer}
+#op .team-map-filters input{appearance:auto;width:13px;height:13px;min-height:0;margin:0;padding:0;accent-color:#b8cc81}
+#op .team-map-selection{padding:11px;background:#224642;border-radius:7px;color:#e8ebce;font-size:11px;min-height:65px;overflow-wrap:anywhere}
+#op .team-map-selection-actions{display:flex;gap:6px;flex-wrap:wrap}
+#op .team-map-selection-actions button{font-size:10px;min-height:30px;padding:6px 8px}
+#op .team-map-contacts{min-height:0;overflow:auto;flex:1;display:flex;flex-direction:column;gap:5px}
+#op .team-map-contact{display:grid;grid-template-columns:6px 1fr;gap:2px 8px;text-align:left;flex:0 0 auto;background:#163c43!important;padding:8px!important}
+#op .team-map-contact i{grid-row:1/3;width:5px;border-radius:3px}
+#op .team-map-contact strong{font-size:11px;font-weight:600;overflow-wrap:anywhere}
+#op .team-map-contact small{font-size:10px;color:#c4d5c8;line-height:1.4;overflow-wrap:anywhere}
+#op .coop-team-summary{pointer-events:auto;margin-top:7px;width:100%;background:#193e3dd9;border:1px solid #84b09b5c;border-radius:5px;color:#d6e6cb;padding:6px 8px;font:10px/1.4 system-ui;text-align:left;cursor:pointer}
+@media(max-width:800px){
+ #op .team-tools-dialog{padding:8px}#op .team-dialog-shell{max-height:calc(100dvh - 16px);border-radius:10px}#op .team-dialog-heading{padding:14px}#op .team-tools-dialog h2{font-size:25px}#op .team-tabs{padding:10px 14px 0}#op .team-feedback{padding:0 14px}#op .team-tab-body{padding:14px}#op .team-map-dialog .team-dialog-shell{height:calc(100dvh - 16px)}#op .team-map-content{grid-template-columns:minmax(0,1fr) 225px}#op .team-map-sidebar{padding:8px}#op .team-map-filters{grid-template-columns:1fr}#op .team-map-toolbar{padding:8px}
+}
+@media(max-width:580px){
+ #op .team-dialog-heading{gap:8px}#op .team-dialog-heading small{font-size:8px}#op .team-dialog-heading p{font-size:10px}#op .team-command-context{grid-template-columns:1fr}#op .team-command-grid{gap:6px}#op .team-command-grid button{font-size:11px;min-height:48px;padding:9px}#op .team-tabs button{font-size:11px;min-height:40px;padding:8px}#op .team-task-top{flex-direction:column;gap:3px}#op .team-task-top small{text-align:left}#op .team-map-content{display:flex;flex-direction:column}#op .team-map-surface{height:48%;flex:1 1 48%;min-height:200px}#op .team-map-sidebar{height:40%;flex:1 1 40%;border-left:0;border-top:1px solid #779b8855;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);gap:6px}#op .team-map-filters{grid-column:1;grid-row:1/3;grid-template-columns:1fr 1fr;gap:3px}#op .team-map-selection{grid-column:2;grid-row:1;padding:7px;min-height:0;max-height:65px;overflow:auto;font-size:10px}#op .team-map-selection-actions{grid-column:2;grid-row:2}#op .team-map-contacts{grid-column:1/3;grid-row:3;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:4px}#op .team-map-toolbar{gap:4px}#op .team-map-toolbar label{margin-left:0}#op .team-map-toolbar button,#op .team-map-toolbar select{font-size:10px;min-height:32px;padding:5px 7px}#op .team-map-contact small{font-size:9px}#op .team-map-contact strong{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){#op .team-tools-dialog{backdrop-filter:none}}

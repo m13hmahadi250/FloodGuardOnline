@@ -1,0 +1,229 @@
+{
+  "manifestVersion": "2.0.0",
+  "project": "Bangladesh Flood Rescue — বন্যার প্রহরী",
+  "description": "Local runtime asset manifest documenting all downloaded CC0/MIT 3D glTF/GLB models, PBR texture maps, HDRI environment maps, and audio files bundled in public/assets/.",
+  "assets": [
+    {
+      "localFilename": "public/assets/models/fern_02/fern_02_1k.gltf",
+      "category": "model_gltf",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf",
+      "creator": "Rico Cilliers & Janisirc via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/fern_02)",
+      "modificationsMade": "Loaded via GLTFLoader with companion .bin and 1K diffuse/normal/ARM textures, normalized and cloned across raised earthen islands and porch banks."
+    },
+    {
+      "localFilename": "public/assets/models/shrub_02/shrub_02_1k.gltf",
+      "category": "model_gltf",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/shrub_02/shrub_02_1k.gltf",
+      "creator": "Rico Cilliers & Janisirc via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/shrub_02)",
+      "modificationsMade": "Loaded via GLTFLoader with companion .bin and 1K diffuse/normal/ARM textures, normalized and cloned across raised earthen island shorelines and house compounds."
+    },
+    {
+      "localFilename": "public/assets/environment/kloppenheim_06_puresky_1k.hdr",
+      "category": "environment_hdri",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloppenheim_06_puresky_1k.hdr",
+      "creator": "Greg Zaal (Original) & Jarod Guest (Sky edits) via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/kloppenheim_06_puresky)",
+      "modificationsMade": "Loaded via RGBELoader and converted with PMREMGenerator for physically based sky/water environment reflections with controlled environmentIntensity."
+    },
+    {
+      "localFilename": "public/assets/textures/waternormals.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/waternormals.jpg",
+      "creator": "Three.js Authors (mrdoob / three.js examples)",
+      "license": "MIT License",
+      "requiredAttribution": "Copyright © 2010-2026 three.js authors (MIT)",
+      "modificationsMade": "Tiled and dual-scrolled in opposite directions inside FloodWaterSurface GLSL normal perturbation shader."
+    },
+    {
+      "localFilename": "public/assets/textures/corrugated_iron_02_diff_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_02/corrugated_iron_02_diff_1k.jpg",
+      "creator": "Sergej Majboroda & Jenelle van Heerden via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/corrugated_iron_02)",
+      "modificationsMade": "Used at 1K resolution with repeat tiling and SRGBColorSpace on stilted Bangladeshi tin roofs."
+    },
+    {
+      "localFilename": "public/assets/textures/corrugated_iron_02_nor_gl_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_02/corrugated_iron_02_nor_gl_1k.jpg",
+      "creator": "Sergej Majboroda & Jenelle van Heerden via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/corrugated_iron_02)",
+      "modificationsMade": "Applied as OpenGL tangent-space normalMap (LinearSRGBColorSpace) for high-relief corrugated tin roof ridges."
+    },
+    {
+      "localFilename": "public/assets/textures/corrugated_iron_02_rough_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_02/corrugated_iron_02_rough_1k.jpg",
+      "creator": "Sergej Majboroda & Jenelle van Heerden via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/corrugated_iron_02)",
+      "modificationsMade": "Applied as roughnessMap on corrugated tin roof materials."
+    },
+    {
+      "localFilename": "public/assets/textures/bamboo_wall_diff_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bamboo_wall/bamboo_wall_diff_1k.jpg",
+      "creator": "Amal Kumar via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/bamboo_wall)",
+      "modificationsMade": "Used at 1K resolution (SRGBColorSpace) on rural Bangladeshi bamboo house walls."
+    },
+    {
+      "localFilename": "public/assets/textures/bamboo_wall_nor_gl_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bamboo_wall/bamboo_wall_nor_gl_1k.jpg",
+      "creator": "Amal Kumar via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/bamboo_wall)",
+      "modificationsMade": "Applied as OpenGL normalMap on woven bamboo walls."
+    },
+    {
+      "localFilename": "public/assets/textures/bamboo_wall_rough_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bamboo_wall/bamboo_wall_rough_1k.jpg",
+      "creator": "Amal Kumar via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/bamboo_wall)",
+      "modificationsMade": "Applied as roughnessMap on woven bamboo walls."
+    },
+    {
+      "localFilename": "public/assets/textures/clay_plaster_diff_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_plaster/clay_plaster_diff_1k.jpg",
+      "creator": "Amal Kumar via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/clay_plaster)",
+      "modificationsMade": "Used at 1K resolution on plastered mud/masonry village house and school shelter walls."
+    },
+    {
+      "localFilename": "public/assets/textures/clay_plaster_nor_gl_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_plaster/clay_plaster_nor_gl_1k.jpg",
+      "creator": "Amal Kumar via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/clay_plaster)",
+      "modificationsMade": "Applied as OpenGL normalMap on plastered masonry and mud walls."
+    },
+    {
+      "localFilename": "public/assets/textures/clay_plaster_rough_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_plaster/clay_plaster_rough_1k.jpg",
+      "creator": "Amal Kumar via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/clay_plaster)",
+      "modificationsMade": "Applied as roughnessMap on plastered masonry and mud walls."
+    },
+    {
+      "localFilename": "public/assets/textures/wood_planks_diff_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_diff_1k.jpg",
+      "creator": "Amal Kumar via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/wood_planks)",
+      "modificationsMade": "Applied to rescue boat wooden deck/benches, house porch decks, and docks."
+    },
+    {
+      "localFilename": "public/assets/textures/wood_planks_nor_gl_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_nor_gl_1k.jpg",
+      "creator": "Amal Kumar via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/wood_planks)",
+      "modificationsMade": "Applied as OpenGL normalMap on wooden decks, boat benches, and docks."
+    },
+    {
+      "localFilename": "public/assets/textures/wood_planks_rough_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_rough_1k.jpg",
+      "creator": "Amal Kumar via Poly Haven",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/wood_planks)",
+      "modificationsMade": "Applied as roughnessMap on wooden decks, boat benches, and docks."
+    },
+    {
+      "localFilename": "public/assets/textures/bark_brown_02_diff_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg",
+      "creator": "Poly Haven (CC0)",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/bark_brown_02)",
+      "modificationsMade": "Applied as diffuse map on coconut palm, mango/rain-tree trunks, and floating log debris."
+    },
+    {
+      "localFilename": "public/assets/textures/bark_brown_02_nor_gl_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_nor_gl_1k.jpg",
+      "creator": "Poly Haven (CC0)",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/bark_brown_02)",
+      "modificationsMade": "Applied as OpenGL normalMap on tree trunks and floating timber logs."
+    },
+    {
+      "localFilename": "public/assets/textures/bark_brown_02_rough_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_rough_1k.jpg",
+      "creator": "Poly Haven (CC0)",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/bark_brown_02)",
+      "modificationsMade": "Applied as roughnessMap on tree trunks and floating timber logs."
+    },
+    {
+      "localFilename": "public/assets/textures/concrete_floor_worn_001_diff_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.jpg",
+      "creator": "Poly Haven (CC0)",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/concrete_floor_worn_001)",
+      "modificationsMade": "Applied as diffuse map on concrete stilts, school shelter stairs, clinic pillars, and canal bridge piers."
+    },
+    {
+      "localFilename": "public/assets/textures/concrete_floor_worn_001_nor_gl_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_1k.jpg",
+      "creator": "Poly Haven (CC0)",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/concrete_floor_worn_001)",
+      "modificationsMade": "Applied as OpenGL normalMap on concrete stilts, stairs, and bridge piers."
+    },
+    {
+      "localFilename": "public/assets/textures/concrete_floor_worn_001_rough_1k.jpg",
+      "category": "texture",
+      "originalSourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_rough_1k.jpg",
+      "creator": "Poly Haven (CC0)",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "requiredAttribution": "None required (CC0 via polyhaven.com/a/concrete_floor_worn_001)",
+      "modificationsMade": "Applied as roughnessMap on concrete stilts, stairs, and bridge piers."
+    },
+    {
+      "localFilename": "public/assets/audio/river_lap_loop.wav",
+      "category": "audio",
+      "originalSourceUrl": "Generated locally in project build pipeline (16-bit PCM WAV)",
+      "creator": "Bangladesh Flood Rescue Project Team",
+      "license": "CC0 1.0 Universal / Apache-2.0",
+      "requiredAttribution": "None required",
+      "modificationsMade": "Synthesized offline 22.05 kHz 16-bit PCM seamless river water lapping loop."
+    },
+    {
+      "localFilename": "public/assets/audio/rescue_chime.wav",
+      "category": "audio",
+      "originalSourceUrl": "Generated locally in project build pipeline (16-bit PCM WAV)",
+      "creator": "Bangladesh Flood Rescue Project Team",
+      "license": "CC0 1.0 Universal / Apache-2.0",
+      "requiredAttribution": "None required",
+      "modificationsMade": "Synthesized offline 22.05 kHz 16-bit PCM dual-harmonic boarding chime."
+    },
+    {
+      "localFilename": "public/assets/river/mango-canopy.webp",
+      "category": "texture",
+      "creator": "Created for this edition",
+      "modificationsMade": "Original seeded branch-and-leaf painting, shared by distant crowns."
+    }
+  ]
+}

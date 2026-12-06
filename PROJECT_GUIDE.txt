@@ -1,0 +1,628 @@
+চরের ঘাটে উদ্ধার — বর্তমান সংস্করণ (৪ ডিসেম্বর ২০২৬)
+
+১। প্রথম মিশন
+গ্রামের রাস্তা থেকে ডিপোয় গিয়ে ত্রাণ তুলুন। ট্রাক নিয়ে ফেরিতে উঠুন, ফেরি নিয়ে অপর ঘাটে যান। ক্রেন দিয়ে নৌকা ও মাল নামান। মিনি-ম্যাপের নির্দেশ ধরে পরিবারের ঘাটে যান। নৌকা ধীরে ভিড়িয়ে E চেপে ধরে দুজনকে তুলুন। স্কুলে নামালে উদ্ধার সম্পূর্ণ হবে।
+
+২। কোন পরিবর্তন কোথায় পাবেন
+src/graphics/atlasLandscape.ts → addAtlasLandscape(): পাড়ের উচ্চতা থেকে ভেজা ও শুকনো মাটির রং বেছে নেয়। পলির গায়ে একই মাটির দানা দেখা যায়। Low-তে জমির কম ত্রিভুজ আঁকে। পানির গভীরতার তথ্য দুটো মানেই সমান।
+src/graphics/landingBank.ts → plantLandingBank(), marketSkiff(): ছোট ঝোপ একসঙ্গে আঁকে। স্থানীয় ডিঙির তলা, দুই প্রান্ত, তক্তা ও বসার আসন কোডে বানানো।
+src/graphics/proceduralAssets.ts → createTinHouseMesh(): টিনের ছাদ ও ভেজা খুঁটি তৈরি হয় এখানে। src/relief.ts → house(): বাড়ির প্রস্থ, গভীরতা, দেয়াল ও ছাদ বেছে নেয়। দূরে গেলে বাড়ির কম অংশ এঁকে ছাদের আকৃতি বজায় রাখে।
+src/graphics/atmosphere.ts → LOOKS: দিনের আলো, আকাশ, কুয়াশা ও আলোর তীব্রতা। src/graphics/waterAndEffects.ts → riverWaves, sampleWaterHeight(): একই ঢেউয়ের সূত্র শেডারে ও নৌকার হিসাবে যায়।
+src/relief.ts → step(): প্রতি সেকেন্ডে ১২০টি ছোট ধাপে ট্রাক ও নৌকার গতি এবং ধাক্কা হিসাব করে। houseWalls হলো রাস্তার বাড়ির দেয়াল। hullStations ও wetObstacles দিয়ে নৌকার মাথা, মাঝ ও পেছনের সঙ্গে ঘাট ও ক্রেনের পায়ের স্পর্শ মাপে। frame() চাকার উচ্চতা, নৌকার চার পাশের ঢেউ ও পর্দার দৃশ্য হালনাগাদ করে।
+src/graphics/humanFigure.ts → createHuman(): চরিত্রের শরীর, পোশাক, হাত, জুতা ও জোড় তৈরি করে। src/graphics/boardingPose.ts → reachContact(): হাত বা পায়ের নির্দিষ্ট লক্ষ্যে পৌঁছানোর জন্য কনুই বা হাঁটু কতটা বাঁকবে তা দুই হাড়ের দৈর্ঘ্য থেকে বের করে।
+src/relief.ts → boardingActors, reachContact(), boardPerson(), arrivals: ঘাট থেকে ডেকে আসা, হাত বদল, বোটে ভর নেওয়া ও আসনে বসার ক্রম। স্কুলে নামা শুরু হয় চলন্ত নৌকার আসনের প্রকৃত অবস্থান থেকে।
+src/atlas.css: ছোট বা মাঝারি স্ক্রিনে মিশনের লেখা ও নিয়ন্ত্রণের জায়গা ভাগ করে। src/storage/saveSystem.ts এবং relief.ts-এর saveCkpt()/restoreFrom() পুরোনো প্রগ্রেস পড়তে ব্যবহার হয়।
+docs/REFERENCES.md: কোন এলাকার কোন ছবি বা ভিডিও দেখা হয়েছে, কোন সময়ে কী দেখা যায় এবং তার কোন অংশ গেমে ব্যবহার হয়েছে। docs/VALIDATION.md: পরীক্ষার পদ্ধতি, ফলাফল এবং বাকি যাচাই। docs/before.jpg ও docs/after.jpg একই ক্যামেরার আসল গেমপ্লে। docs/boarding.jpg যাত্রী ওঠার সময় নেওয়া।
+public/assets/asset-manifest.json ও licenses/: ব্যবহৃত মডেল-টেক্সচারের উৎস ও অনুমতি। চালাতে Windows-এ START-GAME.bat অথবা এই ফোল্ডারে node serve.mjs চালান। Vercel-এর সেটিং vercel.json ফাইলে।
+
+আগের সংস্করণের নথি এরপর রয়েছে। কোডের বর্তমান অবস্থান খুঁজতে ফাংশনের নাম দিয়ে সার্চ করুন।
+
+মিশনের পর্দা ও নৌকায় উদ্ধার
+
+মিশনের তথ্য ও নিয়ন্ত্রণ
+src/atlas.css
+উপরে বাঁয়ে বর্তমান কাজ ও পরিসংখ্যান দেখায়। ডানে Options খুললে শব্দ, ক্যামেরা, গ্রাফিক্স ও অন্যান্য নিয়ন্ত্রণ পাওয়া যায়। Pause আলাদা থাকে। বাংলা রেডিও বার্তায় বক্তার নাম আর মূল সংলাপ ভিন্ন রঙে দেখায়।
+
+মিনি-ম্যাপ
+src/relief.ts — map()
+চালানোর সময় গ্রিড রাস্তার সঙ্গে সরে। নিচের স্কেল থেকে দূরত্ব বোঝা যায়। তীরটি নিজের অবস্থান ও দিক দেখায়। স্পন্দিত চিহ্নটি বর্তমান গন্তব্য।
+
+ঘাট থেকে নৌকার আসনে
+src/relief.ts — boardingActors, rescueLine ও boardPerson()
+ঘাটে নৌকা স্থির রেখে E ধরে রাখুন। যাত্রীরা বিরতি দিয়ে এগোন। হাঁটু ও কনুইয়ের ভঙ্গি বদলায়, তারপর প্রত্যেকে নির্দিষ্ট বেঞ্চে বসে। নৌকার ওঠানামার সঙ্গে দড়ির এক প্রান্ত নড়ে। স্ট্রেচারের রোগীর জন্য আলাদা ভঙ্গি ব্যবহার করা হয়।
+
+মানুষের গঠন ও জুতা
+src/graphics/humanFigure.ts — createHuman(), footwear() ও poseHuman()
+বয়স, গায়ের রং ও শারীরিক গঠন যাত্রী অনুযায়ী নির্ধারিত। পোশাকভেদে স্যান্ডেল, বন্ধ জুতা ও বুট দেখা যায়। বসা ও দাঁড়ানোর সময় একই ধরনের জুতা থাকে।
+
+নৌকা ও ফেরির ঢেউ
+src/graphics/vesselFoam.ts — trail() ও শেডার
+গতির সঙ্গে ঢেউয়ের দৈর্ঘ্য ও বিস্তার বদলায়। ফেনার প্রান্ত চারদিকে ধীরে মিলিয়ে যায়। বাঁক নেওয়ার পর আগের ঢেউ নদীর আগের জায়গাতেই থাকে।
+
+ঘাটের মাটি, ট্রাক ও চাকার গ্রিপ
+
+ঘাটের ভেজা মাটি
+src/relief.ts, লাইন ৪২৫ ও ৪৩১
+ঘাটের ঢাল ও চাকার পথে একই মাটির ছবি ভিন্ন অনুপাতে বসানো হয়েছে। public/assets/textures/ ফোল্ডারে landing_mud নামের তিনটি ছবি আছে। diff মাটির রং দেয়, nor_gl ছোট ঢেলা ও খাঁজে আলোর দিক বদলায়, আর rough কোন অংশে আলো বেশি ছড়াবে তা ঠিক করে।
+
+নদীর পাড়ের পাথর
+src/relief.ts, লাইন ৮৩৫ থেকে
+public/assets/models/bank-rocks/rocks.gltf থেকে স্ক্যান করা পাথরের আকৃতি আসে। প্রতিটি আকৃতি একাধিক স্থানে আঁকতে InstancedMesh ব্যবহার করা হয়েছে। পাথরগুলো চলার পথের বাইরে সাজানো। ছবির ও মডেলের উৎস licenses/Poly-Haven-Landing.txt ফাইলে দেওয়া আছে।
+
+ট্রাকের কাচ ও আলো
+src/graphics/vehicles.ts, লাইন ১৬৬ ও ২২৪ থেকে
+সামনের কাচ কাত করে বসানো হয়েছে। পাশের কাচের চারটি কোণের অবস্থান আলাদা করে নির্ধারণ করা হয়েছে। সামনের নিচে দুই পাশে ওয়াইপার আছে। কেবিনের ছাদের দুই প্রান্তে ছোট অ্যাম্বার বাতি ট্রাকের প্রস্থ বোঝায়।
+
+আকাশ ও প্রতিফলন
+src/relief.ts, লাইন ২১৯ থেকে এবং src/graphics/atmosphere.ts
+HDR আকাশ লোড হলে সেটি দৃশ্যের পরিবেশের আলো ও প্রতিফলনের উৎস হয়। দিনের আলো কীভাবে দেখা যাবে, সেটি বদলাতে atmosphere.ts দেখুন।
+
+পাকা রাস্তা থেকে কাদায় নামা
+src/relief.ts, লাইন ৪৪১৮ থেকে
+ট্রাকের বাঁ ও ডান পাশে মাটি আলাদা করে পরীক্ষা করা হয়। এক পাশ কাদায় গেলে সংস্পর্শের মান অর্ধেক, দুই পাশ গেলে পূর্ণ। সেই মান ও বৃষ্টির তীব্রতা থেকে গ্রিপ বের হয়। গ্রিপ ব্রেক, ত্বরণ এবং বাঁক নেওয়ার সীমায় ব্যবহৃত হয়।
+
+ফেরি ও চরিত্র পরিচালনা
+W ধরে ইঞ্জিনের থ্রটল বাড়ান। ছেড়ে দিলে সেটিং ধরে রাখে। S দিয়ে কমান, Space দিয়ে থামানোর নির্দেশ দিন। F দিয়ে হাল ছাড়ুন। চলন্ত ফেরিতে হাঁটতে পারবেন। হালের পাশে ফিরে E ধরে নিয়ন্ত্রণ নিন। Shift ধরে দৌড়ান। ডান পাশের সিঁড়িতে উঠে পাটাতন ঘুরে বাঁ পাশের সিঁড়ি দিয়ে ছাদে উঠুন।
+src/world/ferryDeck.ts পাটাতন ও সিঁড়ির উচ্চতা হিসাব করে। src/graphics/portVessels.ts ধাপ ও রেলিং তৈরি করে। src/graphics/vehicles.ts কেবিনের কাঠামো ও স্বচ্ছ কাচ বানায়। src/relief.ts চালক বসায় এবং চলন্ত ডেকের সঙ্গে চরিত্রের অবস্থান মিলিয়ে রাখে।
+
+ফ্লাডগার্ড । কোড পড়ার নির্দেশিকা
+
+চালানোর পদ্ধতি
+উইন্ডোজে পুরো জিপ খুলে START-GAME.bat চালান। প্রস্তুত গেমটি dist ফোল্ডারে আছে। সোর্স পরিবর্তনের পর প্রকল্পের মূল ফোল্ডারে npm ci এবং npm run build চালালে নতুন dist তৈরি হবে। কাজ করার সময় npm run dev দিয়ে স্থানীয় সার্ভার চালানো যায়।
+
+সোর্স থেকে পর্দা পর্যন্ত
+index.html থেকে src/main.tsx চলে। মেনুতে মিশন বাছলে অভিযান খোলে। src/relief.ts দৃশ্য তৈরি করে, ইনপুট পড়ে, নির্দিষ্ট সময়ের ছোট ধাপে গতি ও সংঘর্ষ গণনা করে, তারপর ক্যামেরা ও পর্দার তথ্য আঁকে। public/assets-এ মডেল, শব্দ ও টেক্সচার আছে। dist-এ একই উপকরণের প্রকাশযোগ্য কপি থাকে।
+
+হাঁটা, লাফ ও ক্যামেরা
+W/S ক্যামেরার সামনের ও পেছনের দিক বেছে নেয়। A/D একই ক্যামেরার বাঁ ও ডান দিক বেছে নেয়। কোণাকুণি হাঁটলে দুই অক্ষের গতিকে একসঙ্গে স্বাভাবিক করা হয়। স্পেস চাপার প্রথম ধাপে ঊর্ধ্বমুখী বেগ দেওয়া হয়। পরের ধাপগুলোতে মাধ্যাকর্ষণ বেগ কমায় এবং আগের মাটির উচ্চতায় চরিত্র ফিরে আসে। ফেরির কিনারা ও ঘাটের বাধা পরীক্ষা করে অনুভূমিক অবস্থান গ্রহণ করা হয়। চরিত্রের মুখ হাঁটার দিকে মসৃণভাবে ঘোরে। ক্যামেরা ঘোরাতে Free look চালিয়ে মাউস ঘোরান।
+
+বর্তমান সংস্করণের লাইন ধরে অনুসন্ধান
+src/relief.ts • লাইন 130 — ঘাটের বাঁক ও রাস্তার কেন্দ্র।
+src/relief.ts • লাইন 820 — ফেরির দৃশ্যমান বাধার মাপ।
+src/relief.ts • লাইন 2138 — ট্রাক পাড় ছাড়ার সঙ্গে সঙ্গে গতিবেগ সংরক্ষণ।
+src/relief.ts • লাইন 2180 — ফেরিতে ট্রাক ও ট্রেলার পার্ক করার শর্ত।
+src/relief.ts • লাইন 2404 — ক্রেনের হুক, দোল ও মাল তোলা।
+src/relief.ts • লাইন 4255 — চরিত্র ডেক বা ঘাটে পা রাখতে পারবে কি না।
+src/relief.ts • লাইন 4322 — লাফের উচ্চতা ও বেগের স্মৃতি।
+src/relief.ts • লাইন 4419 — পাশে ও সামনে হাঁটার গতি।
+src/relief.ts • লাইন 4425 — লাফের পরের উচ্চতা নির্ণয়।
+src/relief.ts • লাইন 4474 — ক্যামেরার কোণ থেকে পৃথিবীর অবস্থানে গতি রূপান্তর।
+src/relief.ts • লাইন 4835 — কীবোর্ড থেকে সামনের ও পেছনের নির্দেশ।
+src/relief.ts • লাইন 4921 — হাঁটার দিকে মুখ ফেরানো।
+src/relief.ts • লাইন 5572 — ক্যামেরার অনুসরণ অবস্থান।
+
+৪. src/  — সোর্স কোড (প্রতিটি ফাইলের কাজ)
+--------------------------------------------------------------------------------------------------------------------------------
+[ এন্ট্রি ও মেনু ]
+main.tsx             Browser entry। URL hash #relief হলে relief.ts (Convoy গেম) চালু; নইলে React App (মেনু + village scene)।
+App.tsx              React screen-ফ্লো (মেইন মেনু → গেম), saved score, user preference। Village scene mount করে।
+components/GameMenus.tsx   সব মেনু: Start Rescue, Mission Select, Settings, Credits, Pause। v13: লেভেলের নাম/তারা/আনলক এখানে দেখায়।
+components/HUD.tsx   Village (পুরোনো) মোডের HUD। Convoy গেমের HUD relief.ts-এর ভেতরেই DOM দিয়ে বানানো।
+components/Minimap.tsx     Village scene-এর মিনিম্যাপ। (Convoy-এর মিনিম্যাপ relief.ts-এর map() ফাংশন।)
+components/GraphicsLab.tsx শিক্ষণ/ডিবাগ প্যানেল: wireframe, axes, collider দেখানো।
+index.css            সব CSS: মেনু, HUD (FLOODGUARD উপরের বার, গতি-গেজ, minimap বক্স, crane panel, reverse-camera ফ্রেম)।
+
+[ গেমের মূল ]
+relief.ts            ★ আসল গেম (≈৫৪০০ লাইন)। 3D দুনিয়া বানানো, সব গাড়ির physics (step()), মিশন state machine (stage 0..6),
+                     ক্রেন, উদ্দেশ্য-তালিকা, HUD, minimap, সেভ/রিজিউম, debug hook। ফাইলের একদম ওপরের কমেন্টে সেকশন-মানচিত্র আছে।
+levels.ts            ছয় লেভেলের ডেটা: নাম, বাংলা নাম, ডিপো, কার্গো, চ্যানেল গেটের সংখ্যা, বাইপাস/বন্ধ রাস্তা, briefing টেক্সট, তারার লক্ষ্য।
+                     → নতুন লেভেল বা মাল বদলাতে এখানে হাত দাও।
+story.ts             `chapters` তালিকা: প্রতিটি অধ্যায়ের শিরোনাম, বক্তা (যেমন শিউলি · কদমতলী) ও বাংলা রেডিও-বার্তা; relief.ts HUD-এর নিচে দেখায়।
+dispatchGear.ts      অধ্যায়-ভিত্তিক equipment case (rounded খোল + strap + canvas লেবেল) বানায়; relief.ts ও sceneManager.ts ব্যবহার করে।
+
+[ physics ও গণিত — পরীক্ষাযোগ্য, three.js ছাড়া ]
+heliSim.ts           হেলিকপ্টার ফ্লাইট-মডেল (rotor rpm, উঠা/নামা, hover assist, v13: gust, translational lift, ground effect, weathervane)।
+trailerSim.ts        ট্রেলারের কোণ/axle গণিত (hitch, jack-knife সীমা, footprint)। ট্রেলারযুক্ত মিশনে এই হিসাব চলে।
+geometry2d.ts        2D ঘূর্ণিত বাক্স (OBB) ও SAT সংঘর্ষ-পরীক্ষা: পার্কিং, ক্রেন clearance, ডক বাধা।
+roadSurface.ts       রাস্তার কাদা-অংশ (মাটির grip কম) তৈরি ও "কাদার ওপর আছি কি?" পরীক্ষা।
+
+[ 3D মডেল ও গ্রাফিক্স — src/graphics/ ]
+graphics/proceduralAssets.ts   গ্রাম বানানোর সব procedural 3D: টিনের বাড়ি, বোট (open/canopy/RIB), গাছ, মেঘ, উপকরণ। মানুষ বানানোর
+                     createVillagerCharacterMesh() এখানে — v13-এ এটা humanFigure.ts-কে ডাকে (পুরোনো খেলনা-মানুষ Legacy নামে রাখা আছে)।
+graphics/humanFigure.ts  ★ v13: বাস্তব অনুপাতের মানুষ — মাথা, নাক, চোখ, কান, চুল, হাতের আঙুল, ভাঁজওয়ালা শাড়ি/লুঙ্গি/কুর্তা, লাইফজ্যাকেট।
+                     leftArmPivot/rightArmPivot, upperBody, lowerBody, standingLegs/seatedLegs নামগুলো ধরে রাখে (animation এগুলোর ওপর নির্ভর করে)।
+graphics/vehicles.ts   ট্রাক মডেল (কেবিন, চাকা, গ্রিল, headlight, brake light, ফ্ল্যাটবেড, suspension) ও ট্রেলার মডেল।
+                     → "গাড়িটা কোথায়?"  উত্তর: এখানে createTruck()।
+graphics/cargo.ts      ক্রেনে তোলার জিনিস: ক্রেট, কিট, স্ট্রেচার, জেনারেটর/ফুয়েল/বস্তা প্যালেট (মাপ, ওজন, lifting eye সহ)।
+graphics/helicopter.ts হেলিকপ্টারের মডেল: ফিউজিলাজ, ৪-ব্লেড rotor + blur disc, tail rotor, চাকা, winch arm, হুক ও কেবল।
+graphics/ship.ts       কার্গো জাহাজ: hull, ব্রিজ, ফানেল, ৩টি প্যালেট স্লট, বোট-cradle।
+graphics/shoals.ts     ★ v13: নদীর চর (বাড়ির পাশে বালুচর) ও দ্বীপ; দৃশ্য + অগভীরে আটকানো/দ্বীপে ধাক্কার ডেটা।
+graphics/floodplain.ts নদীর পাড় ও বন্যা-প্লাবিত জমি (bankHeight, bankOutlines)।
+graphics/ghat.ts       ঘাটের পরিবেশ: যাত্রী, বাজার, পথচারী, রাস্তার যানবাহন (update loop সহ)।
+graphics/riverArt.ts   নৌকার lofted hull জ্যামিতি ও গাছ/লতার batching (কম draw call)।
+graphics/atmosphere.ts আকাশ, আলো, fog, দিন/সন্ধ্যা (blue-hour) look — L বোতামে বদলায়।
+graphics/waterAndEffects.ts  পানির shader (ঢেউ, ফেনা, প্রতিফলন) ও boat wake particle; sampleWaterHeight()।
+graphics/assetPipeline.ts    local glTF/texture/HDR/audio লোড, progress দেখানো, PBR material বানানো।
+graphics/sceneManager.ts     পুরোনো Village scene-এর পরিচালক (input, boat physics, NPC, camera সংযোগ)।
+
+[ শব্দ ]
+expeditionSound.ts   Convoy গেমের Web Audio: ট্রাক diesel (RPM/load/gear), ফেরির ভারী ইঞ্জিন, outboard, ক্রেন winch, rotor, ধাক্কা, chime।
+audio/vehicleVoices.ts   গাড়ি-ভেদে ইঞ্জিনের রেসিপি (cylinder pulse, pitch)।
+audio/soundEngine.ts     Village scene-এর procedural শব্দ।
+
+[ ইনপুট ]
+controller.ts        Gamepad axis/button → throttle/steer/action (keyboard-এর পাশাপাশি)।
+haptics.ts           Controller vibration (ধাক্কা, কাদা, ইঞ্জিন)।
+
+[ পুরোনো Village scene (simulation/, world/, storage/, types/) ]
+simulation/boatController.ts   Village বোটের dynamics ও collision।
+simulation/cameraController.ts Village scene-এর ক্যামেরা (বোট অনুসরণ, মসৃণ)।
+simulation/npcSystem.ts        গ্রামবাসী: অপেক্ষা → ওঠা → নামানো।
+world/mapData.ts      Village scenery-র অবস্থান ও spatial lookup।
+world/missions.ts     Village (পুরোনো) মিশনের তালিকা; v13-এ নাম/উপশিরোনাম ছয় লেভেলের সাথে মিলিয়ে বদলানো আছে।
+world/fleet.ts        বোটের গুণাবলী (গতি, acceleration, ঘোরা, draft) — Convoy গেমেও ব্যবহার হয় (BS)।
+storage/saveSystem.ts localStorage-এ save (bfr_save_v1) যাচাই ও লোড। Convoy-এর checkpoint-এর key: flood_v5_ckpt_l1..6।
+types/game.ts         শেয়ার্ড TypeScript টাইপ (মিশন, ইনপুট, HUD snapshot, save)।
+
+--------------------------------------------------------------------------------------------------------------------------------
+
+বর্তমান ঘাট ও নদীর ফাইল
+src/world/westLanding.ts — বাঁকের দূরত্ব, র‍্যাম্পের কেন্দ্র ও ডেকের সীমানা।
+src/graphics/riverFleetFinish.ts — ট্রাকের রং ও আঁকা নকশা।
+src/graphics/paddy.ts — ধানের পাতার জ্যামিতি ও বাতাসে দোলা।
+src/world/monsoon.ts — ঝোড়ো হাওয়ার অনুভূমিক বেগ।
+
+আগের সংস্করণগুলোর বিস্তারিত নোট ও ইতিহাস
+FLOODGUARD v26 | রিভার রেসকিউ · graphics lab edition
+Compared with published v25 fb040be7dae83ecfbcfc80435d98373ce2bcc64a.
+Open Mission 1 for the Bhola rescue and the two motor-pool drills. Mission 5 has the cargo ship. Mission 6 has the helicopter and moving rain over the boat leg. Unzip and use node serve.mjs to play dist. Source: npm ci, npm run dev. Production: npm run lint and npm run build.
+
+Exam materials
+  docs/v26/STORYBOARD.md — এক পাতায় মিশনের স্থান, দৃশ্য, শব্দ, কাজ ও পরের ধাপ।
+  docs/v26/VALIDATION.md — v25 baseline, prior 28 goals and new 50-item status, reproduction, device and timings.
+  docs/v26/CREDITS.md — reference photographs, material candidates and original Bengali voice assets.
+  docs/v26/ship-Low.mp4 / launch-High.mp4 — measured ship turn/stop and three wave directions. Clips use controlled simulation time.
+  tests/water_capture.py — executable method to generate both clips on a local machine.
+
+1. Wakes | জাহাজের নাকের দুই পাশ আর পেছনের প্রপেলার আলাদা উৎস। জাহাজ ঘুরলেও পুরোনো ফেনা তার আগের জায়গা থেকে ছড়ায়। Show Mission 5 cruising/turning, then brake.
+Say: “Each parcel stores its birth position, heading and age, so a turn leaves a curved trail.”
+2. Waves | বোটের চার পাশে একই ঢেউয়ের উচ্চতা নিই। নিচে নামতে থাকা নাকের দিকে পানি উঠে এলে একটি আঘাত হয়। একই ঢেউ প্রতি ফ্রেমে শব্দ করে না। Show Mission 1 in open water or play the launch clip.
+Say: “The bow closing speed triggers one synchronized splash, sound and optional vibration.”
+3. Water color and weather | মাটির উচ্চতা একবার টেক্সচারে রাখা হয়েছে। অগভীর পাড়ে রং আর আলো বদলায়। মিশন ছয়ে বৃষ্টির পর্দা নদী পার হয়। Show a shallow edge, then the storm mission.
+Say: “One terrain-derived texture drives the shallow-water color on both quality settings.”
+4. Rescue and practice | নৌকা ধীরে ঘাটে আনলে যাত্রী নামে। অনুশীলন করলে মূল চেকপয়েন্ট অক্ষত থাকে। মিশন দুইয়ে দশ মিনিটের খাবার সরবরাহ ঐচ্ছিক। Show the two drills in Mission 1's motor pool.
+Say: “Practice runs share the interaction checks but never write campaign progress.”
+5. Radio | ডাকের উৎস কোথায় তার ওপর শব্দ বাম-ডান হয়। শব্দ বন্ধ থাকলেও বাংলা ক্যাপশন থাকে। Pause → Radio transcript. Show an approach to the porch and the school.
+Say: “Positional calls and directional subtitles communicate the same information.”
+6. Recovery and navigation | মানচিত্রে চাপ দিয়ে গন্তব্য চিহ্ন দিন, একই চিহ্ন চাপলে মুছবে। Pause থেকে টো নিলে ৪৫ সেকেন্ড যোগ হয়। গ্রাফিক্স হারালে আগের চেকপয়েন্টে ফেরা যায়।
+Say: “A WebGL interruption exposes a reload action that reuses the existing checkpoint format.”
+7. Rendering cost | গাছের মুকুট কাছে বিস্তারিত, দূরে কম পাতা। একই জ্যামিতি অনেকে ভাগ করে। দ্রুত চলে যাওয়া ছোট ইফেক্টে নির্দিষ্ট সংখ্যক স্লট বারবার ব্যবহার করি।
+Say: “Instancing, distance-dependent crown geometry and a fixed foam pool bound rendering work.”
+
+FINAL SOURCE INDEX | CHANGED, paths and inclusive lines in the distributed v26 source
+
+src/relief.ts | 1–2, 179, 202–203, 207–209, 216–217, 313–315, 597, 682–691, 705–712, 1316, 1783–1788, 1842–1856, 2003, 2097, 2758, 2804, 2870, 2875–2876, 2883, 2941, 2965, 3070, 3117, 3359, 3405, 3528–3530, 3588, 3609–3619, 3693–3707, 3711–3712, 3729–3733, 3736–3746, 3909, 3911, 3929, 3971–3980, 4115–4116, 4661–4663, 4665–4668, 4670–4680, 4703, 4869–4872, 4890–4902, 4905–4908, 4910–4911, 4913, 5261, 5265–5269, 5306–5308, 5314–5328, 5500–5501, 5510, 5545–5546, 5810
+  startRelief: mission-stage integration: vessel dimensions/impact, sound and rain, port practice, safe recovery, minimap, HUD, adaptive rendering, foliage and save validation. Show each system in the mission named above.
+
+src/expeditionSound.ts | 108–111, 115–132, 139, 144, 174–181, 195
+  expeditionSound: preload calls, position voices, reduce crowd gain during dialogue, hull slap and weather mix. Compare the porch and quiet canal.
+
+src/graphics/vesselFoam.ts | 1–76
+  VesselFoam: pooled parcels with an independent lifetime and outward velocity. Show stern and both sides during a chase-camera turn.
+
+src/graphics/waterAndEffects.ts | 65, 268–295, 336, 406, 427, 443–444, 451, 475
+  waveGLSL, FloodWaterSurface.setDepthChart, WakeParticlePool: share analytic waves, sample the terrain chart and skip idle pool work. Compare shoreline in Low and High.
+
+src/graphics/atlasLandscape.ts | 13, 18, 50–53
+  addAtlasLandscape: output a one-channel terrain survey alongside the visible bank mesh.
+
+src/graphics/rainFront.ts | 1–29
+  RainFront.update: one reusable line batch and moving intensity envelope; camera-relative drops, Mission 6 river.
+
+src/graphics/atmosphere.ts | 204–208
+  Atmosphere.cloudFront: link storm strength with cloud cover and directional illumination.
+
+src/graphics/riverArt.ts | 114–118, 133, 138, 145, 156, 169–170, 172, 176, 188, 203–209
+  foliage and tropicalGrove: cache detailed/far geometry and swap instance batches at surveyed distance.
+
+src/graphics/ship.ts | 84–102
+  createCargoShip: port/starboard bridge lights and instanced fenders/bollards; check the port and starboard profiles in Mission 5.
+
+src/graphics/shoals.ts | 44–45, 47, 51
+  buildShoals: seeded asymmetric groves and clearings on dry shoals.
+
+src/graphics/charLife.ts | 12, 15, 35–41
+  addCharLife.update: cull distant wildlife and skip its pose updates.
+
+src/atlas.css | 124–125
+  context-recovery: accessible opaque interruption panel over the failed canvas.
+
+tests/water_capture.py | 1–41
+  main: capture the real renderer at fixed 100 ms intervals and encode a clip. This is separate from the FPS benchmark.
+
+Additional assets: public/assets/audio/call-{porch,elder,volunteer}.ogg; dist contains their shipped copies and generated build chunks. Individual resource credits and spoken text are in docs/v26/CREDITS.md.
+
+90-SECOND DEMO
+0–12 s: Open the mission-one motor pool. Identify the two practice choices and why the boat travels by ferry.
+12–32 s: Play the ship clip; point to both bow arms, stern wash, the turning trail and the final stop.
+32–50 s: Play the launch clip; explain the four wave samples, three headings and impact cooldown.
+50–65 s: Show the marked shallow edge, raised jetty and school reception. Explain why safe delivery counts at the dock.
+65–80 s: Resume the family checkpoint, settle at the jetty and hold E; show the result or the docking drill.
+80–90 s: Show the before/after frame times in VALIDATION.md and name the test device.
+
+Verified: production build, route and component regressions, v25 save restored with two people, duplicate pickup, final keyboard unload, docking practice save isolation, context loss/reload, touch cancellation, virtual controller disconnect. Software benchmark Low 502.3 ms / 1.99 FPS and High 377.0 ms / 2.65 FPS. The status ledger identifies hardware, full playthrough and remaining art/audio coverage separately.
+HISTORICAL PROJECT GUIDE
+
+FLOODGUARD • v25 • Bhola Char / ভোলার চরের ডাক
+Computer Graphics Lab | Edition notes, source comparison and viva
+Baseline: published v24, bd4ebc0fa30bcf5b1541ebbfde056991ee593691. The detailed source index below compares against this snapshot.
+Play: node serve.mjs, open the address printed in the terminal. Select Mission 1. For source development use npm ci and npm run dev. Production: npm run build, publish dist.
+
+WHAT TO SHOW
+1 | CHANGED | Water zones and steering. ঘাটে ঢেউ কম। খাল থেকে খোলা নদীতে গেলে একই ঢেউ ধীরে বড় হয়। চার পাশে পানি মেপে নৌকার দোল বের হয়। যাত্রী উঠলে নৌকা একটু ডোবে, বাঁক নিতে বেশি সময় লাগে।
+Say: “The water shader and the boat use the same wave function. Four samples tilt the visual hull while navigation stays stable.”
+Show: open CG demo in the boating section; compare the family landing, bend and open river. The arrows show the surveyed current, not a predicted route.
+
+2 | CHANGED | Two approaches. উত্তরের প্রশস্ত পথে ভেলা ও পাশের স্রোত দেখতে পাবেন। দক্ষিণের সরু পথ ছোট, তাই বাঁকে বেশি খেয়াল লাগে।
+Say: “Channel width changes the cost of a turn. The raft and current give the wider route a different challenge.”
+Show: look at the two traces on the chart. Branch centreline distances are 431 m and 363 m. These are alternatives between the family landing and the crossroads, not whole-mission distances.
+
+3 | CHANGED | Rescue and safe delivery. ট্রাকে মাল আনুন, ফেরিতে পার হোন, ক্রেনে নৌকা ও মাল নামান। বাঁশের বারান্দার পরিবারকে তুললে পুরোনো ঘাট ডোবার খবর আসে। সাঁকোপাড়ার প্রবীণকে নিতে একটি আসন খালি লাগবে। স্কুলের উঁচু ঘাটে নামালে উদ্ধার সম্পন্ন হয়।
+Say: “Boarding and delivery are separate states. An occupied seat cannot be awarded twice.”
+Show: approach slowly, interact with the family, save and resume. Choose the elder or go directly to school. Watch passengers walk into shelter before viewing the result. The two-lift crane and physical handoff are inherited.
+
+4 | CHANGED | Place and atmosphere. নামফলক ও মানচিত্রে বাংলা নাম মিলিয়ে ঘাট চিনুন। পাড়ে গরু-ছাগল, পাশে হাঁস, আকাশে পাখি। ফেরার পথে আকাশের আলো বদলে স্কুলঘাট দেখা যায়।
+Say: “I animate a small set of original animals with periodic transforms and interpolate the daylight towards dusk.”
+Show: check the sign at the family landing, village activity and lit school. The scene is fictional. Source photos informed silhouettes and bank vegetation; no photo textures copied.
+Barishal reference: Mahishkatakhali River, Banaripara — https://commons.wikimedia.org/wiki/File:মহিষকাটা_খালি_নদী_02.JPG
+Bhola reference: Char Kukri Mukri, Bhola — https://commons.wikimedia.org/wiki/File:Beauty_of_Char_Kukri_Mukri,_Bhola.jpg
+
+5 | CHANGED | Demo and performance. CG demo চাপলে চারটি স্যাম্পল, স্রোতের তীর ও সংঘর্ষের আনুমানিক বৃত্ত দেখা যায়। মিটার প্রতি ফ্রেমের সময় দেখায়। Low-তে পিক্সেল কম আঁকা হয় এবং Low দিয়ে শুরু করলে wake pool ছোট হয়।
+Say: “Low quality reduces pixel cost. The overlay makes the motion measurable rather than relying on visual impressions.”
+Show: toggle the demo during boat travel. Collision ring describes the boat's obstacle contact, not every mesh.
+
+6 | UNCHANGED / REUSED | Keyboard, touch, gamepad mapping, saves, road handling, ferry speed and ramps, crane reach, passenger body proportions, original HUD and other mission definitions. নতুন মিশনের কাজও আগের interaction দিয়েই চলে। আলাদা save format লাগে না।
+Say: “The expedition uses the existing input and checkpoint systems.” Show: use the context prompt at the staging area or porch.
+PARTIAL / PLANNED: dedicated shoreline ripple emitter, new rain mix by zone, a separate animated volunteer supply handoff and recorded directional voice lines. Directional text, shelter arrival and existing atmosphere are available. Photo-level likeness, hardware vibration, physical keyboard/controller complete runs, subjective docking visibility and the 8–12 minute pacing target are UNVERIFIED.
+
+SOURCE CHANGE INDEX | final lines inclusive
+Use the listed section and its ‘show’ instructions above for each range. dist is regenerated from these sources; bundled line numbers are not source identifiers.
+
+CHANGED src/atlas.css | 5 • .viva-meter positions the optional measurement display.
+  123–123  .viva-meter{position:absolute;top:22%;left:8px;white-space:pre-line;background:#11382ee8;color:#fff3cd;padding:6px 9px;font:
+
+CHANGED src/expeditionSound.ts | 4 • expeditionSound.update mixes water wash by exposure.
+  111–111  update(stage: number, speed: number, throttle: number, market: number, pass: number, trafficSpeed: number, pan: number, wave
+  121–121  lap.gain.setTargetAtTime((waterborne ? .22+.26*exposure : .18 * market) * (.63 + .37 * wash), t, .25);
+
+CHANGED src/graphics/atmosphere.ts | 4 • Atmosphere.twilight blends lighting uniforms on return.
+  204–212  // Blend the sky and key light over the loaded return leg without traversing scene meshes.
+    L37: export const LOOKS: Record<LookName, Look> = {
+
+CHANGED src/graphics/charLife.ts | 4 / 2 • addCharLife builds and animates animals and a moving raft; landingSign draws original Bengali signage.
+  1–50  // Original low-poly wildlife. Ground animals sample the bank once; only heads and wings animate.
+    L4: export function addCharLife(scene:T.Scene){
+    L8: function part(parent:T.Object3D,color:number,x:number,y:number,z:number,w:number,h:number,d:numb
+    L41: export function landingSign(scene:T.Scene,x:number,z:number,label:string){
+
+CHANGED src/graphics/vivaOverlay.ts | 5 • vivaOverlay constructs measurement helpers on demand; returned callback samples the hull.
+  1–33  import * as T from 'three';
+    L5: export function vivaOverlay(scene:T.Scene,nav:HTMLElement){
+
+CHANGED src/graphics/waterAndEffects.ts | 1 • sampleWaterHeight / waveGLSL / FloodWaterSurface: match CPU buoyancy, reflection slopes and both shader tints.
+  5–5  import { exposure,zoneShader } from '../world/waterZones';
+  63–63  return y*exposure(x,z);
+  65–66  const waveGLSL = zoneShader+'float riverHeight(vec2 p,float t){return riverExposure(p)*(' + riverWaves.map(([a,kx,kz,w,phase
+  127–127  reflective.fragmentShader = zoneShader+'uniform float riverTime;\n' + reflective.fragmentShader.replace(
+  129–129  `vec2 slope=(${longSlope})*riverExposure(worldPosition.xz);
+  137–137  'vec3 outgoingLight = mix(waterColor * mix(vec3(1.22,1.04,.83),vec3(.81,1.,1.18),riverExposure(worldPosition.xz)*.76) * (0.8
+  174–174  shader.fragmentShader = zoneShader +
+  210–210  diffuseColor.rgb = mix(baseCol, skyGlint, crestHighlight * 0.30)*mix(vec3(1.22,1.04,.83),vec3(.81,1.,1.18),riverExposure(vWo
+
+CHANGED src/levels.ts | 3 • LEVELS[0] gives the briefing its location, family, destination and optional elder.
+  60–61  name: 'Bhola Char · First Call',
+  75–75  'Two villagers are waiting at a bamboo landing on a fictional Bhola char. The river has taken the village road; only the fer
+  78–78  win: 'Bring the family to the raised Shapla school shelter. A spare seat can carry an elder from Bridgehead. Wrong parking o
+
+CHANGED src/relief.ts | 1–5 • startRelief campaign integration.
+  1–3  import {vivaOverlay} from './graphics/vivaOverlay';
+  303–303  const wake = new WakeParticlePool(startLow?45:90);
+  1158–1159  surveyCurrent(x,z,out);
+  1278–1278  [37, -245],
+  1294–1294  life.update(clock);
+  2039–2039  if(S.aboard.includes(i)||S.sheltered.includes(i))return false;
+  2607–2615  // The old school landing sits under the flood line. The raised eastern jetty remains reachable.
+  2652–2652  if(level.id===1)put(3,PLACES.B.x,PLACES.B.z);
+  2687–2688  const arrivals=new Map<number,number>();
+  2737–2737  arrivals.set(i,clock);
+  2862–2869  default: {
+  2872–2872  const objDone = () => objs.every((o) => o.id === 'quay' || o.id==='famPriority' || o.done());
+  2879–2879  if(o.id==='famPriority' && score>60)continue;
+  3349–3349  (mission===1 ? ' · Priority pickup: '+(S.sheltered.includes(3)?'delivered':'not collected') : '') +
+  3521–3521  if(mission===1 && S.aboard.includes(0))setLook('dusk');
+  3552–3552  const updateDemo=vivaOverlay(scene,nav);
+  3811–3811  renderer.setPixelRatio(Math.min(devicePixelRatio, low ? .8 : 2));
+  3886–3889  if(stage===5 && ctl==='boat' && mission===1){
+  3898–3900  if(stage===5){chart.save();chart.font='bold 10px sans-serif';chart.fillStyle='#203f32';
+  4242–4242  const rate = ferryMode ? (ctl === 'ship' ? 0.42 : 0.79) : 1.45 * BS.turn[fleetBoat] * steeringGain(S.aboard.length),
+  4256–4258  if(boatMode && Math.abs(p.z-life.raft.position.z)<3.6 && Math.abs(p.x-life.raft.position.x)<2.3){
+  4413–4413  const draftNow = ctl === 'ship' ? 2.4 : BS.draft[fleetBoat] * level.boatScale + passengerDraft(S.aboard.length);
+  4750–4750  load = boatMode ? passengerDraft(S.aboard.length) + aboardCrates() * 0.02 : 0;
+  4773–4773  if(boatMode)updateDemo(vehicle,x,z,heading,clock,S.aboard.length,1.4*level.boatScale);
+  5114–5114  if(mission===1 && ho.id==='famA')duskStarted=clock;
+  5117–5117  if (objDone() && !arrivals.size) finishLevel();
+  5122–5122  else if(nearest && d2(nearest.x,nearest.z)<12 && !calm)block='Dock approach · reduce speed below 5 km/h and let sideways dri
+  5124–5124  if (!nearest && !done && !arrivals.size && objDone()) finishLevel();
+  5161–5167  if(mission===1 && boatMode){
+  5204–5213  for(const [i,start] of arrivals){
+  5385–5386  Math.max(0, 1 - Math.min(Math.hypot(x + 19, z - 54), Math.hypot(x - 146, z + 7),Math.hypot(x+153,z+349),Math.hypot(x-510,z+2
+  5646–5646  setLook((mission===1 && S.aboard.length>0) || mission === 6 || level.look === 'dusk' ? 'dusk' : 'day');
+
+CHANGED src/world/atlasRiver.ts | 2 • channel registration widens the north route to give a meaningful choice.
+  14–14  channel(34, [fork,[37,-245],[-8,-227],[-53,-237],[-74,-275],[-113,-293],[-149,-309],[-153,-349]]);
+    L21: export const cargoChannel: [number,number][] = [
+    L28: export function cargoKilometresLeft(x:number,z:number){
+    L60: export function riverLand(x:number,z:number) {
+    L85: export function riverRoute(from:Point,to:Point):Point[] {
+    L105: export const terminals = {launch:[87,-108],family:[-153,-349],bridge:[319,-505],clinic:[255,-659
+    L106: export function itinerary(id:number):Point[] {
+    L113: export function safeWaterPoint(x:number,z:number):Point {
+
+CHANGED src/world/waterZones.ts | 1 • exposure/zoneShader define shared cubic spatial weights; surveyCurrent adds bend drift; passengerDraft/steeringGain implement load response.
+  1–19  // Parameters for the expedition survey. Smooth cubic weights have zero slope at both ends.
+    L2: export const survey={riverStart:150,riverEnd:335,docks:[[87,-108],[-153,-349],[510,-210],[319,-5
+    L4: export function exposure(x:number,z:number){
+    L10: export const zoneShader=`float riverExposure(vec2 p){
+    L13: export function surveyCurrent(x:number,z:number,out:{x:number;z:number}){
+    L18: export const passengerDraft=(n:number)=>.035*Math.min(4,Math.max(0,n));
+    L19: export const steeringGain=(n:number)=>1/(1+passengerDraft(n)*1.65);
+
+CHANGED tests/char_profile.py | 3 / 5 • main and restore exercise the production build using browser debug actions; run CHROMIUM_PATH=/path/to/chromium python tests/char_profile.py.
+  1–38  import http.server,threading,functools,os
+    L6: async def main():
+
+CHANGED tests/zone_comparison.ts | 1 / 2 • numerical comparison and branch clearance loops; run with a TypeScript runner.
+  1–35  import assert from 'node:assert/strict';
+
+90-SECOND DEMONSTRATION (prepared checkpoints; full mission is longer)
+0–15 s: show Mission 1 briefing and point out why the truck and ferry are needed.
+15–30 s: resume at the staging area; identify the crane, boat and supply pallet.
+30–50 s: show the canal chart, drift arrow, raft and four wave probes. Compare the open river measurements below.
+50–70 s: show a loaded checkpoint, optional elder and closed dock message. Explain seat occupancy versus delivery.
+70–90 s: approach the raised jetty, unload, read the result and switch off the debug display.
+
+ACTUAL VALIDATION
+• TypeScript check and production Vite build passed. Automated survey cross-sections passed for six levels. Existing outer vessel passage check: 1257 m, estimated 101 s.
+• Repeatable 600-sample comparison at 60 Hz (RMS height / pitch / roll): dock 0.037 m / 0.25° / 0.34°; bend 0.068 m / 0.50° / 0.91°; river 0.267 m / 1.44° / 2.24°. Empty / two / four passengers: additional draft 0 / 0.07 / 0.14 m; steering multiplier 1 / 0.896 / 0.812. Geometry sampled along both branch centrelines and offsets ±1.4 m.
+• Headless Chromium + Playwright, same 640×360 fixed camera/boat path, 16 measured frames per setting, Linux AMD EPYC 7763, ANGLE SwiftShader software rendering. Low 1475.98 ms (0.68 FPS); High 1064.54 ms (0.94 FPS). Short noisy CPU-only samples do not establish GPU or phone performance. Previous runs varied markedly. No real-device FPS target verified.
+• Browser: restored post-ferry stage after reload, restored family [0,1], repeated pickup retained [0,1], optional elder and school action yielded sheltered [0,1,3]. The script uses debug navigation and direct actions. It does not verify physical input, an uninterrupted campaign playthrough, automatic checkpoint timing, or real travel duration. Skipping the elder was not independently playtested.
+
+HISTORICAL GUIDE FOLLOWS
+
+v21 · ভাইভা ও সোর্স ম্যাপ
+প্রশ্ন: ট্রাকের রাস্তা কীভাবে ছোট হলো? src/relief.ts-এর startZ থেকে পশ্চিম ঘাটের দিকে z কমে। src/levels.ts-এ গুদাম ও inspection stop-এর z নির্ধারিত। সময়ের হিসাব শুধু চালানোর জন্য; loading, parking ও ferry আলাদা।
+প্রশ্ন: চাকা রাস্তার ঢাল অনুসরণ করে কীভাবে? src/roadSurface.ts → roadRise(z, level) → relief.ts-এর ribbon, embank ও truckGroundY। একই উচ্চতা থেকে সড়কের mesh এবং ট্রাকের অবস্থান গণনা হয়। দুই পাশে height sample নিয়ে pitch নির্ধারণ করা হয়।
+প্রশ্ন: কাদার ছবি কোথায়? addMud একটি CanvasTexture তৈরি করে। আলাদা mud image download লাগে না। দুই লেন ও verge জুড়ে একই surface test গ্রিপ কমায়। পাকা রাস্তার ছবিগুলো public/assets/road-এ।
+প্রশ্ন: জ্যাম কীভাবে ছাড়ে? src/graphics/ghat.ts → dressGhat। সামনে একই দিকে চলা গাড়ির ফাঁক ও সময় অনুযায়ী target speed বদলায়। বিপরীত লেনেও ট্রাফিক চলে।
+প্রশ্ন: UI ও browser icon কোথায়? src/atlas.css-এ layout, src/relief.ts-এ campaign touch input, src/controller.ts-এ gamepad mapping। index.html ট্যাবের public/favicon.png লোড করে। Home Screen-এর জন্য public/game.webmanifest ও game-icon.png।
+প্রশ্ন: লাইভ আপডেট করব কীভাবে? src ও public সম্পাদনা করে npm run build চালান। লোকাল preview এবং Vercel একই dist ব্যবহার করে। নিচের পুরোনো version notes ইতিহাস হিসেবে রাখা হয়েছে।
+
+v18 — src/relief.ts filters marine throttle, models sand contact and searches for nearby clear water on R/L3. src/graphics/humanFigure.ts builds the continuous draped garments.
+
+v17 · দুই ঘাট ও মালবাহী জাহাজ
+ট্রাকের শুরু থেকে ফেরিঘাট পর্যন্ত প্রায় ৪.৮–৫.৪ কিমি। কাদা ও ক্ষতিগ্রস্ত পথে গতি কমান। পশ্চিম ঘাটে ট্রাক নিয়ে ফেরিতে উঠে পূর্ব ঘাটের বয়া অনুসরণ করুন। এটি প্রায় ৭২০ মিটার পারাপার। মিশন ৫-এ ক্রেনের কাজ শেষে বড় জাহাজে ৭১২ মিটার গভীর চ্যানেল ধরে নোঙরস্থলে যান। এই দুই জলযাত্রা আলাদা। সময় নির্ভর করে গতি, বাঁক ও থামার ওপর।
+src/world/atlasRiver.ts — cargoChannel defines the deep-water sailing line.
+src/relief.ts — shared west-bank origin, ramp, parking bounds, gate detection and crane eye positions.
+src/graphics/portVessels.ts — ferry bridge, stairs and deck fittings.
+src/graphics/ship.ts — section-built hull, deck, gunwales and bridge.
+src/roadSurface.ts — visible rut patches and their grip footprint.
+tests/vessel_passage.ts — samples the channel across the ship beam and checks cargo slots.
+
+================================================================================================================================
+  BANGLADESH FLOOD RESCUE CONVOY · v16  —  PROJECT GUIDE  (প্রজেক্ট গাইড)
+  এই ফাইলটি শুধুই ডকুমেন্টেশন। গেম চালাতে এর কোনো দরকার নেই। (This file is documentation only; the game does not read it.)
+  উদ্দেশ্য: টিমের কেউ জিজ্ঞেস করলে যেন বলতে পারো — "এটা কোন ফাইলে আছে, কীভাবে কাজ করে, কীভাবে বদলাব।"
+================================================================================================================================
+
+--------------------------------------------------------------------------------------------------------------------------------
+v16 · বন্দর ও নদীতীর
+• src/graphics/portVessels.ts — ফেরির র‍্যাম্পের টাওয়ার, তার, টায়ার ও বাংলা নামফলক। দুইটি বাঁধা লঞ্চের hull তৈরি হয় আড়াআড়ি cross-section যুক্ত করে। জানালা ও রেলিং material অনুযায়ী batch করা।
+• src/world/shoreHandling.ts — রাস্তার মাটি থেকে ঢালে নামার উচ্চতা, পানির সীমা, ভেজা ঘাটের সংস্পর্শের দিক ও বোঝাভিত্তিক ক্রেনের গতি।
+• src/relief.ts → collectDepot / animateLoading — রাস্তার দুই পাশ একই গুদামের stock ব্যবহার করে। একবার মাল নিলে উভয় পাশ থেকে সেটি সরে যায়।
+• src/relief.ts → step / placeTruck — সড়ক ছেড়ে পানিতে পড়লে কিছুক্ষণ পর ট্রাক ও ট্রেইলার নিরাপদ স্থানে একসঙ্গে ফেরে। cargo ও mission stage থাকে।
+• src/relief.ts → craneTick / frame — খালি হুক দ্রুত চলে। মাউস ও gamepad-এর ডান stick দিয়ে ঝুলন্ত বোঝার চারপাশ দেখা যায়। মিশন ৪ ও ৬-এ তিনটি উদ্ধারস্থান।
+• src/audio/vehicleVoices.ts — ট্রাকের গিয়ার, ফেরির নিচু ডিজেল ও বোটের তুলনায় উঁচু স্বর আলাদাভাবে mix করা হয়।
+• tests/shore_handling.ts — ছয় প্রস্থের রাস্তা, ঘাটের ফেন্ডারে contact, থামার জায়গা ও হুকের গতির পরীক্ষা।
+• vercel.json — Vite build থেকে dist প্রকাশের সেটিং। README.md-তে deployment-এর ধাপ আছে।
+নকশার রেফারেন্স (মডেলগুলো কোড দিয়ে তৈরি):
+https://commons.wikimedia.org/wiki/File:Hasnehana_-_Utility_Type-1_Ferry_-_River_Padma_-_Paturia-Daulatdia_-_2015-06-01_2811.JPG
+https://commons.wikimedia.org/wiki/File:Passenger_Launch,_Sadarghat,_Dhaka,_Bangladesh.jpg
+
+v15 · River Atlas — মানচিত্র থেকে নদীপথ
+• src/world/atlasRiver.ts — নদীর বাঁক ও অর্ধপ্রস্থ মিটারে রাখা। riverRoute() শাখা-সংযোগ ধরে পথ খোঁজে।
+  riverLand() নদীর তলা এবং দুই পাড়ের উচ্চতা দেয়। পুরোনো বোট-সেভ নতুন পাড়ে আটকে থাকলে safeWaterPoint() কাছের চ্যানেলে ফেরায়।
+• src/graphics/atlasLandscape.ts — একই উচ্চতা ব্যবহার করে 3D পাড়, ভেজা মাটি ও চর তৈরি হয়। নারকেল, কলা ও আমগাছ মাটির উচ্চতায় বসে।
+• src/graphics/atlasChart.ts — ব্রিফিংয়ে পুরো অভিযান, চলন্ত বোটের মিনিম্যাপে বর্তমান গন্তব্য দেখায়। ঘাট বদলালে জলপথ নতুন করে আঁকা হয়।
+• src/atlas.css — শুরুর কাগজের পাতা, objective, বাংলা radio caption, পজ ও কন্ট্রোল প্যানেলের নকশা।
+• src/components/GameMenus.tsx — Start expedition / Continue, Missions এবং Settings। src/main.tsx — লোডিং পর্দা।
+• public/assets/atlas/delta.webp — মেনুর জন্য তৈরি নদীবিধৌত বাংলার দৃষ্টান্তমূলক দৃশ্য। paper.webp — কাগজের texture।
+• tests/atlas_routes.ts — ছয়টি অভিযানে প্রতি দুই মিটার অন্তর বোটের মাঝখান ও দুই পাশের পানির গভীরতা পরীক্ষা।
+• src/relief.ts — ঘাটে পৌঁছে বোট ধীর করুন, E অথবা gamepad A ধরে যাত্রী তুলুন বা নামান। লাল ভাঙা রেখা জলপথ নির্দেশ করে।
+
+v14 · স্ক্রিনশটে দেখা সমস্যাগুলোর কোড কোথায়?
+• src/graphics/humanFigure.ts → poseHuman()। দাঁড়ালে পায়ের তলা origin-এর কাছে থাকে। বসলে origin হয় বেঞ্চের ওপর।
+  একই parent সরানোর ফলে কোমর, বুক, ঘাড় ও কাঁধের দূরত্ব ঠিক থাকে। LatheGeometry-র profile নিচ থেকে ওপরে সাজালে হাত-পায়ের বাইরের পৃষ্ঠ ক্যামেরার দিকে দেখা যায়।
+• src/graphics/proceduralAssets.ts → setVillagerPostureAndVest() নতুন ভঙ্গি বসায়। চালকের দুই কনুই বাঁকানো থাকে।
+  createRescueBoatMesh() বেঞ্চ ও স্টিয়ারিং কনসোল বসায়। createSchoolShelterMesh() বারান্দা, সিঁড়ি, দ্বিভাষিক সাইন ও যাত্রী দাঁড়ানোর স্থান বানায়।
+• src/graphics/ghat.ts → ঘাটের মানুষের হাঁটার সময় বিপরীত হাত ও পা একসঙ্গে দোলে।
+• src/graphics/shoals.ts → buildShoals() চরের শুকনো অংশে গাছ বসায়। src/graphics/riverArt.ts → tropicalGrove() নারকেলের ফ্রন্ড,
+  চওড়া কলাপাতা ও আমগাছের ডাল বানায়। InstancedMesh ব্যবহারে একই জ্যামিতি আলাদা অবস্থানে আঁকা যায়।
+• src/relief.ts → ক্যাম্পেইনের স্কুল, জেটি ও শুকনো বারান্দা। বোটের গন্তব্য পানিতে, যাত্রীর গন্তব্য বারান্দায়।
+  shelter() যাত্রীর ID দিয়ে স্থান ঠিক করে। restoreFrom() সেভ খুললে ওই স্থান অথবা সংশ্লিষ্ট ক্লিনিকে যাত্রীকে ফেরায়।
+  লেভেল ৬-এর প্লাবিত স্কুলের ছাদে আটকে থাকা মানুষকে হেলিকপ্টারে নিতে হয়। শাপলা বিদ্যালয় হলো বোটের নিরাপদ আশ্রয়কেন্দ্র।
+• tests/rescue_scene.ts → চার পোশাকে বসা/দাঁড়ানো, হাত-পায়ের surface normals, গাছের জ্যামিতি ও বারান্দার অবস্থান পরীক্ষা।
+• docs/captures/ এর ছবিগুলি আগের সংস্করণের রেফারেন্স। গেমের বর্তমান দৃশ্য দেখতে START-GAME.bat চালান।
+
+০. এক নজরে (Big picture)
+--------------------------------------------------------------------------------------------------------------------------------
+* গেমটি একটা 3D web game: TypeScript + three.js (WebGL) + React (শুধু মেনু)। Vite দিয়ে build হয়, localhost-এ চলে।
+* দুটি "জগত" আছে:
+    (১) ছয় লেভেলের Convoy গেম  →  src/relief.ts  (এটাই আসল গেম; URL: ?campaign=1..6#relief)
+    (২) পুরোনো Village নদী-দৃশ্য  →  src/graphics/sceneManager.ts + React HUD  (এখন মূলত মেনুর ব্যাকগ্রাউন্ড ও পুরোনো মিশন; URL: /)
+* Mission flow (প্রতি লেভেলে একই ধাপ): ডিপো থেকে মাল তোলা → ট্রাক চালিয়ে ফেরির র‍্যাম্পে ওঠা → ফেরি চালিয়ে নদী পার →
+  ফেরি থেকে নেমে CRANE BAY-তে পার্ক → ক্রেন চালিয়ে বোট নামানো → বোটে উদ্ধার (লেভেল ৫: আগে জাহাজ, লেভেল ৬: আগে হেলিকপ্টার)।
+* সব গাড়ির physics fixed 120 Hz step-এ চলে (step() ফাংশন), তাই ৩০ বা ৬০ FPS-এ একই ফল।
+
+কীভাবে চালাবে:  START-GAME.bat (Windows)  বা  `node serve.mjs`  → http://127.0.0.1:3000
+কীভাবে নতুন করে build করবে:  `npm ci`  তারপর  `npm run build`  (ফলাফল dist/ ফোল্ডারে)।
+ডেভ মোড:  `npm run dev`  (hot reload)।   টেস্ট/ডিবাগ হুক:  URL-এ ?debug যোগ করলে window.__flood পাওয়া যায়।
+
+--------------------------------------------------------------------------------------------------------------------------------
+১. রুট ফোল্ডারের ফাইলগুলো (Root files)
+--------------------------------------------------------------------------------------------------------------------------------
+README.md            সংক্ষিপ্ত বাংলা README: কীভাবে চালাবে, কন্ট্রোল, ছয় লেভেল, কী টেস্ট হয়েছে, সীমাবদ্ধতা।
+PROJECT_GUIDE.txt    এই ফাইল (সব ফাইলের কাজ)।
+START-GAME.bat       Windows launcher: Node.js থাকলে `node serve.mjs --open`, না থাকলে Python http.server দিয়ে dist/ চালায়।
+serve.mjs            ছোট Node web server: dist/ ফোল্ডার 127.0.0.1:3000-এ serve করে (module, asset, gamepad-এর জন্য localhost দরকার)।
+index.html           Vite-এর HTML entry; ভেতরে <div id="root"> এবং src/main.tsx লোড হয়।
+package.json         dependencies (react, react-dom, three, lucide-react, vite, typescript) এবং scripts (dev, build)।
+package-lock.json    exact version lock — `npm ci` এটা দেখে install করে।
+tsconfig.json        TypeScript সেটিং (strict type check)। `npx tsc --noEmit` দিয়ে ভুল ধরা যায়।
+vite.config.ts       Vite সেটিং: React + Tailwind plugin চালু করে, এবং build-এর শেষে src/assets ফোল্ডারের ফাইল dist/-এ কপি করে।
+dist/                `npm run build` এর ফল। ব্রাউজার এই ফোল্ডার থেকেই গেম চালায়। (হাতে edit করবে না।)
+node_modules/        npm packages (ZIP-এ দেওয়া হয় না; `npm ci` দিয়ে আবার হয়)।
+
+--------------------------------------------------------------------------------------------------------------------------------
+২. licenses/  — থার্ড-পার্টি লাইসেন্স ও credit
+--------------------------------------------------------------------------------------------------------------------------------
+Asphalt.txt          রাস্তার asphalt texture: Poly Haven, CC0।
+Dock-Lantern.md      ঘাটের লণ্ঠন 3D মডেল: Microsoft/sbtron, CC0 (Khronos glTF Sample Assets)।
+three.txt, react.txt, react-dom.txt, scheduler.txt, lucide-react.txt    লাইব্রেরির MIT লাইসেন্স।
+(নতুন asset যোগ করলে এখানে লাইসেন্স + public/assets/asset-manifest.json-এ source URL ও creator লিখবে।)
+
+--------------------------------------------------------------------------------------------------------------------------------
+৩. public/assets/  — গেমের ফাইল-asset (texture, model, audio). Build-এর সময় dist/assets/-এ কপি হয়
+--------------------------------------------------------------------------------------------------------------------------------
+asset-manifest.json  প্রতিটি asset-এর source URL, creator, license, কোথায় ব্যবহার — সব তালিকা।
+audio/ghat.ogg, rescue_chime.wav, river_lap_loop.wav     ঘাটের আওয়াজ, সফল হওয়ার chime, পানির ছলাৎ লুপ।
+environment/kloppenheim_06_puresky_1k.hdr                আকাশ-পরিবেশের HDR (পানি ও ধাতুর reflection)।
+models/dock-lantern.glb                                  ঘাটের লণ্ঠন (glTF)।
+models/fern_02/, models/shrub_02/                        ফার্ন ও ঝোপের glTF মডেল + তাদের texture (diffuse, normal, roughness/AO)।
+river/*.webp         ছোট কাপড়/পাতার texture: check (চেক লুঙ্গি), cotton, jamdani (শাড়ি), mango-canopy, rescue-enamel (বোটের রঙ)।
+road/asphalt_1k.webp, asphalt_4k.webp, asphalt_normal.jpg    রাস্তার diffuse (কম/বেশি detail) ও normal map।
+textures/*_diff_1k.jpg (রঙ), *_nor_gl_1k.jpg (খাঁজ/normal), *_rough_1k.jpg (চকচকে ভাব):
+   bamboo_wall (বাঁশের বেড়া), bark_brown_02 (গাছের ছাল), clay_plaster (মাটির প্লাস্টার),
+   concrete_floor_worn_001 (ঘাট/অ্যাপ্রন/রাস্তা), corrugated_iron_02 (টিনের চাল), wood_planks (কাঠের তক্তা)।
+   waternormals.jpg = পানির ঢেউয়ের normal map।
+   → "টেক্সচার কোথায় রাখা আছে?"  উত্তর: public/assets/textures/ (এবং road/, river/)। কোডে এগুলো লোড করে src/graphics/assetPipeline.ts।
+
+--------------------------------------------------------------------------------------------------------------------------------
+৪. src/  — সোর্স কোড (প্রতিটি ফাইলের কাজ)
+--------------------------------------------------------------------------------------------------------------------------------
+[ এন্ট্রি ও মেনু ]
+main.tsx             Browser entry। URL hash #relief হলে relief.ts (Convoy গেম) চালু; নইলে React App (মেনু + village scene)।
+App.tsx              React screen-ফ্লো (মেইন মেনু → গেম), saved score, user preference। Village scene mount করে।
+components/GameMenus.tsx   সব মেনু: Start Rescue, Mission Select, Settings, Credits, Pause। v13: লেভেলের নাম/তারা/আনলক এখানে দেখায়।
+components/HUD.tsx   Village (পুরোনো) মোডের HUD। Convoy গেমের HUD relief.ts-এর ভেতরেই DOM দিয়ে বানানো।
+components/Minimap.tsx     Village scene-এর মিনিম্যাপ। (Convoy-এর মিনিম্যাপ relief.ts-এর map() ফাংশন।)
+components/GraphicsLab.tsx শিক্ষণ/ডিবাগ প্যানেল: wireframe, axes, collider দেখানো।
+index.css            সব CSS: মেনু, HUD (FLOODGUARD উপরের বার, গতি-গেজ, minimap বক্স, crane panel, reverse-camera ফ্রেম)।
+
+[ গেমের মূল ]
+relief.ts            ★ আসল গেম (≈৫৪০০ লাইন)। 3D দুনিয়া বানানো, সব গাড়ির physics (step()), মিশন state machine (stage 0..6),
+                     ক্রেন, উদ্দেশ্য-তালিকা, HUD, minimap, সেভ/রিজিউম, debug hook। ফাইলের একদম ওপরের কমেন্টে সেকশন-মানচিত্র আছে।
+levels.ts            ছয় লেভেলের ডেটা: নাম, বাংলা নাম, ডিপো, কার্গো, চ্যানেল গেটের সংখ্যা, বাইপাস/বন্ধ রাস্তা, briefing টেক্সট, তারার লক্ষ্য।
+                     → নতুন লেভেল বা মাল বদলাতে এখানে হাত দাও।
+story.ts             `chapters` তালিকা: প্রতিটি অধ্যায়ের শিরোনাম, বক্তা (যেমন শিউলি · কদমতলী) ও বাংলা রেডিও-বার্তা; relief.ts HUD-এর নিচে দেখায়।
+dispatchGear.ts      অধ্যায়-ভিত্তিক equipment case (rounded খোল + strap + canvas লেবেল) বানায়; relief.ts ও sceneManager.ts ব্যবহার করে।
+
+[ physics ও গণিত — পরীক্ষাযোগ্য, three.js ছাড়া ]
+heliSim.ts           হেলিকপ্টার ফ্লাইট-মডেল (rotor rpm, উঠা/নামা, hover assist, v13: gust, translational lift, ground effect, weathervane)।
+trailerSim.ts        ট্রেলারের কোণ/axle গণিত (hitch, jack-knife সীমা, footprint)। বর্তমান v12 লেভেলে ট্রেলার ব্যবহার হয় না; কোড প্রস্তুত আছে।
+geometry2d.ts        2D ঘূর্ণিত বাক্স (OBB) ও SAT সংঘর্ষ-পরীক্ষা: পার্কিং, ক্রেন clearance, ডক বাধা।
+roadSurface.ts       রাস্তার কাদা-অংশ (মাটির grip কম) তৈরি ও "কাদার ওপর আছি কি?" পরীক্ষা।
+
+[ 3D মডেল ও গ্রাফিক্স — src/graphics/ ]
+graphics/proceduralAssets.ts   গ্রাম বানানোর সব procedural 3D: টিনের বাড়ি, বোট (open/canopy/RIB), গাছ, মেঘ, উপকরণ। মানুষ বানানোর
+                     createVillagerCharacterMesh() এখানে — v13-এ এটা humanFigure.ts-কে ডাকে (পুরোনো খেলনা-মানুষ Legacy নামে রাখা আছে)।
+graphics/humanFigure.ts  ★ v13: বাস্তব অনুপাতের মানুষ — মাথা, নাক, চোখ, কান, চুল, হাতের আঙুল, ভাঁজওয়ালা শাড়ি/লুঙ্গি/কুর্তা, লাইফজ্যাকেট।
+                     leftArmPivot/rightArmPivot, upperBody, lowerBody, standingLegs/seatedLegs নামগুলো ধরে রাখে (animation এগুলোর ওপর নির্ভর করে)।
+graphics/vehicles.ts   ট্রাক মডেল (কেবিন, চাকা, গ্রিল, headlight, brake light, ফ্ল্যাটবেড, suspension) ও ট্রেলার মডেল।
+                     → "গাড়িটা কোথায়?"  উত্তর: এখানে createTruck()।
+graphics/cargo.ts      ক্রেনে তোলার জিনিস: ক্রেট, কিট, স্ট্রেচার, জেনারেটর/ফুয়েল/বস্তা প্যালেট (মাপ, ওজন, lifting eye সহ)।
+graphics/helicopter.ts হেলিকপ্টারের মডেল: ফিউজিলাজ, ৪-ব্লেড rotor + blur disc, tail rotor, চাকা, winch arm, হুক ও কেবল।
+graphics/ship.ts       কার্গো জাহাজ: hull, ব্রিজ, ফানেল, ৩টি প্যালেট স্লট, বোট-cradle।
+graphics/shoals.ts     ★ v13: নদীর চর (বাড়ির পাশে বালুচর) ও দ্বীপ; দৃশ্য + অগভীরে আটকানো/দ্বীপে ধাক্কার ডেটা।
+graphics/floodplain.ts নদীর পাড় ও বন্যা-প্লাবিত জমি (bankHeight, bankOutlines)।
+graphics/ghat.ts       ঘাটের পরিবেশ: যাত্রী, বাজার, পথচারী, রাস্তার যানবাহন (update loop সহ)।
+graphics/riverArt.ts   নৌকার lofted hull জ্যামিতি ও গাছ/লতার batching (কম draw call)।
+graphics/atmosphere.ts আকাশ, আলো, fog, দিন/সন্ধ্যা (blue-hour) look — L বোতামে বদলায়।
+graphics/waterAndEffects.ts  পানির shader (ঢেউ, ফেনা, প্রতিফলন) ও boat wake particle; sampleWaterHeight()।
+graphics/assetPipeline.ts    local glTF/texture/HDR/audio লোড, progress দেখানো, PBR material বানানো।
+graphics/sceneManager.ts     পুরোনো Village scene-এর পরিচালক (input, boat physics, NPC, camera সংযোগ)।
+
+[ শব্দ ]
+expeditionSound.ts   Convoy গেমের Web Audio: ট্রাক diesel (RPM/load/gear), ফেরির ভারী ইঞ্জিন, outboard, ক্রেন winch, rotor, ধাক্কা, chime।
+audio/vehicleVoices.ts   গাড়ি-ভেদে ইঞ্জিনের রেসিপি (cylinder pulse, pitch)।
+audio/soundEngine.ts     Village scene-এর procedural শব্দ।
+
+[ ইনপুট ]
+controller.ts        Gamepad axis/button → throttle/steer/action (keyboard-এর পাশাপাশি)।
+haptics.ts           Controller vibration (ধাক্কা, কাদা, ইঞ্জিন)।
+
+[ পুরোনো Village scene (simulation/, world/, storage/, types/) ]
+simulation/boatController.ts   Village বোটের dynamics ও collision।
+simulation/cameraController.ts Village scene-এর ক্যামেরা (বোট অনুসরণ, মসৃণ)।
+simulation/npcSystem.ts        গ্রামবাসী: অপেক্ষা → ওঠা → নামানো।
+world/mapData.ts      Village scenery-র অবস্থান ও spatial lookup।
+world/missions.ts     Village (পুরোনো) মিশনের তালিকা; v13-এ নাম/উপশিরোনাম ছয় লেভেলের সাথে মিলিয়ে বদলানো আছে।
+world/fleet.ts        বোটের গুণাবলী (গতি, acceleration, ঘোরা, draft) — Convoy গেমেও ব্যবহার হয় (BS)।
+storage/saveSystem.ts localStorage-এ save (bfr_save_v1) যাচাই ও লোড। Convoy-এর checkpoint-এর key: flood_v5_ckpt_l1..6।
+types/game.ts         শেয়ার্ড TypeScript টাইপ (মিশন, ইনপুট, HUD snapshot, save)।
+
+--------------------------------------------------------------------------------------------------------------------------------
+৫. tests/  — স্বয়ংক্রিয় পরীক্ষা (গেম চালাতে লাগে না)
+--------------------------------------------------------------------------------------------------------------------------------
+*.py  (Playwright + Chromium; আগে `node serve.mjs` চালু রাখো, URL-এ ?debug ব্যবহার করে):
+  dock_drive.py          ফেরি থেকে নেমে ক্রেন-বে-তে পার্ক।        crane_level1.py   ক্রেনের পুরো ক্রম (বাঁধন→হুক→উত্তোলন→জল)।
+  levels_pipeline.py N   লেভেল N-এ ক্রেন-লোডিং + উদ্দেশ্য-ক্রম।    saves.py          v4 save migration, অবৈধ save বাতিল, resume।
+  helicopter.py          হেলিকপ্টারের পুরো ক্রম।                    helipad_delivery.py  লেভেল ৬-এ কিট হেলিপ্যাডে।
+  ship.py                লেভেল ৫: জাহাজ, trim, চ্যানেল, নোঙর।        trailer.py        (পুরোনো, ট্রেলার-লেভেল ছাড়া এখন অপ্রযোজ্য)
+  road_follow.py         v13: লেভেল ১/৩/৬-এ রাস্তা ধরে closed-loop চালানো (রাস্তার মাঝ থেকে সর্বোচ্চ বিচ্যুতি মাপে)।
+  debug_state_probe.py   ?debug হুক __flood.get() কী কী তথ্য দেয় দেখায়।
+  capture_compare.py     before/after screenshot।
+*.ts  (esbuild দিয়ে node-এ চলে):  heli_flight_model.ts (৩০/৬০/১২০ FPS তুলনা), trailer_kinematics.ts, reverse_controller.ts, crane_clearance.ts।
+
+--------------------------------------------------------------------------------------------------------------------------------
+৬. docs/captures/  — স্ক্রিনশট (README ও রিপোর্টের জন্য)
+--------------------------------------------------------------------------------------------------------------------------------
+before_*/after_* তুলনা, এবং ট্রেলার পার্কিং, ফেরির ডেক, ক্রেনে ঝুলন্ত বোট, সন্ধ্যার উদ্ধার, হেলিকপ্টার, জাহাজের ছবি।
+
+--------------------------------------------------------------------------------------------------------------------------------
+৭. ভাই জিজ্ঞেস করলে — "কোথায় কী বদলাব?" (FAQ)
+--------------------------------------------------------------------------------------------------------------------------------
+প্র: গাড়ির (ট্রাকের) মডেল কোথায়?         উ: src/graphics/vehicles.ts → createTruck(); relief.ts-এ ট্রাকের option (flatbed/carrier/heavy) বানানো হয়।
+প্র: বোটের মডেল কোথায়?                    উ: src/graphics/proceduralAssets.ts → createRescueBoatMesh(); গতি/ড্রাফট: src/world/fleet.ts।
+প্র: মানুষের চরিত্র কোথায়?                 উ: src/graphics/humanFigure.ts (নতুন); সবাই createVillagerCharacterMesh() দিয়ে আসে। player ও boat driver একই ফাংশনে।
+প্র: রাস্তা কোথায় বানানো? কীভাবে বদলাব?   উ: relief.ts-এর ওপরে ROAD_STYLES টেবিল। প্রতি লেভেলের half (অর্ধ-প্রস্থ), curves (বাঁক), tint (রঙ),
+                                            rough (ভেজা/শুকনো), shoulder (পাশের মাটি), marks (দাগ), poles/lamps। সংখ্যা বদলালে রাস্তা বদলে যায়।
+প্র: নদীর চর/দ্বীপ কোথায়?                  উ: src/graphics/shoals.ts (কোথায় বসবে, আকার, গভীরতা); সংঘর্ষ/আটকানো: relief.ts → step() এর "chars and islands" অংশ।
+প্র: টেক্সচার কোথায়?                       উ: public/assets/textures/, road/, river/; লোডার: src/graphics/assetPipeline.ts।
+প্র: গাড়ি চালানোর physics কোথায়?           উ: relief.ts → step() (ট্রাকের friction circle, বোটের planing/drag/স্রোত, ফেরি/জাহাজের inertia)।
+প্র: হেলিকপ্টারের physics?                  উ: src/heliSim.ts (stepHeli) — relief.ts-এর heliStep() এটা ডাকে।
+প্র: ক্রেন কীভাবে কাজ করে?                  উ: relief.ts → craneTick() (hoist/trolley/দোল/clearance), craneNeeds() (কী বাকি), supportFor() (কোথায় নামানো যায়)।
+প্র: নতুন লেভেল/মাল?                        উ: levels.ts-এ রেকর্ড যোগ; relief.ts-এর `objs` switch (objective list) ও stowSlot()-এ মাল বসানোর জায়গা।
+প্র: সেভ কোথায় হয়?                         উ: ব্রাউজার localStorage — flood_v5_ckpt_l<N> (checkpoint), flood_v5_progress (তারা/সময়), bfr_save_v1 (আনলক)।
+প্র: ডিবাগে এক ধাপ থেকে অন্য ধাপে লাফ?       উ: URL-এ ?debug যোগ → console-এ __flood.goto(4) ইত্যাদি (relief.ts-এর শেষে হুক তালিকা)।
+
+--------------------------------------------------------------------------------------------------------------------------------
+৮. v13-এ কী কী বদলেছে (What changed from v12)
+--------------------------------------------------------------------------------------------------------------------------------
+১) রাস্তা: লেভেল-ভেদে ছয় ধরনের রাস্তা (গ্রামের মাটি-ইটের সরু রাস্তা, জেলা রাস্তা, পাহাড়ি-প্যাঁচানো, চওড়া হালিং রোড, মিডিয়ানওয়ালা হাইওয়ে,
+   ঝড়ে ভেজা ডাইভার্শন)। প্রস্থ ৯–১৮ মিটার অর্ধ-প্রস্থ; আলাদা বাঁক, রঙ, ভেজা ভাব, দাগ, বিদ্যুতের খুঁটি, রাস্তার বাতি।
+২) চরিত্র: নতুন বাস্তব-অনুপাতের মানুষ (humanFigure.ts) — শাড়ির ভাঁজ, মুখ, হাত-আঙুল, চুল/টুপি/দাড়ি, লাইফজ্যাকেট; বসা/দাঁড়ানো/হাত নাড়া।
+৩) নদীর চর: প্রতিটি বাড়ির পাশে বালুচর ও নদীর মাঝে ঘাসের দ্বীপ — অগভীর হলে ভারী বোট আটকায়, দ্বীপে ধাক্কা লাগে; মিনিম্যাপে দেখায়।
+৪) Physics: ট্রাকে friction circle (গতি বেশি/ভেজা/কাদায় understeer, বাঁকে গতি কমে); বোটে planing-hump acceleration ও কম গতিতে thrust-steering;
+   হেলিকপ্টারে gust, translational lift, ground effect, weathervane ও ধীর collective।
+৫) কোড: relief.ts-এ আর্কিটেকচার-কমেন্ট, প্রধান ফাংশনের ব্যাখ্যা; নতুন মডিউলে বিস্তারিত কমেন্ট; এই গাইড।
+================================================================================================================================
+
+v27 · Mission radio and bow waves
+src/audio/radioVoice.ts / RadioVoice.say — প্রতিটি নতুন ক্যাপশনের লেখা দিয়ে স্থানীয় বাংলা অডিও খুঁজে চালায়। ঝড়ের সতর্কতা যুক্ত হলে সেটি পরের ক্লিপ। “The caption itself selects the recording.”
+src/relief.ts / transmit — ছয়টি মিশনের সংলাপ, বিরতি, মিউট ও ঘাটের ডাক একই প্লেয়ার ব্যবহার করে। src/audio/radioLines.json maps exact text to public/assets/audio/radio/*.mp3.
+src/graphics/vesselFoam.ts / VesselFoam — নৌকার দুই পাশে চলমান উঁচু ঢালের ওপর কেবল চূড়ায় ফেনা ফুটে ওঠে। “The vertex shader raises a track of curved crests while the fragment shader shades the face and breaks up the foam.”
+Audio production: scripts/render_radio.py renders original dialogue offline with Meta MMS Bengali VITS (facebook/mms-tts-ben, CC BY-NC 4.0; ONNX conversion PRAMSSS/mms-tts-bengali-webgpu). Model weights are not bundled. Synthesized Bangla voice with radio-band filtering; prepared for this noncommercial CG lab project.
+
+v28 · Bangladeshi spoken dialogue
+Mission dialogue in src/story.ts and src/relief.ts uses shorter spoken instructions and direct calls from porches. The visible Bangla text is also the lookup key for src/audio/radioLines.json. scripts/render_radio.py uses a locally run Bangladeshi VITS voice (Emtiaz Uddin Ahmed, Apache 2.0; https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits). This replaces the v27 MMS recordings. Numbers and letter names are spoken as words. The renderer retains questions and exclamations, varies syllable duration by cue, and filters less of the upper speech frequencies. No model or external speech service runs in the game.
+ভাইভায় বলতে পারি: “The same Bengali caption selects a pre-rendered voice clip. Distress calls have shorter pauses, while docking instructions allow more time between phrases.”

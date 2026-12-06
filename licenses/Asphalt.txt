@@ -1,0 +1,3 @@
+Asphalt 04, Poly Haven. CC0. https://polyhaven.com/a/asphalt_04
+Original 4K diffuse converted to WebP, 1K low detail copy, original 1K OpenGL normal map.
+Dock Lantern: Microsoft / sbtron, CC0, via Khronos glTF Sample Assets. Textures resized to 512px JPEG for the browser. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern

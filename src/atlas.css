@@ -1,0 +1,165 @@
+/* The atlas uses warm paper for decisions and translucent ink for moment-to-moment readings. */
+:root{--paper:#eee3c8;--ink:#173f38;--line:#9f997a;--atlas-paper:url('/assets/atlas/paper.webp');--atlas-serif:Georgia,"Noto Serif Bengali",serif}
+.atlas-home,.atlas-loading{position:fixed;inset:0;z-index:24;background:var(--paper) var(--atlas-paper);color:var(--ink);font-family:var(--atlas-serif)}
+.atlas-photo{position:absolute;inset:0 0 0 35%;background:url('/assets/atlas/delta.webp') center/cover no-repeat}
+.atlas-leaf{position:relative;width:min(54%,790px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,32px);padding:30px 5.5%;background:linear-gradient(90deg,#8f4e38 0 5px,#d3bb94 5px 10px,#8d6349 10px 12px,transparent 13px),var(--atlas-paper);clip-path:polygon(0 0,98% 0,99% 7%,98.6% 13%,99.5% 26%,98.7% 36%,99.5% 42%,98.6% 59%,99.4% 74%,98.5% 89%,99% 100%,0 100%);overflow-y:auto}
+.atlas-leaf:before,.atlas-leaf:after{content:"";position:absolute;inset:16px 18px;pointer-events:none;border-block:3px double #9e9672}
+.atlas-leaf:after{inset:23px 24px;border-block:1px solid #aaa080}
+.atlas-imprint{font:bold 12px/1.15 Georgia;letter-spacing:.13em;align-self:flex-start}
+.atlas-heading{text-align:center;width:100%}.atlas-heading svg{margin:auto}.atlas-heading h1,.atlas-loading h1{font:bold clamp(34px,5.65vw,102px)/1 var(--atlas-serif);letter-spacing:-.065em;margin:.12em 0}.atlas-heading p{font-size:clamp(16px,2.2vw,35px)}
+.atlas-leaf nav{width:min(100%,350px);border-block:1px solid var(--line);padding:10px 0}
+.atlas-leaf nav button,#op #pauseCard button{display:flex;align-items:center;gap:15px;background:transparent;border:0;border-bottom:1px solid #928b6c83;border-radius:0;color:var(--ink);width:100%;padding:.45em .8em;font:bold clamp(17px,1.9vw,29px)/1.25 var(--atlas-serif);text-align:left;cursor:pointer}
+.atlas-leaf nav button:first-child,#op #pauseCard button:first-of-type,.atlas-leaf nav button:is(:hover,:focus-visible),#op #pauseCard button:is(:hover,:focus-visible){background:#18554c;color:#fff4da;clip-path:polygon(0 0,96% 0,100% 50%,96% 100%,0 100%)}
+.atlas-links{display:flex;gap:1.6rem;font:600 13px system-ui}.atlas-links button{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.atlas-home.modal-open>div:last-child{position:absolute;right:3vw;top:50%;transform:translateY(-50%);width:min(49vw,620px);max-height:92dvh;background:var(--paper) var(--atlas-paper);color:var(--ink);border:1px solid #8b876b;border-radius:4px;box-shadow:0 8px 36px #132e324d}
+.atlas-home.modal-open>div:last-child :is(h2,h3,h4,p,span,label,strong,small,div){color:inherit}
+.atlas-home.modal-open>div:last-child [class*="bg-"]{background:#ded6b9;color:var(--ink);border-color:#aaa183}
+.atlas-home.modal-open>div:last-child button:is(:hover,:focus-visible){background:#19584e;color:white}
+.atlas-loading{display:grid;place-items:center;text-align:center}.atlas-loading small{letter-spacing:.18em}.atlas-loading progress{accent-color:#20584d;margin-top:20px}
+#op #brand,#op #legend,#op #speedo #bar{display:none}
+#op #topbar{left:14px;top:14px;transform:none;min-width:0;width:min(660px,57vw);background:var(--paper) var(--atlas-paper);border:1px solid #afa388;border-radius:6px;box-shadow:0 3px 10px #172d3040}
+#op #topbar .obj{border:0;padding:9px 12px}#op #topbar .obj b{font:700 clamp(13px,1.2vw,18px)/1.25 var(--atlas-serif);color:var(--ink)}#op #topbar .pin{background:#245b50;box-shadow:0 0 0 3px #9eaa89}
+#op #topbar .cell{padding:4px 8px;border-color:#b2aa8b;min-width:44px}#op #topbar .cell small{color:#465749;font-size:9px}#op #topbar .cell b{color:#273f35;font:700 15px Georgia}
+#op aside{top:auto;left:14px;right:auto;bottom:14px;background:var(--paper) var(--atlas-paper);border:2px solid #c9be98;border-radius:7px;max-width:min(20vw,208px)}
+#op aside canvas{border-radius:3px;width:100%}#op aside #distance{color:var(--ink);font:bold 12px/1.15 Georgia}
+#op #speedo{left:auto;right:14px;bottom:14px;transform:none;background:#14382edc;border:1px solid #d5c9ac;border-radius:5px;padding:4px 10px}
+#op #speedo b{font:700 24px Georgia}#op #phase{bottom:6px;text-align:center;color:white}
+#op #storyRadio{bottom:34px;background:#182d29eb;border-left:2px solid #e8ddbc;border-radius:4px}#op #storyRadio small{color:#efdfb8}
+#op #panel{top:76px;left:14px;background:#203e35d6;color:#faf1d8;max-width:28vw}
+#op article{left:auto;right:14px;bottom:63px;background:var(--paper) var(--atlas-paper);color:var(--ink);border:1px solid #ab9c7c;max-width:min(28vw,295px);padding:7px 10px}
+#op nav{top:14px;bottom:auto;background:#203e35dc;max-width:38vw;flex-wrap:wrap;justify-content:flex-end;gap:3px}
+#op nav button{background:#234b40;color:#fff4de;border-color:#bdb495}
+#op footer#keys{left:auto;right:14px;bottom:150px;background:#1c3e33ed;z-index:14}
+#op #end,#op #pauseCard{background:var(--paper) var(--atlas-paper);color:var(--ink);border:3px double #a99e7b;border-radius:5px;box-shadow:0 6px 40px #17332e55}
+#op #end :is(p,b,small,label,span,h2),#op #pauseCard :is(p,small){color:var(--ink)}
+#op #end :is(button,select),#op #end #deploy,#op #end #toGarage,#op #end #resume{background:#20574c;color:#fff4da;border:0;border-radius:2px}
+#op #end #stats{color:var(--ink);border-color:#a89977}.brief-head h2,#op #pauseCard h2{font:bold clamp(26px,3vw,48px)/1.18 var(--atlas-serif)}
+#op #end:has(.atlas-plate){width:min(1120px,96vw);padding:clamp(15px,2.4vw,38px);display:flow-root}
+#op #end[hidden]{display:none!important}
+.atlas-plate{float:right;width:49%;margin:0 0 10px 24px;position:relative;border:3px double #aca382}.atlas-plate canvas{display:block;width:100%}.atlas-plate figcaption{padding:6px 9px;font:italic 16px Georgia;border-top:1px solid #a39978}
+#op #end .brief-head{padding-bottom:7px}#op #end .brief-goal{font-size:14px}#op #end .brief-goal b{font-size:19px}
+#op #end .brief-steps{border-color:#799988}#op #end .brief-steps b{font-size:15px}#op #end .brief-steps span{font-size:12px}
+#op #pauseCard{left:auto;right:1%;top:2%;bottom:2%;width:min(360px,46vw);transform:none;border-right:8px double #a04032;display:flex;flex-direction:column;justify-content:center;padding:24px}
+#op #pauseCard[hidden]{display:none}#op #pauseCard p{font-style:italic;margin-bottom:24px}#op #pauseCard button{font-size:20px}#op #pauseCard button:disabled{opacity:.45}
+#op:has(#pauseCard:not([hidden])) footer#keys{left:14px;right:auto;bottom:20px}
+#op:has(#end:not([hidden]))>:is(#topbar,aside,#speedo,article,footer,nav,#phase,#panel,#storyRadio),#op:has(#pauseCard:not([hidden]))>:is(#topbar,aside,#speedo,article,nav,#phase,#panel,#storyRadio){visibility:hidden}
+@media(max-width:720px){.atlas-leaf{width:69%;padding-inline:6%}.atlas-home.modal-open>div:last-child{width:94vw}.atlas-plate{float:none;width:100%;margin:0 0 12px}.atlas-plate canvas{height:150px;object-fit:contain}#op #topbar{width:61vw}#op #topbar .cell{display:none}#op #topbar .obj{padding:6px}#op nav{top:4px;padding:3px}#op #panel{top:72px}#op #storyRadio{bottom:39px;max-width:55vw}#op #phase{max-width:55vw}}
+@media(max-height:480px){.atlas-leaf{justify-content:flex-start}.atlas-heading svg{height:24px}.atlas-imprint{display:none}}
+
+/* Contact and hold feedback stays on the paper status card, beside the relevant action. */
+#op article:has([data-state="ready"]){border-left:5px solid #227154}
+#op article:has([data-state="warning"]){border-left:5px solid #a24729}
+#op article:has([data-state="loading"]){border-left:5px solid #bd8d37}
+#op article progress{accent-color:#28725b}
+#op #pauseCard button:focus-visible,#op nav button:focus-visible,#op #end button:focus-visible{outline:3px solid #d8a23d;outline-offset:3px}
+
+/* Safe-area aware, two-handed controls. Gameplay remains visible between the clusters. */
+.expedition-touch{position:absolute;inset:auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:7}
+.expedition-touch[hidden],.expedition-touch button[hidden]{display:none}
+.expedition-touch>div{display:grid;grid-template-columns:repeat(2,auto);gap:4px}
+#op .expedition-touch button{min-width:46px;min-height:44px;padding:4px 8px;border:1px solid #e1cf9b;border-radius:9px;background:#153c34e8;color:#fff4d9;font:bold 13px system-ui;pointer-events:auto;touch-action:none;user-select:none}
+#op .expedition-touch button:active{background:#976d28}
+#op.touch-playing aside{bottom:155px;transform:scale(.7);transform-origin:bottom left;pointer-events:none}
+#op.touch-playing article{bottom:155px;max-width:48vw}
+#op.touch-playing #storyRadio{bottom:100px;width:40vw;pointer-events:none}
+#op.touch-playing #speedo{bottom:4px;right:50%;transform:translateX(50%)}
+@media(max-width:800px){#op.touch-playing nav{max-width:49vw;flex-wrap:wrap}#op.touch-playing #topbar{max-width:48vw}}
+
+#op{width:100%;height:100dvh;overflow:hidden}
+#mobileTools,#screenHint:empty{display:none}
+#screenHint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#123c34;color:white;padding:12px;z-index:12}
+#op.touch-playing{--edge:max(9px,env(safe-area-inset-left));--right:max(9px,env(safe-area-inset-right));--bottom:max(8px,env(safe-area-inset-bottom));--key:clamp(44px,9dvh,62px)}
+#op.touch-playing nav{top:max(4px,env(safe-area-inset-top));right:var(--right);max-width:48vw;padding:0;background:none;border:0;z-index:9}
+#op.touch-playing nav:not(.expanded)>button:not(#mobileTools):not(#pause){display:none}
+#op.touch-playing nav.expanded{background:#17392ff5;padding:4px;border-radius:8px}
+#op.touch-playing #mobileTools{display:inline-block}
+#op.touch-playing #pause,#op.touch-playing #mobileTools{width:44px;height:44px;font-size:20px}
+#op.touch-playing #pause{font-size:0}#op.touch-playing #pause::after{content:'Ⅱ';font-size:20px}
+#op.touch-playing #topbar{top:max(6px,env(safe-area-inset-top));left:calc(var(--edge) + 70px);width:auto;max-width:min(46vw,420px);min-width:0}
+#op.touch-playing #topbar .cell,#op.touch-playing :is(#brand,#phase,#panel,#legend,#distance,#bar){display:none}
+#op.touch-playing #topbar .obj{padding:4px 7px;min-width:0}
+#op.touch-playing #task{font:600 12px/1.2 system-ui;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#op.touch-playing aside{top:max(5px,env(safe-area-inset-top));left:var(--edge);bottom:auto;width:62px;height:auto;padding:2px;transform:none}
+#op.touch-playing aside canvas{width:100%;height:auto}
+#op.touch-playing #storyRadio{bottom:calc(var(--bottom) + 24px);width:min(40vw,360px);padding:3px 6px;max-width:40vw}
+#op.touch-playing #storyRadio small{display:none}
+#op.touch-playing #storyRadio p{font:12px/1.25 system-ui;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#op.touch-playing article{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--bottom) + 65px);max-width:35vw;font-size:11px;padding:3px 6px}
+#op.touch-playing article:has([data-state="route"]){display:none}
+#op.touch-playing #speedo{left:50%;right:auto;transform:translateX(-50%);bottom:var(--bottom);min-width:0;padding:1px 6px;font-size:11px}
+#op.touch-playing #speedo b{font-size:14px}
+#op.touch-playing .expedition-touch{left:var(--edge);right:var(--right);bottom:var(--bottom);align-items:end}
+#op.touch-playing .expedition-touch>div{grid-template-columns:repeat(2,var(--key));gap:5px}
+#op.touch-playing .expedition-touch button{width:var(--key);height:var(--key);min-width:0;padding:0;border-radius:50%;font:700 20px system-ui;background:#10352edb;color:#fff3cb;box-shadow:0 2px 6px #0005}
+#op.touch-playing .expedition-touch button:active{background:#956b2c}
+#op.touch-playing [data-code="KeyW"]{grid-column:2;grid-row:1}
+#op.touch-playing [data-code="KeyS"]{grid-column:2;grid-row:2}
+#op.touch-playing [data-code="KeyE"]{grid-column:1;grid-row:1}
+@media(max-height:500px){#op #end,#op #pauseCard{max-height:94dvh;overflow-y:auto}}
+/* Open mission options to read the full objective and the current radio message. */
+#op.touch-playing:has(nav.expanded) #task,#op.touch-playing:has(nav.expanded) #storyRadio p{display:block;overflow:visible}
+#op.touch-playing:has(nav.expanded) #storyRadio{width:min(62vw,490px);max-width:62vw}
+
+/* Scale the entire wordmark with the paper column, including on ultrawide monitors. */
+.atlas-home{height:100dvh}
+.atlas-heading h1{width:100%;max-width:650px;margin:8px auto;line-height:0}
+.atlas-heading h1 svg{display:block;width:100%;height:auto;font-family:Georgia,serif;letter-spacing:normal}
+.atlas-leaf{padding-inline:clamp(26px,4vw,64px);padding-block:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-bottom));justify-content:safe center}
+.atlas-leaf>*{flex-shrink:0}
+.atlas-links{flex-wrap:wrap;justify-content:center}
+.atlas-leaf nav button svg{flex:none}
+.atlas-input-hints{font:600 13px/1.6 system-ui;color:#24493e;text-align:center}
+.atlas-input-hints [data-for]{display:none}
+html:not(.menu-touch):not(.menu-pad) .atlas-input-hints [data-for=keys],html.menu-touch:not(.menu-pad) .atlas-input-hints [data-for=touch],html.menu-pad .atlas-input-hints [data-for=pad]{display:inline}
+.atlas-input-hints kbd{padding:2px 5px;border:1px solid #6e806a;border-radius:4px;background:#f4ecd7}
+.menu-pad .atlas-input-hints kbd{border-radius:50%;background:#214e42;color:white}
+.menu-touch .atlas-leaf button{min-height:44px}
+@media(max-width:520px){.atlas-leaf{width:86%;padding-inline:8%}.atlas-heading p{font-size:clamp(14px,4.5vw,22px)}}
+@media(max-height:500px){.atlas-leaf{gap:7px}.atlas-heading h1{max-width:300px}.atlas-leaf nav{padding-block:2px}.atlas-heading>svg{height:24px}}
+/* Allow two-thumb play while keeping radio dialogue available on small screens. */
+#op.touch-playing #storyRadio{pointer-events:auto;max-height:24dvh;overflow:auto;touch-action:pan-y}
+#op.touch-playing #storyRadio p{display:block;overflow:visible;line-height:1.35}
+#op:not(.touch-playing) #storyRadio p{line-height:1.48;text-wrap:pretty}
+.viva-meter{position:absolute;top:22%;left:8px;white-space:pre-line;background:#11382ee8;color:#fff3cd;padding:6px 9px;font:12px/1.4 monospace;pointer-events:none}
+
+.context-recovery{position:absolute;inset:0;z-index:99;display:grid;align-content:center;justify-items:center;background:#132c32;color:#fff5d8;text-align:center;padding:2rem}.context-recovery button{padding:.65rem 1rem}
+
+.fleet-display{position:absolute;z-index:120;right:1rem;top:5.6rem;width:min(20rem,92vw);box-sizing:border-box;padding:1.1rem;background:#102b2cee;color:#f4f1dc;border:1px solid #73877a;border-radius:.65rem;box-shadow:0 12px 36px #08151866;font:15px/1.5 system-ui,sans-serif}
+.fleet-display[hidden]{display:none}.fleet-display label{display:flex;align-items:center;gap:.7rem;margin:.65rem 0}.fleet-display select,.fleet-display button{background:#e7e2c9;color:#183636;padding:.3rem .7rem;border-radius:.3rem}.fleet-display input{accent-color:#dda65f}
+
+.fleet-display{max-height:calc(100dvh - 6.5rem);overflow:auto}.fleet-display input[type=range]{min-width:3rem;flex:1}
+
+/* Mission instruments use one graphite surface and amber for the active task. */
+#op{--instrument:linear-gradient(145deg,#192d32f5,#0c191deF);--rim:1px solid #9ab8bb66;--signal:#ffc575}
+#op #topbar,#op nav,#op aside,#op #speedo,#op footer#keys,#op article,#op #storyRadio{
+  background:var(--instrument);border:var(--rim);border-radius:10px;color:#f3faf9;box-shadow:0 3px 14px #03131555}
+#op #topbar{border-left:3px solid var(--signal)}
+#op #topbar .obj b{font:650 clamp(13px,1vw,17px)/1.35 system-ui;color:#f4fbfa}
+#op #topbar .pin{background:var(--signal);box-shadow:0 0 0 3px #ffc57529}
+#op #topbar .cell{border-color:#9ab8bb36}
+#op #topbar .cell b,#op #speedo b{color:#f7ffff;font:650 17px/1.2 system-ui;font-variant-numeric:tabular-nums}
+#op #topbar .cell small,#op #speedo small{color:#abc5c7;letter-spacing:.08em}
+#op nav{padding:4px;gap:4px}
+#op nav button{border:0;border-radius:6px;background:#2d4348;color:#eff7f7;font:600 12px system-ui;padding:7px 10px}
+#op nav button:hover,#op nav button:focus-visible{background:#41616a}
+#op:not(.touch-playing) #mobileTools{display:block}
+#op:not(.touch-playing) #mobileTools::after{content:"  Options"}
+#op:not(.touch-playing) nav:not(.expanded)>button:not(#mobileTools):not(#pause){display:none}
+#op aside{overflow:hidden;padding:4px}
+#op aside canvas{border-radius:6px;display:block}
+#op aside #distance{color:#e5f9f7;font:600 12px/1.6 system-ui;text-align:left;padding:2px 6px}
+#op:not(.touch-playing) aside #legend{display:none}
+#op #panel{background:#13262be6;color:#d4e5e7;border-radius:6px;font-family:system-ui}
+#op footer#keys{border-top:2px solid #6bafb3}
+#op footer#keys kbd{background:#2c4047;color:white;border:1px solid #668187;border-bottom-width:2px}
+#op #storyRadio{border-left:3px solid var(--signal);background:#101c21ef}
+#op #storyRadio small{color:var(--signal);font-family:system-ui}
+#op #storyRadio p{color:#fff;font-family:"Noto Sans Bengali","Nirmala UI",sans-serif}
+#op:not(.touch-playing) #storyRadio{padding:9px 16px;max-width:min(48vw,640px)}
+#op article{font-family:system-ui}
+#op #speedo b{font-size:26px}
+#op.touch-playing #speedo b{font-size:15px}
+/* Reserve a clear centre column for radio while the chart and objective are visible. */
+@media(min-width:721px) and (max-width:1020px){
+  #op:not(.touch-playing) #storyRadio{max-width:calc(100vw - min(20vw,208px) - min(28vw,295px) - 64px);left:calc(50% - 3.5vw)}
+}

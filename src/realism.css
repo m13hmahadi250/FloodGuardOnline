@@ -1,0 +1,28 @@
+/* Expedition presentation. Decorative effects never change authoritative state. */
+#op .realism-settings{width:min(29rem,calc(100vw - 2rem));top:4.8rem;max-height:calc(100dvh - 5.5rem);padding:1.2rem 1.3rem;background:linear-gradient(150deg,#102e32fa,#091c23fa);border:1px solid #73959566;border-radius:14px;box-shadow:0 20px 70px #00171d99;backdrop-filter:blur(14px);font:13px/1.5 system-ui,sans-serif;}
+#op .realism-settings header{position:static;display:block;padding:0 0 1rem;border:0;border-bottom:1px solid #8eb7b72e;background:none;box-shadow:none;}
+#op .realism-settings header small{font:700 9px/1.4 system-ui;letter-spacing:.18em;color:#8cc6be;}
+#op .realism-settings header strong{display:block;font:600 24px/1.2 system-ui;letter-spacing:-.025em;margin:.4rem 0;}
+#op .realism-settings header p{font-size:12px;color:#a2bebf;margin:0;}
+#op .realism-settings label{display:flex;align-items:center;gap:.7rem;padding:.12rem 0;margin:.5rem 0;}
+#op .realism-settings label>span:first-child{flex:0 0 47%;color:#dcebec;}
+#op .realism-settings select{min-width:0;flex:1;border:1px solid #678d8b66;background:#173a40;color:#f2f7ef;font-size:12px;padding:.4rem;border-radius:5px;}
+#op .realism-settings input[type=range]{min-width:50px;width:70px;accent-color:#e1bc75;}
+#op .realism-settings output{width:2.8em;text-align:right;color:#e1bc75;font-size:11px;font-variant-numeric:tabular-nums;}
+#op .realism-settings .settings-toggle input{width:15px;height:15px;accent-color:#a6d2b6;}
+#op .realism-settings h3{padding-top:1rem;border-top:1px solid #8eb7b72e;color:#cce1d9;letter-spacing:.1em;font-size:11px;text-transform:uppercase;}
+#op .realism-settings .graphics-capability{font:11px/1.4 system-ui;color:#91b6b7;margin-top:1rem;}
+#op .realism-settings>button{width:100%;padding:.65rem;font-weight:700;background:#d6bc82;color:#142e30;border:0;border-radius:7px;}
+#op .asset-load-status{position:absolute;z-index:140;bottom:1rem;left:50%;transform:translateX(-50%);width:min(340px,85vw);background:#0c2831ed;border:1px solid #95bfba55;padding:.6rem 1rem;border-radius:9px;box-shadow:0 8px 32px #00101c55;color:#dbe9df;font:11px/1.5 system-ui;pointer-events:none;}
+#op .asset-load-status[hidden]{display:none;}#op .asset-load-status progress{display:block;width:100%;height:3px;margin-top:7px;accent-color:#d8bd7b;}
+#op .field-weather{position:absolute;right:15px;bottom:92px;z-index:12;display:grid;gap:3px;padding:10px 13px;min-width:140px;background:linear-gradient(125deg,#0b2632e6,#143b3fc9);border:1px solid #92b7b749;border-left:2px solid #b7cdb0;border-radius:8px;color:#f2f5e7;font:11px/1.4 system-ui;pointer-events:none;backdrop-filter:blur(8px);}
+#op .field-weather strong{font:600 13px/1.4 system-ui;letter-spacing:.02em;}#op .field-weather small{color:#a5c4c6;font-size:10px;letter-spacing:.1em;}
+#op .field-weather span{font-variant-numeric:tabular-nums;color:#c3d9d8;}
+#op .field-weather[hidden]{display:none;}
+#op .performance-instruments{position:absolute;left:15px;bottom:120px;z-index:110;white-space:pre-line;background:#071c23ed;padding:10px 13px;border:1px solid #8eb7b74d;border-radius:7px;color:#aee2c3;font:11px/1.6 ui-monospace,monospace;pointer-events:none;}
+#op .performance-instruments[hidden]{display:none;}
+#op:has(#pauseCard:not([hidden])) .field-weather,#op:has(#end:not([hidden])) .field-weather{visibility:hidden;}
+@media(max-width:720px){#op .field-weather{right:10px;bottom:105px;min-width:0;font-size:10px;padding:7px 9px;}#op .field-weather small{display:none;}#op .field-weather strong{font-size:11px;}#op .realism-settings{right:.5rem;top:3rem;width:calc(100vw - 1rem);max-height:calc(100dvh - 3.5rem);}}
+/* Compact co-op views reserve this area for the roster and interaction buttons. */
+@media(max-width:1100px),(max-height:650px){#op:has(.coop-hud) .field-weather{display:none;}}
+@media(prefers-reduced-motion:reduce){#op .realism-settings{scroll-behavior:auto;}}

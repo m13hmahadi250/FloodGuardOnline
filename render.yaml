@@ -1,0 +1,34 @@
+# Create this backend through Render > New > Blueprint after YOU push the repo.
+# This paid, always-on plan avoids Free-plan idle shutdown/cold-start delays.
+# Review the provider's current price before creating the service.
+services:
+  - type: web
+    name: floodguard-multiplayer
+    runtime: docker
+    region: singapore
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    numInstances: 1
+    healthCheckPath: /health
+    # Deploy backend updates between games; process replacement ends its rooms.
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "10000"
+      - key: ALLOWED_ORIGINS
+        # Render prompts for the current exact HTTPS frontend origin(s).
+        # Change this environment value when moving the website domain.
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: MAX_ROOMS
+        value: "12"
+      - key: RECONNECT_SECONDS
+        value: "30"
+      - key: LOBBY_IDLE_MINUTES
+        value: "15"

@@ -1,0 +1,59 @@
+{
+  "name": "bangladesh-flood-rescue",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "start": "node serve.mjs",
+    "dev:coop": "concurrently --kill-others -n client,server \"npm:dev\" \"npm:server:dev\"",
+    "server:dev": "node --import tsx --watch server/index.ts",
+    "server:start": "node server-dist/index.mjs",
+    "server:build": "esbuild server/index.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=server-dist/index.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p server/tsconfig.json",
+    "build:all": "npm run typecheck && npm run build && npm run server:build",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:network": "node --import tsx --test tests/network.test.ts",
+    "test:gameplay": "node --import tsx --test tests/gameplay.test.ts",
+    "test:browser": "playwright test",
+    "check": "npm run build:all && npm test",
+    "dev:coop:open": "concurrently --kill-others -n client,server \"npm run dev -- --open /#multiplayer\" \"npm:server:dev\"",
+    "test:browser:production": "npm run build:all && playwright test --config=playwright.production.config.ts",
+    "test:browser:compat": "playwright test tests/browser/compatibility.spec.ts"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.18.30",
+    "@colyseus/schema": "5.0.52",
+    "@colyseus/sdk": "0.18.10",
+    "@colyseus/ws-transport": "0.18.5",
+    "dotenv": "17.4.2",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "concurrently": "10.1.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.2",
+    "tailwindcss": "^4.3.3",
+    "tsx": "4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "ws": "8.23.1"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

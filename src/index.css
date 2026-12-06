@@ -1,0 +1,769 @@
+/**
+ * Styles the menu, mission briefing and live instrument panels. The campaign creates its HUD elements in relief.ts.
+ * Referenced by: main.tsx.
+ */
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'Noto Serif Bengali', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Serif Bengali', sans-serif;
+    --font-bangla: 'Noto Serif Bengali', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-bangla {
+    font-family: var(--font-bangla);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars for modal panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #09192f;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3a5f;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}
+
+.launch-panel {
+  background: linear-gradient(150deg, rgba(13, 40, 54, 0.97), rgba(6, 21, 34, 0.97));
+  border: 1px solid rgba(159, 199, 195, 0.38);
+  border-top: 3px solid #f4ad54;
+  border-radius: 5px 20px 20px 5px;
+  box-shadow: 0 22px 65px #081a2590;
+  max-height: 94dvh;
+  overflow: auto;
+}
+.launch-panel h1 {
+  font-family: 'Arial Narrow', 'Segoe UI', sans-serif;
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  font-size: clamp(2.4rem, 4vw, 3.7rem);
+  max-width: 11ch;
+}
+.rescue-bar {
+  background: linear-gradient(105deg, #092537f5, #102639f2);
+  border-bottom: 1px solid #c5904a;
+  box-shadow: 0 3px 15px #12273455;
+}
+@media (min-width: 800px) and (max-width: 1390px) {
+  .rescue-bar {
+    padding: 7px 9px;
+  }
+  .rescue-bar > div {
+    gap: 0.35rem;
+  }
+  .rescue-bar > div > div {
+    gap: 0.28rem;
+    padding-left: 0.28rem;
+  }
+  .rescue-bar > div > div:nth-child(2) {
+    max-width: 155px;
+  }
+  .rescue-bar button {
+    padding: 5px;
+  }
+  .rescue-bar button span {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1390px) {
+  .rescue-bar > div > div:nth-child(2) {
+    max-width: 300px;
+  }
+}
+#op {
+  position: fixed;
+  inset: 0;
+  color: #fff;
+  font: 14px system-ui;
+  background: #244654;
+}
+#op header,
+#op aside,
+#op article,
+#op nav,
+#op footer,
+#op #end {
+  position: absolute;
+  background: #092538ee;
+  border: 1px solid #67908c;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+#op header {
+  top: 14px;
+  left: 16px;
+  display: grid;
+  gap: 2px;
+}
+#op header small {
+  letter-spacing: 0.12em;
+  color: #80d7c5;
+}
+#op header b {
+  font-size: 24px;
+}
+#op aside {
+  top: 14px;
+  right: 16px;
+  padding: 5px;
+  text-align: center;
+}
+#op aside canvas {
+  width: min(20vw, 208px);
+}
+#op article {
+  bottom: 55px;
+  left: 16px;
+  max-width: min(440px, 80vw);
+}
+#op progress {
+  width: 100%;
+  height: 5px;
+  accent-color: #ffbb51;
+}
+#op footer {
+  bottom: 12px;
+  left: 16px;
+  font-size: 12px;
+}
+#op nav {
+  bottom: 12px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+}
+#op button {
+  background: #265365;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+#op #end {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 30px;
+  text-align: center;
+}
+#op #end b {
+  font-size: 24px;
+}
+#op #end p {
+  margin: 12px;
+}
+#op #end label {
+  display: block;
+  text-align: left;
+  margin: 12px 0;
+  color: #c2d9d6;
+}
+#op #end select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  background: #183e49;
+  color: white;
+  padding: 8px;
+  border: 1px solid #70968b;
+  border-radius: 5px;
+}
+#op #deploy {
+  background: #d69b4c;
+  color: #12242c;
+  font-weight: 700;
+}
+
+/* ---------- Flood Rescue expedition HUD (FLOODGUARD) ---------- */
+#op {
+  background: #0b1626;
+  font:
+    14px/1.35 'Plus Jakarta Sans',
+    system-ui,
+    'Noto Serif Bengali',
+    sans-serif;
+}
+#op header,
+#op aside,
+#op article,
+#op nav,
+#op footer {
+  background: rgba(8, 20, 36, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(160, 200, 230, 0.22);
+  border-radius: 12px;
+}
+#op #brand {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  display: grid;
+  line-height: 1;
+  text-shadow: 0 2px 8px #000a;
+}
+#op #brand b {
+  font:
+    italic 800 28px 'Outfit',
+    system-ui;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+#op #brand b::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border-radius: 0 0 60px 60px;
+  background: linear-gradient(#ffb23a, #ff8a1f);
+}
+#op #brand small {
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #ffb23a;
+  text-transform: uppercase;
+}
+#op #topbar {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: min(760px, 58vw);
+  background: rgba(8, 20, 36, 0.82);
+  border: 1px solid rgba(255, 178, 58, 0.55);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 24px #0008;
+}
+#op #topbar .obj {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  min-width: 0;
+}
+#op #topbar .obj b {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#op #topbar .pin {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffb23a;
+  box-shadow: 0 0 0 4px rgba(255, 178, 58, 0.25);
+}
+#op #topbar .cell {
+  display: grid;
+  place-items: center;
+  padding: 6px 18px;
+  border-left: 1px solid rgba(160, 200, 230, 0.25);
+  min-width: 76px;
+}
+#op #topbar .cell small {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #9fc2da;
+  text-transform: uppercase;
+}
+#op #topbar .cell b {
+  font:
+    700 20px 'JetBrains Mono',
+    ui-monospace,
+    monospace;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+#op aside {
+  top: 14px;
+  right: 16px;
+  padding: 6px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 178, 58, 0.7);
+}
+#op aside canvas {
+  border-radius: 11px;
+  display: block;
+}
+#op aside #distance {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+#op aside #legend {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #a9c4d8;
+  line-height: 1.5;
+}
+#op aside #legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin: 0 3px 0 6px;
+  vertical-align: -1px;
+}
+#op #speedo {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 22px 10px;
+  background: rgba(8, 20, 36, 0.82);
+  border: 1px solid rgba(160, 200, 230, 0.28);
+  border-radius: 14px;
+}
+#op #speedo b {
+  font:
+    800 28px 'Outfit',
+    system-ui;
+  color: #fff;
+  min-width: 46px;
+  text-align: right;
+}
+#op #speedo small {
+  color: #c8dcec;
+  font-size: 13px;
+}
+#op #speedo #bar {
+  --p: 0;
+  width: 190px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ffb020 calc(var(--p) * 1%), #2a3a52 calc(var(--p) * 1%));
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 16px, transparent 16px 19px);
+  mask: repeating-linear-gradient(90deg, #000 0 16px, transparent 16px 19px);
+}
+#op #phase {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d4e6f4;
+  text-shadow: 0 1px 6px #000;
+}
+#op article {
+  bottom: 16px;
+  left: 16px;
+  max-width: min(400px, 30vw);
+}
+#op footer {
+  bottom: auto;
+  top: auto;
+  left: 16px;
+  bottom: 112px;
+  max-width: min(400px, 30vw);
+  font-size: 11px;
+  color: #b9cfe0;
+  padding: 7px 11px;
+}
+#op nav {
+  bottom: 14px;
+  right: 16px;
+}
+#op nav button {
+  background: rgba(32, 62, 92, 0.9);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+#op #vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(3, 8, 18, 0.45) 100%);
+}
+#op #end {
+  background: rgba(8, 20, 36, 0.94);
+  max-width: min(480px, 92vw);
+}
+#op #end #stats {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #cfe3f2;
+  text-align: left;
+  margin: 10px 0 4px;
+  padding: 8px 10px;
+  border: 1px solid rgba(160, 200, 230, 0.2);
+  border-radius: 8px;
+}
+#op #end #resume {
+  background: #2f7d66;
+  font-weight: 700;
+}
+@media (max-width: 1100px) {
+  #op #topbar {
+    min-width: 0;
+    width: calc(100vw - 460px);
+  }
+  #op #brand b {
+    font-size: 20px;
+  }
+}
+
+/* Keep both garage actions reachable on short laptop and landscape screens. */
+#op #end {
+  width: min(460px, 94vw);
+  max-height: calc(100dvh - 20px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 5;
+}
+@media (max-height: 550px) {
+  #op #end {
+    padding: 12px 18px;
+  }
+  #op #end label,
+  #op #end p {
+    margin: 5px 0;
+  }
+  #op #end #stats b {
+    font-size: 14px;
+  }
+}
+
+/* ---------- v5 additions ---------- */
+#op #panel {
+  position: absolute;
+  left: 16px;
+  top: 96px;
+  max-width: min(390px, 32vw);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #e9f2ff;
+  background: rgba(8, 20, 36, 0.72);
+  border: 1px solid rgba(160, 200, 230, 0.25);
+  border-radius: 10px;
+  padding: 8px 11px;
+  backdrop-filter: blur(5px);
+}
+#op #panel:empty {
+  display: none;
+}
+#op #rev {
+  position: absolute;
+  left: 16px;
+  bottom: 215px;
+  width: 300px;
+  height: 170px;
+  border: 2px solid #ffb23a;
+  border-radius: 8px;
+  pointer-events: none;
+  box-shadow: 0 4px 18px #0008;
+}
+#op #rev small {
+  position: absolute;
+  top: 3px;
+  left: 7px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #ffb23a;
+  text-shadow: 0 1px 3px #000;
+}
+#op #end p {
+  margin: 6px 0;
+}
+#op footer#keys {
+  display: grid;
+  gap: 3px;
+  padding: 9px 12px;
+  width: 158px;
+  max-width: 24vw;
+  left: 14px;
+  bottom: 83px;
+  background: #102338ef;
+  line-height: 1.25;
+  border-radius: 8px;
+  border-top: 2px solid #e3a746;
+}
+#op #keys strong,
+#op #pauseCard small {
+  font: 700 10px system-ui;
+  letter-spacing: 0.15em;
+  color: #ffbd5d;
+}
+#keys span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#keys kbd {
+  min-width: 45px;
+  text-align: center;
+  font: 650 10px system-ui;
+  color: white;
+  border: 1px solid #496178;
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+#op #keys[hidden],
+#op #pauseCard[hidden] {
+  display: none;
+}
+#op #pauseCard {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 235px;
+  background: #11283cf5;
+  color: white;
+  border: 1px solid #6b8293;
+  border-radius: 12px;
+  padding: 21px;
+  box-shadow: 0 8px 30px #10233555;
+}
+#pauseCard h2 {
+  font: bold 24px system-ui;
+  margin: 5px 0;
+}
+#pauseCard p {
+  margin: 5px 0 12px;
+  color: #c3d6df;
+}
+#op #pauseCard button {
+  background: #efb555;
+  color: #12212f;
+  font-weight: bold;
+}
+#op #topbar .obj b {
+  white-space: normal;
+  line-height: 1.25;
+  font-size: clamp(11px, 1vw, 16px);
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffba4d;
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  #op #topbar {
+    left: 12px;
+    top: 59px;
+    transform: none;
+    width: calc(100vw - 195px);
+  }
+  #op #panel {
+    top: 125px;
+  }
+  #op nav {
+    max-width: 48vw;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  #op footer#keys {
+    bottom: 80px;
+  }
+}
+@media (max-height: 570px) {
+  #op footer#keys {
+    gap: 1px;
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  #op #keys kbd {
+    padding: 0;
+  }
+  #op #speedo #bar {
+    width: 72px;
+  }
+}
+html.river-pad main::after {
+  content: 'CONTROLLER   ·   RT / LT  Throttle   ·   LS  Steer   ·   A  Rescue   ·   B  Recover   ·   X  Light   ·   Y  Camera   ·   Start  Pause';
+  position: absolute;
+  left: 12px;
+  bottom: 42px;
+  max-width: min(340px, 55vw);
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #102338ef;
+  color: #fff;
+  font: 600 11px/1.5 system-ui;
+  pointer-events: none;
+}
+
+.launch-panel {
+  background: linear-gradient(135deg, #102b35f7, #081c27f5);
+  border: 1px solid #71958c77;
+  border-top: 3px solid #edbb66;
+  box-shadow: 0 18px 80px #05131d70;
+}
+.launch-panel button:focus-visible,
+.mission-grid button:focus-visible,
+#end button:focus-visible {
+  outline: 3px solid #75e4cd;
+  outline-offset: 3px;
+}
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.65rem;
+}
+.mission-grid button {
+  position: relative;
+  text-align: left;
+  border: 1px solid #35535a;
+  background: linear-gradient(130deg, #183941, #122837);
+  border-radius: 9px;
+  padding: 13px 26px 13px 14px;
+  color: white;
+}
+.mission-grid button:hover,
+.mission-grid button:focus {
+  border-color: #e0b269;
+  background: #22434b;
+}
+.mission-grid strong,
+.mission-grid span,
+.mission-grid small {
+  display: block;
+}
+.mission-grid strong {
+  margin: 4px 0;
+  font-size: 16px;
+}
+.mission-grid span {
+  font-size: 13px;
+  color: #c2d5d7;
+}
+.mission-grid small,
+.brief-head small {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  color: #e9bc78;
+}
+.mission-grid svg {
+  position: absolute;
+  right: 7px;
+  top: 46%;
+}
+#op #end {
+  width: min(540px, 94vw);
+  max-width: 94vw;
+  text-align: left;
+  background: linear-gradient(135deg, #102d38fa, #0c1e2efa);
+  border: 1px solid #426064;
+  border-top: 3px solid #edbd6e;
+  border-radius: 15px;
+  padding: clamp(14px, 3vw, 29px);
+  box-shadow: 0 20px 70px #04171c66;
+}
+.brief-head {
+  border-bottom: 1px solid #43606a;
+  padding-bottom: 12px;
+}
+.brief-head h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  margin: 5px 0;
+}
+.brief-head span {
+  color: #adcdcf;
+}
+.brief-goal {
+  color: #e5f8ed;
+  font-size: 16px;
+}
+.brief-steps {
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid #62b7ac;
+}
+.brief-steps li {
+  padding: 4px 0 5px 13px;
+}
+.brief-steps span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c7d9de;
+}
+#op #end #toGarage,
+#op #end #deploy {
+  background: #ebbb72;
+  color: #172b32;
+  padding: 10px 18px;
+  font-weight: 700;
+}
+
+#op #topbar,
+#op aside,
+#op #panel,
+#op footer {
+  border-color: #769f9c60;
+  background: linear-gradient(120deg, #0c242ef0, #10242ef5);
+  box-shadow: 0 5px 20px #0b202c30;
+}
+#op #topbar .obj {
+  border-left: 3px solid #e5af64;
+}
+#op #topbar small,
+#op aside #distance {
+  color: #c3dad6;
+}
+#op #keys kbd {
+  border-color: #598081;
+  background: #14303b;
+}
+
+/* Keep story dialogue above the speedometer; controls and the road remain interactive. */
+#op #storyRadio {
+  position: absolute; left: 50%; bottom: clamp(76px, 11vh, 108px); transform: translateX(-50%);
+  width: min(580px, 52vw); padding: 8px 16px 10px; pointer-events: none;
+  border-left: 3px solid #ffb54d; background: rgba(10, 23, 35, .94);
+  border-radius: 3px 10px 10px 3px; box-shadow: 0 4px 16px #07101945; color: #f7f8f8;
+}
+#storyRadio small { color: #ffc06b; font-weight: 700; font-size: 11px; }
+#storyRadio p { margin: 3px 0 0; font: 500 clamp(13px, 1.15vw, 17px)/1.48 system-ui, sans-serif; }
+#op .story-ending { border-left: 2px solid #ffb54d; padding-left: 12px; text-align: left; }
+@media (max-width: 680px) { #op #storyRadio { width: min(92vw, 480px); bottom: 100px; padding: 5px 10px; } }

@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "runtime": "v24.22.3",
+  "projectVersion": "1.1.0",
+  "execution": "Compiled server-dist/index.mjs from an independent physical clean source copy; no TS loader and no dependency symlinks",
+  "sourceCopy": "/workspace/scratch/04b786bb0232/release-validation-v11",
+  "environment": {
+    "NODE_ENV": "production",
+    "ALLOWED_ORIGINS": "https://floodguard-validation.example"
+  },
+  "checks": [
+    "Production health and protocol1.1.0",
+    "Production explicit origin allowlist accepts configured origin and rejects unlisted origin",
+    "Two real SDK clients create/join, ready and start with truck2/boat1",
+    "Ordinary sequenced client controls move and brake the authoritative truck; both clients agree"
+  ],
+  "dependencyDirectory": "/workspace/scratch/04b786bb0232/release-validation-v11/node_modules",
+  "lockfileSha256": "d863982abfc525d81d9bb993637a61057f62013342c813220b01e8a705d51126",
+  "compiledServerSha256": "110caa88d623ea641c12d5e51662df621b0d52864c8bfa78ec25a58831a619a8",
+  "health": {
+    "ok": true,
+    "game": "Flood Guard",
+    "protocolVersion": "1.1.0",
+    "rooms": 0,
+    "uptime": 0
+  },
+  "rejectedOriginStatus": 403,
+  "motion": {
+    "initial": {
+      "x": -652.3148803710938,
+      "z": 978
+    },
+    "travelledMetres": 2.9151611328125,
+    "clientMismatchMetres": 0,
+    "inputsSent": 53,
+    "snapshots": [
+      {
+        "phase": "playing",
+        "round": 1,
+        "fleet": {
+          "truck": 2,
+          "boat": 1
+        },
+        "x": -652.3148803710938,
+        "z": 975.0848388671875,
+        "speed": 0,
+        "ack": 52
+      },
+      {
+        "phase": "playing",
+        "round": 1,
+        "fleet": {
+          "truck": 2,
+          "boat": 1
+        },
+        "x": -652.3148803710938,
+        "z": 975.0848388671875,
+        "speed": 0,
+        "ack": 52
+      }
+    ]
+  },
+  "serverErrors": []
+}

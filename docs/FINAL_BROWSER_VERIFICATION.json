@@ -1,0 +1,302 @@
+{
+  "release": "1.2.0",
+  "protocol": "1.2.0",
+  "preparedAtUTC": "2026-12-05T22:44:46.501466+00:00",
+  "compiledProductionFrontend": true,
+  "compiledProductionBackend": true,
+  "serverFixtureException": "Four rendered rescue clients use an in-process authoritative server with an explicitly labelled mission2 checkpoint fixture. No production client teleport/progress grant exists.",
+  "browserSecurityDisabled": false,
+  "finalDistinctResults": {
+    "chromiumCritical": {
+      "passed": 8,
+      "failedUnresolved": 0,
+      "skipped": 0
+    },
+    "firefox": {
+      "passed": 2,
+      "failed": 0,
+      "skippedNoWebGL2": 3
+    },
+    "webkit": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "resolvedHarnessIssue": "The initial team spec required exact accessible name Mark ready; the actual button includes the live ready count. The locator was corrected to its stable name prefix. The full team flow then passed and passed again after a narrow map-layout correction.",
+  "layoutReview": "Desktop/mobile visual review moved the map caption below its canvas, padded the overview, and allowed mobile contact rows to grow to their text. The final team test checks caption separation and uncut contact detail text.",
+  "runs": [
+    {
+      "run": "final-chromium",
+      "stats": {
+        "startTime": "2026-12-05T22:28:50.854Z",
+        "duration": 559783.2740000001,
+        "expected": 7,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "specifications": [
+        {
+          "name": "two browsers enter the original expedition, drive one truck and restart together",
+          "file": "tests/browser/expedition.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 72653
+            }
+          ]
+        },
+        {
+          "name": "all six single-player expeditions retain briefing, fleet selection and deterministic vehicle stepping",
+          "file": "tests/browser/expedition.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 112780
+            }
+          ]
+        },
+        {
+          "name": "single-player checkpoint and graphics settings survive a reload",
+          "file": "tests/browser/expedition.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 38393
+            }
+          ]
+        },
+        {
+          "name": "opaque main menu needs no WebGL, world assets or renderer and retains controller navigation",
+          "file": "tests/browser/menu-loading.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 8560
+            }
+          ]
+        },
+        {
+          "name": "legacy checkpoint Continue lazily starts its original village and releases it on return",
+          "file": "tests/browser/menu-loading.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 10453
+            }
+          ]
+        },
+        {
+          "name": "guarded village dispatch retains its briefing and history behavior",
+          "file": "tests/browser/menu-loading.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 5547
+            }
+          ]
+        },
+        {
+          "name": "four crew (4 browsers) deliver cargo, board the original NPCs and share victory",
+          "file": "tests/browser/rescue.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 96497
+            }
+          ]
+        },
+        {
+          "name": "two rendered crew members coordinate tasks, text, roles and shared map markers",
+          "file": "tests/browser/team-coordination.spec.ts",
+          "status": "unexpected",
+          "attempts": [
+            {
+              "status": "timedOut",
+              "durationMs": 210338
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "final-team-rerun",
+      "stats": {
+        "startTime": "2026-12-05T22:38:31.207Z",
+        "duration": 111427.369,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "specifications": [
+        {
+          "name": "two rendered crew members coordinate tasks, text, roles and shared map markers",
+          "file": "tests/browser/team-coordination.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 105680
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "final-team-layout",
+      "stats": {
+        "startTime": "2026-12-05T22:42:43.388Z",
+        "duration": 110593.194,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "specifications": [
+        {
+          "name": "two rendered crew members coordinate tasks, text, roles and shared map markers",
+          "file": "tests/browser/team-coordination.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 103964
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "final-firefox",
+      "stats": {
+        "startTime": "2026-12-05T22:28:21.772Z",
+        "duration": 8122.561,
+        "expected": 2,
+        "skipped": 3,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "specifications": [
+        {
+          "name": "browser menus and co-op tolerate malformed saved preferences",
+          "file": "tests/browser/compatibility.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 2751
+            }
+          ]
+        },
+        {
+          "name": "WebGL2 engine loads the production expedition and responds to driving input",
+          "file": "tests/browser/compatibility.spec.ts",
+          "status": "skipped",
+          "attempts": [
+            {
+              "status": "skipped",
+              "durationMs": 719
+            }
+          ]
+        },
+        {
+          "name": "opaque main menu needs no WebGL, world assets or renderer and retains controller navigation",
+          "file": "tests/browser/menu-loading.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 862
+            }
+          ]
+        },
+        {
+          "name": "legacy checkpoint Continue lazily starts its original village and releases it on return",
+          "file": "tests/browser/menu-loading.spec.ts",
+          "status": "skipped",
+          "attempts": [
+            {
+              "status": "skipped",
+              "durationMs": 326
+            }
+          ]
+        },
+        {
+          "name": "guarded village dispatch retains its briefing and history behavior",
+          "file": "tests/browser/menu-loading.spec.ts",
+          "status": "skipped",
+          "attempts": [
+            {
+              "status": "skipped",
+              "durationMs": 311
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "final-webkit-menu",
+      "stats": {
+        "startTime": "2026-12-05T22:35:44.771Z",
+        "duration": 10324.601999999999,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "specifications": [
+        {
+          "name": "browser menus and co-op tolerate malformed saved preferences",
+          "file": "tests/browser/compatibility.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 7605
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "final-webkit-3d",
+      "stats": {
+        "startTime": "2026-12-05T22:38:31.207Z",
+        "duration": 28991.464,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "specifications": [
+        {
+          "name": "WebGL2 engine loads the production expedition and responds to driving input",
+          "file": "tests/browser/compatibility.spec.ts",
+          "status": "expected",
+          "attempts": [
+            {
+              "status": "passed",
+              "durationMs": 26635
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Chromium uses SwiftShader software WebGL, not consumer GPU performance.",
+    "Firefox WebGL2 was unavailable on this test host, so 3D cases were explicitly skipped.",
+    "Linux Playwright WebKit is not a physical macOS/iOS Safari certification.",
+    "A separate Microsoft Edge installation, physical mobile/controller/audio hardware, WAN/public hosting and multi-hour sessions were not tested.",
+    "No claim of all missions completed by four humans from start to finish."
+  ]
+}

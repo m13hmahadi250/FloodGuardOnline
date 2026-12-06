@@ -1,0 +1,808 @@
+{
+  "originalZip": "Floodguard_Char_Rescue(1).zip",
+  "originalZipSha256": "de219fd12ed82f09db22fbfbe7a2162d5db0a92f09adad4c0a30b7648130b00d",
+  "originalArchiveFileCount": 386,
+  "comparisonCheckpoint": "ee9ec6e",
+  "originalSourceAssetConfigFileCount": 230,
+  "retainedFileCount": 230,
+  "byteIdenticalOriginalFiles": 203,
+  "intentionallyModifiedOriginalFiles": [
+    "START-GAME.bat",
+    "docs/VALIDATION.md",
+    "package-lock.json",
+    "package.json",
+    "src/components/GameMenus.tsx",
+    "src/expeditionSound.ts",
+    "src/graphics/assetPipeline.ts",
+    "src/graphics/atlasLandscape.ts",
+    "src/graphics/atmosphere.ts",
+    "src/graphics/helicopter.ts",
+    "src/graphics/humanFigure.ts",
+    "src/graphics/landingBank.ts",
+    "src/graphics/paddy.ts",
+    "src/graphics/portVessels.ts",
+    "src/graphics/proceduralAssets.ts",
+    "src/graphics/rainFront.ts",
+    "src/graphics/riverFleetFinish.ts",
+    "src/graphics/sceneManager.ts",
+    "src/graphics/ship.ts",
+    "src/graphics/vehicles.ts",
+    "src/graphics/vesselFoam.ts",
+    "src/graphics/waterAndEffects.ts",
+    "src/main.tsx",
+    "src/relief.ts",
+    "src/storage/saveSystem.ts",
+    "src/types/game.ts",
+    "vercel.json"
+  ],
+  "missingOriginalFiles": [],
+  "originalAssetsAndLicenses": [
+    {
+      "path": "licenses/Asphalt.txt",
+      "byteIdentical": true,
+      "sha256": "000950659623682c6898f02d79889ca776a944e1dffd1766b991af0656f7e782"
+    },
+    {
+      "path": "licenses/Dock-Lantern.md",
+      "byteIdentical": true,
+      "sha256": "58a4903ae9c0bbb7d3f6ff1b9263b3b480edb7ca82109afdb06723275835a6c7"
+    },
+    {
+      "path": "licenses/Poly-Haven-Landing.txt",
+      "byteIdentical": true,
+      "sha256": "890e1fc5b749bf4806151983105c7576e5753be1cd5eb326ce581df5b51a8ee5"
+    },
+    {
+      "path": "licenses/lucide-react.txt",
+      "byteIdentical": true,
+      "sha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e"
+    },
+    {
+      "path": "licenses/react-dom.txt",
+      "byteIdentical": true,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/react.txt",
+      "byteIdentical": true,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/scheduler.txt",
+      "byteIdentical": true,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/three.txt",
+      "byteIdentical": true,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "public/assets/asset-manifest.json",
+      "byteIdentical": true,
+      "sha256": "e0eed76bbeeca764ace27b5ad420ba2f321897ff2919c4d795462c4c0b79b9c9"
+    },
+    {
+      "path": "public/assets/atlas/delta.webp",
+      "byteIdentical": true,
+      "sha256": "d30f24ad09de3f1114af899119a26aa80ef0d61e4b9189b5264b3d0f464d6f65"
+    },
+    {
+      "path": "public/assets/atlas/paper.webp",
+      "byteIdentical": true,
+      "sha256": "a0dbc6328296e63e533ad41197ac0576835164784efa4fae1b5f23931bf03b03"
+    },
+    {
+      "path": "public/assets/audio/call-elder.ogg",
+      "byteIdentical": true,
+      "sha256": "e692ffbdb677f7cd013786d49f97535a9350bd7854ce253643670001d0f818a3"
+    },
+    {
+      "path": "public/assets/audio/call-porch.ogg",
+      "byteIdentical": true,
+      "sha256": "94e370e6f6552d5275ab9285069ce32b5c6db79c57cfb761dd75132ce8c64e89"
+    },
+    {
+      "path": "public/assets/audio/call-volunteer.ogg",
+      "byteIdentical": true,
+      "sha256": "49614760174dfe996b4c76ee3bff60428e7d869756fb60203383891b75b0b72d"
+    },
+    {
+      "path": "public/assets/audio/ghat.ogg",
+      "byteIdentical": true,
+      "sha256": "539762382740d8290780da370faa3c23e4c2952a78210284c5d918a9327c8e35"
+    },
+    {
+      "path": "public/assets/audio/radio/017979ab427f.mp3",
+      "byteIdentical": true,
+      "sha256": "db6dd4e7536325e3c7c48d49157500b195b353a3a973437178df21c0e1788e43"
+    },
+    {
+      "path": "public/assets/audio/radio/02ccfa74a8d4.mp3",
+      "byteIdentical": true,
+      "sha256": "85da41f925001ca9dbede0f57b4014ec1137a29376f979a41eb2694af8ec67df"
+    },
+    {
+      "path": "public/assets/audio/radio/0ab87dce2d9c.mp3",
+      "byteIdentical": true,
+      "sha256": "2ce751d8f24b27e8eb7ae6f74d99bc57238c32f967763f873d0152169fd95bdb"
+    },
+    {
+      "path": "public/assets/audio/radio/0b0eca93bfa3.mp3",
+      "byteIdentical": true,
+      "sha256": "cd10bfd8d4fb7cb9f2915869eb725210431a4ad8c5b958e58fb119c5e22897f8"
+    },
+    {
+      "path": "public/assets/audio/radio/0d7e26d5505e.mp3",
+      "byteIdentical": true,
+      "sha256": "7b84c441c36e4eddf55f22ae15bb8c3315a13be1861289192e6073ef0f196027"
+    },
+    {
+      "path": "public/assets/audio/radio/0eb016772958.mp3",
+      "byteIdentical": true,
+      "sha256": "c1afa62dd9e51894629e6b063a8ebcc1dedb28a552c0ad4e01a77242e3bbc67e"
+    },
+    {
+      "path": "public/assets/audio/radio/1c10749d9175.mp3",
+      "byteIdentical": true,
+      "sha256": "6207980de73185b5de4e2de9b8045b1a4b45fc89f677be982d84ba068f9ebeb3"
+    },
+    {
+      "path": "public/assets/audio/radio/1ca53ee5cf8e.mp3",
+      "byteIdentical": true,
+      "sha256": "db49c1e5260352d0351a68fe73072d0bfe0182f61e5a76f1d762d716790e8c95"
+    },
+    {
+      "path": "public/assets/audio/radio/26c345e80cdb.mp3",
+      "byteIdentical": true,
+      "sha256": "a36d2fb4e2c6d3bf8d3ce661de704c3fc1f62125e3777043e7ed4e9f206b4e84"
+    },
+    {
+      "path": "public/assets/audio/radio/26cf8c216ca0.mp3",
+      "byteIdentical": true,
+      "sha256": "75a3822adbcd3c27e2aa6dd53fc8ae5d352212248fc7b011125a8992e5ad86f6"
+    },
+    {
+      "path": "public/assets/audio/radio/2768d2039077.mp3",
+      "byteIdentical": true,
+      "sha256": "0b1105d0e27433abb4194685d397b4a7d3ef4525d5dd83d615c5430c62b04d45"
+    },
+    {
+      "path": "public/assets/audio/radio/2c503eadb260.mp3",
+      "byteIdentical": true,
+      "sha256": "ad7434a2c255eaf14d097bb8c0144f65a8b445cb3e6d862bd4789b7c1c632156"
+    },
+    {
+      "path": "public/assets/audio/radio/2eb4385588d1.mp3",
+      "byteIdentical": true,
+      "sha256": "a4895094598e8583b48ba4e30a3f3db9f86fc35c80f6f6520903ee4ade6e2d3d"
+    },
+    {
+      "path": "public/assets/audio/radio/308baf4423be.mp3",
+      "byteIdentical": true,
+      "sha256": "c3119e3601dc264eedd336df054c2553a6e49d0e8c24b873364b7f0aa78980d4"
+    },
+    {
+      "path": "public/assets/audio/radio/3431941b179e.mp3",
+      "byteIdentical": true,
+      "sha256": "1229d4d69410361ae7bd7f184e5cb3ad7acdc260bd3224ce6af5c3b47afd772b"
+    },
+    {
+      "path": "public/assets/audio/radio/373ce0150b12.mp3",
+      "byteIdentical": true,
+      "sha256": "f0646fc423073352b1e8cce2173b1b3e00a08a7b8c7ccd87be01252c50b18dd3"
+    },
+    {
+      "path": "public/assets/audio/radio/37b8a908aa7d.mp3",
+      "byteIdentical": true,
+      "sha256": "766cc9a1993ae966d2740904e927cfced938cf21f2bac7ddbf4d7ffad4a3fd73"
+    },
+    {
+      "path": "public/assets/audio/radio/3f1ccf7c531a.mp3",
+      "byteIdentical": true,
+      "sha256": "33b1906ce6f387a62cbee46abcaaeb4dcfd99f96e3e6074d16bde100f54d2878"
+    },
+    {
+      "path": "public/assets/audio/radio/3f68a2426e6a.mp3",
+      "byteIdentical": true,
+      "sha256": "be289f019bfbe69c4e7bf1da1f556b02db786f6d28a9656bb8096d519d9b158b"
+    },
+    {
+      "path": "public/assets/audio/radio/484cc52566f8.mp3",
+      "byteIdentical": true,
+      "sha256": "921e365692e337d3d0579ec13364cff238ee375e8988bee5c41e46484dba98e3"
+    },
+    {
+      "path": "public/assets/audio/radio/4c778256c89d.mp3",
+      "byteIdentical": true,
+      "sha256": "404b584e7ac8df79be0855f0d50dbc9afbc7d40eb957b7b7b4622a577e8310a2"
+    },
+    {
+      "path": "public/assets/audio/radio/53745e04f145.mp3",
+      "byteIdentical": true,
+      "sha256": "6217c7733eac01ec5376a6aa4e6693a6a36aed5dc9b1fa006e6fc6d92369070e"
+    },
+    {
+      "path": "public/assets/audio/radio/5af3f5d3d0a4.mp3",
+      "byteIdentical": true,
+      "sha256": "e76a090448c60a11830a90d0836c8074a69a31260c2b04c7a50afad9194ddee7"
+    },
+    {
+      "path": "public/assets/audio/radio/5ef0f8bc5b5c.mp3",
+      "byteIdentical": true,
+      "sha256": "ac6bbe29077225afaa3fbe18c6d3618397addc0c9c91be518394cdfe6dc9025f"
+    },
+    {
+      "path": "public/assets/audio/radio/5fb73338ef4c.mp3",
+      "byteIdentical": true,
+      "sha256": "b7710b8249eb6e45e4da6ed83727e43c07ccc7426c08d9bf0706ed3afbe9f6b1"
+    },
+    {
+      "path": "public/assets/audio/radio/607619b150d4.mp3",
+      "byteIdentical": true,
+      "sha256": "ce96fec12cbaa9ec11a965ffa52c422a1130234491d5edc77e4dda70cc60cf8b"
+    },
+    {
+      "path": "public/assets/audio/radio/61da6eda4c4d.mp3",
+      "byteIdentical": true,
+      "sha256": "6ce73350311b8d038b3ea171b39106ce7a5d667cdd98040eb92d84dc56a2b6c3"
+    },
+    {
+      "path": "public/assets/audio/radio/61f1a9f96709.mp3",
+      "byteIdentical": true,
+      "sha256": "446c11dd472d86e9a4c9f0ba375f89b8b1c2b62f3922a67c598b6fd159603ab1"
+    },
+    {
+      "path": "public/assets/audio/radio/690aca32d540.mp3",
+      "byteIdentical": true,
+      "sha256": "a6e93fa1beed2cf38f49c702bfe1e169b162b40b904d81589e3fa9d61e09faad"
+    },
+    {
+      "path": "public/assets/audio/radio/6bdfef8cce2c.mp3",
+      "byteIdentical": true,
+      "sha256": "e3ac2ab15053e67817d69c13d6b610de1eaa87b4dbf56e9c86aabbb8d2cde7f0"
+    },
+    {
+      "path": "public/assets/audio/radio/6f21e7a12514.mp3",
+      "byteIdentical": true,
+      "sha256": "5d2d1b49fb6f594508a562352c494b2f0c974c747eac4f2b859fbcf1216a73d5"
+    },
+    {
+      "path": "public/assets/audio/radio/705cca67070b.mp3",
+      "byteIdentical": true,
+      "sha256": "e4d674f8ffbb85e3af7cc00955da4c845eba2cc0fc9a406a70b94800dec7b4f0"
+    },
+    {
+      "path": "public/assets/audio/radio/7113a42cb0a1.mp3",
+      "byteIdentical": true,
+      "sha256": "5111fc4f4fe90336ddc9460eaf40223092db3c76cb43f40e0ffe0d478c8b3c80"
+    },
+    {
+      "path": "public/assets/audio/radio/7720fd0e4eb2.mp3",
+      "byteIdentical": true,
+      "sha256": "be5e272f21cc48149abd85bd3226f4b032bb24c19b0fcb649b14d36ede545dc2"
+    },
+    {
+      "path": "public/assets/audio/radio/7a13bd7bbe9d.mp3",
+      "byteIdentical": true,
+      "sha256": "23f3898df226d2aa9010d51be29b5d17b3da2c2b47d69a919bccf9d73ab3585a"
+    },
+    {
+      "path": "public/assets/audio/radio/7f4510b14fdd.mp3",
+      "byteIdentical": true,
+      "sha256": "b4fb06ada6c5e576e9a74beda3e0feb92b3e82f1cd5b8f887f13c95b2a524b09"
+    },
+    {
+      "path": "public/assets/audio/radio/7fec3c448e8b.mp3",
+      "byteIdentical": true,
+      "sha256": "fc770c797ba80a259f164a1a49e9043c4adeec41629fd170868554ab0d5e47b9"
+    },
+    {
+      "path": "public/assets/audio/radio/81cc4fa77ff0.mp3",
+      "byteIdentical": true,
+      "sha256": "d7e15c6089ad3698d38df1fa3758d835928a26a72aa198ad854d22a0b0174f10"
+    },
+    {
+      "path": "public/assets/audio/radio/864accee436f.mp3",
+      "byteIdentical": true,
+      "sha256": "9478338e0d233740422662a87c2b0afec311d6ddae09cc87373f4e3f8766b2d4"
+    },
+    {
+      "path": "public/assets/audio/radio/87229c633bc0.mp3",
+      "byteIdentical": true,
+      "sha256": "aa522bd9d499b044d6b9cda87bf0ae936ca78ba43e0956b12140f837ba3ac429"
+    },
+    {
+      "path": "public/assets/audio/radio/8a05cb113bec.mp3",
+      "byteIdentical": true,
+      "sha256": "c5d0c84d5985ec73da10059155668bdf526683445d70f2ee4a31375050426de6"
+    },
+    {
+      "path": "public/assets/audio/radio/8e5f804c38f6.mp3",
+      "byteIdentical": true,
+      "sha256": "bdc948d506a3d24b3d596e5417d3a8928be61757b37d721c0eedb05d59467177"
+    },
+    {
+      "path": "public/assets/audio/radio/8f505cba6d43.mp3",
+      "byteIdentical": true,
+      "sha256": "2b1c567e59552f87030704ba108d8df049604815de8c00b9e3bcd26e8ee1a08b"
+    },
+    {
+      "path": "public/assets/audio/radio/8fecea67c308.mp3",
+      "byteIdentical": true,
+      "sha256": "57b94d098c66c612342f9e94284401eaba274ab3dd24ae6c1490ba2e773ea455"
+    },
+    {
+      "path": "public/assets/audio/radio/91de39ab81c5.mp3",
+      "byteIdentical": true,
+      "sha256": "f8fd5d3cefa1eccf7e41476090922992ea7ddfcb0044449d1558d462bcc14246"
+    },
+    {
+      "path": "public/assets/audio/radio/922b8289624f.mp3",
+      "byteIdentical": true,
+      "sha256": "4c99962b5c74d78cb2f774d1d33561589c8a0d73bd644dd584d7a0df42f6c7b4"
+    },
+    {
+      "path": "public/assets/audio/radio/92f3d46c3e1d.mp3",
+      "byteIdentical": true,
+      "sha256": "0873a7a979422721db21503934c969115900f7cac1b2a30499d15aec3be0b84a"
+    },
+    {
+      "path": "public/assets/audio/radio/93150238e932.mp3",
+      "byteIdentical": true,
+      "sha256": "40198b492b6639c3c10f59e656c92f7b38a893c530b8a6beedf788ee9bdab531"
+    },
+    {
+      "path": "public/assets/audio/radio/93c5af3cf9ed.mp3",
+      "byteIdentical": true,
+      "sha256": "a39d6dfc74b15db4abad6b0717d26feabc39beaf20acc5bd5b03065790aef64c"
+    },
+    {
+      "path": "public/assets/audio/radio/9893871768ad.mp3",
+      "byteIdentical": true,
+      "sha256": "942bf8b3843da44b8e3629438cbcf0f4b8fc4a24e9b90c3d3c468c05740583c1"
+    },
+    {
+      "path": "public/assets/audio/radio/9b1690178455.mp3",
+      "byteIdentical": true,
+      "sha256": "7aeda45162209fe30a2d9c41dda333d189aaa83f91f5cd90754972edc48cbc70"
+    },
+    {
+      "path": "public/assets/audio/radio/9b2b234907e1.mp3",
+      "byteIdentical": true,
+      "sha256": "f08f92d8f0e12f2e863f49396947b2bf347eb20d8bce69c7fa6ef70992d87df3"
+    },
+    {
+      "path": "public/assets/audio/radio/9d73b3322c31.mp3",
+      "byteIdentical": true,
+      "sha256": "12abc776f0f6e5b53d16d4484e722fd53dd8a9ccf4e0dda87fff001b2465aa2b"
+    },
+    {
+      "path": "public/assets/audio/radio/a22aa2b34fa1.mp3",
+      "byteIdentical": true,
+      "sha256": "771d7f279f8075b391f2d5c6f1c31fb5744fe237308c413e7515c45b9152cac6"
+    },
+    {
+      "path": "public/assets/audio/radio/a4a7859aaa8b.mp3",
+      "byteIdentical": true,
+      "sha256": "40b5087a8ea787a14cf3447acb3115f8cacfc57cc622da681d4e5c873ff8f73e"
+    },
+    {
+      "path": "public/assets/audio/radio/a4ac53f9e222.mp3",
+      "byteIdentical": true,
+      "sha256": "0389b63cab1fd1ab269123b59516f300906949663dbf025465e22f5f6760a29d"
+    },
+    {
+      "path": "public/assets/audio/radio/ae98f5bafb09.mp3",
+      "byteIdentical": true,
+      "sha256": "394d037da5acb4775d956302bd1f5697fb7d1d24cba868d578713cd0137edeee"
+    },
+    {
+      "path": "public/assets/audio/radio/af808500bb68.mp3",
+      "byteIdentical": true,
+      "sha256": "5a0a39943343cca54182bb40d8d152ff0a06170f0568b7c606add3803a81eb34"
+    },
+    {
+      "path": "public/assets/audio/radio/b05aeab4b091.mp3",
+      "byteIdentical": true,
+      "sha256": "5bca6a3d63e7083dcc029b14ae28300b3a555f537be841510528e299e7d5ac98"
+    },
+    {
+      "path": "public/assets/audio/radio/b2fd2da9d59f.mp3",
+      "byteIdentical": true,
+      "sha256": "4233fad53f2258b41f7a77627b97f08a2a1c1ee19f357c35cb170d826b9829c9"
+    },
+    {
+      "path": "public/assets/audio/radio/bba1a3399fde.mp3",
+      "byteIdentical": true,
+      "sha256": "21bd4099c0360c9e4fb78489a2f97b946f2f3099dc8bb8827938462b5317741c"
+    },
+    {
+      "path": "public/assets/audio/radio/bedd5c58f754.mp3",
+      "byteIdentical": true,
+      "sha256": "0ec67e8a04cca0a3d0d98271d9977bec8ed7b960a50076d671102d9f4d601f35"
+    },
+    {
+      "path": "public/assets/audio/radio/bef43b350894.mp3",
+      "byteIdentical": true,
+      "sha256": "b3394028d43466dcc4f0078d27aa25f71f01baffdc9c733269e9aed2ec9a59a2"
+    },
+    {
+      "path": "public/assets/audio/radio/c1350ebfafef.mp3",
+      "byteIdentical": true,
+      "sha256": "492528fa140fff794e4d5abdcde579a77f567feed9a8e6511ac5137ec9ee6ae0"
+    },
+    {
+      "path": "public/assets/audio/radio/c93434cca066.mp3",
+      "byteIdentical": true,
+      "sha256": "1937825c077aa560ccc1e8e8840037240f226ce900e078a8550c5cbe9fe7bffd"
+    },
+    {
+      "path": "public/assets/audio/radio/ca2185c8a1dc.mp3",
+      "byteIdentical": true,
+      "sha256": "e7c8306b53422ace032823570561e8a5e9798328170b5689c922adb5a700d4c7"
+    },
+    {
+      "path": "public/assets/audio/radio/d0643e6e099d.mp3",
+      "byteIdentical": true,
+      "sha256": "58800468881ca8940a94eb7b2281e6241b24aa575d3bb2c45c2a2cf1abaaa9a3"
+    },
+    {
+      "path": "public/assets/audio/radio/d06f3f181d77.mp3",
+      "byteIdentical": true,
+      "sha256": "0aa24f3f57e00a38d73d1cae12bc2a472bb588ba00ccb0cbbcbef0dd078a6714"
+    },
+    {
+      "path": "public/assets/audio/radio/d447691e94b5.mp3",
+      "byteIdentical": true,
+      "sha256": "08b3f65f29ebdd5411253c299c0a27a5b7206ac9cc430f356e09b2f6f213b5aa"
+    },
+    {
+      "path": "public/assets/audio/radio/d5a642a33bf8.mp3",
+      "byteIdentical": true,
+      "sha256": "14ea5e1632ffddd5b38c539c50ee632795ff6902d99a933389bd2f884c4b4d0b"
+    },
+    {
+      "path": "public/assets/audio/radio/d5b7059be22d.mp3",
+      "byteIdentical": true,
+      "sha256": "3de55700dd4364401dec65a500c2b73f218b122cb596d5da92ee7b38a43b7820"
+    },
+    {
+      "path": "public/assets/audio/radio/d727250d5b15.mp3",
+      "byteIdentical": true,
+      "sha256": "f8b82533a90c0eee5050d0d69600ed10eb42963acd5282190cdaeba368303b0f"
+    },
+    {
+      "path": "public/assets/audio/radio/d87dea8d54ab.mp3",
+      "byteIdentical": true,
+      "sha256": "a12f5a434c3a85847cd12919838a19b4037ed1afb533adb75386382ec2c97472"
+    },
+    {
+      "path": "public/assets/audio/radio/da2ac356c9ba.mp3",
+      "byteIdentical": true,
+      "sha256": "f82c4c8f466b875f6227a21c0ba686e95468dd4a063948fa6709c79cad0d4449"
+    },
+    {
+      "path": "public/assets/audio/radio/e095f9e7bcc5.mp3",
+      "byteIdentical": true,
+      "sha256": "13570e281931395f148ce7743f65ad351e437610b889146a6174209209ded39c"
+    },
+    {
+      "path": "public/assets/audio/radio/e4880ca08eea.mp3",
+      "byteIdentical": true,
+      "sha256": "b6482d23dd565877072d97b2334de65b328d07119b78e326fb8495f30e9e9c2a"
+    },
+    {
+      "path": "public/assets/audio/radio/e52cbcd5f966.mp3",
+      "byteIdentical": true,
+      "sha256": "edfd6efb0ccd6eb16b331862b061d4193ee9e7ddda51be29652b9d3d49ee4231"
+    },
+    {
+      "path": "public/assets/audio/radio/e66165000f98.mp3",
+      "byteIdentical": true,
+      "sha256": "8f72843d55e4e79002282b7d0d7b9186c0bef7c1627dac919d31211a0cd746d0"
+    },
+    {
+      "path": "public/assets/audio/radio/e9cc26854b46.mp3",
+      "byteIdentical": true,
+      "sha256": "ef9fa714428a1acab687e1ef2b6adb08890664e87147d993ae9782dd7da32a71"
+    },
+    {
+      "path": "public/assets/audio/radio/eb8047cf5f20.mp3",
+      "byteIdentical": true,
+      "sha256": "1e72854f746ccaf818caadea42116cda976fe0503160a837a63681f4d69bdc78"
+    },
+    {
+      "path": "public/assets/audio/radio/ebfdb4c0256a.mp3",
+      "byteIdentical": true,
+      "sha256": "cb5cdacf6cad99a34233984eff2143ede326ccb08b3c350c5ea4dd5a3f11009c"
+    },
+    {
+      "path": "public/assets/audio/radio/effcd7147181.mp3",
+      "byteIdentical": true,
+      "sha256": "ccad8423cabc1f9db3db6c6220557ab8ea1269cc76410f7aa67f0b4be5fad09a"
+    },
+    {
+      "path": "public/assets/audio/radio/f4c536de503b.mp3",
+      "byteIdentical": true,
+      "sha256": "e83037b44e7017f77ea7efe63184ff0e2fbdb1bbb18ae67550061faf1ddcb52e"
+    },
+    {
+      "path": "public/assets/audio/radio/f740b08e620c.mp3",
+      "byteIdentical": true,
+      "sha256": "d0aec0d1a383d8c6225649af6b9ac89452fe40c39e6b2ef97fd41bf256d0b1a7"
+    },
+    {
+      "path": "public/assets/audio/radio/f99d292538bd.mp3",
+      "byteIdentical": true,
+      "sha256": "95f37570cb293e5881cf22200f064b364b4b9baf8bd4cd85459dfb0787b615d5"
+    },
+    {
+      "path": "public/assets/audio/radio/feaf64db44f1.mp3",
+      "byteIdentical": true,
+      "sha256": "eb3c98620b95f8e799d9769df888ba489a056aa513ba4d1c434304aebfcc395d"
+    },
+    {
+      "path": "public/assets/audio/rescue_chime.wav",
+      "byteIdentical": true,
+      "sha256": "672689f5b485fb6bae710064d00e0b39175ac8396b2b274e01bca5be73a458d1"
+    },
+    {
+      "path": "public/assets/audio/river_lap_loop.wav",
+      "byteIdentical": true,
+      "sha256": "3eccca0b93498af985ead06c50cee4925dd02d9d554e888c6567b67c180dddca"
+    },
+    {
+      "path": "public/assets/environment/kloppenheim_06_puresky_1k.hdr",
+      "byteIdentical": true,
+      "sha256": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/rock_moss_set_01.bin",
+      "byteIdentical": true,
+      "sha256": "de8360e6175879aaf02c171911069cf5f1852547f9ca7f10e440085dbcc3315e"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/rocks.gltf",
+      "byteIdentical": true,
+      "sha256": "c36675aca9c6b2be7785c2534cf413b03ec82a5a2a5407a2b1c0cdb0346c9727"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/textures/rock_moss_set_01_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "40cea65d8aa4ee73a93b04af19963834d061eee9779c3fc2c1cba76eef812ccc"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/textures/rock_moss_set_01_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "eb4aad3f207f1dc5b624d74ae240372171626a66912bd71adf7bd3e518181d6e"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/textures/rock_moss_set_01_rough_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "4d6ec46623abd8e2cdb855f59c7ce31873ad61b36b60e4de579e9e776a497c6b"
+    },
+    {
+      "path": "public/assets/models/dock-lantern.glb",
+      "byteIdentical": true,
+      "sha256": "45abc91186d32fdfa7acd024658a09686c07f5d43251e5cded622daaaaf2b08c"
+    },
+    {
+      "path": "public/assets/models/fern_02/fern_02.bin",
+      "byteIdentical": true,
+      "sha256": "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c"
+    },
+    {
+      "path": "public/assets/models/fern_02/fern_02_1k.gltf",
+      "byteIdentical": true,
+      "sha256": "33974295ee19670af4877705fc7d91f33f42d6302f0d44a625e072271223031f"
+    },
+    {
+      "path": "public/assets/models/fern_02/textures/fern_02_arm_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7"
+    },
+    {
+      "path": "public/assets/models/fern_02/textures/fern_02_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029"
+    },
+    {
+      "path": "public/assets/models/fern_02/textures/fern_02_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621"
+    },
+    {
+      "path": "public/assets/models/shrub_02/shrub_02.bin",
+      "byteIdentical": true,
+      "sha256": "5c1b79da1cfdbac90599542ccd1f75ba433a3a4d356b1ea03655adb39b0e2c96"
+    },
+    {
+      "path": "public/assets/models/shrub_02/shrub_02_1k.gltf",
+      "byteIdentical": true,
+      "sha256": "99de0a70fe88ad414615cc8d8e020617c8512e2abfe08b911b153a6fcc40d93e"
+    },
+    {
+      "path": "public/assets/models/shrub_02/textures/shrub_02_arm_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "7186bf604d5c02f873aef6de2346cc06b6fa48f47d054edbef36d2c3772c0890"
+    },
+    {
+      "path": "public/assets/models/shrub_02/textures/shrub_02_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "9956eff294034d70516d867e9668428a23d782feb3d4c34061dce5e44bacd5a8"
+    },
+    {
+      "path": "public/assets/models/shrub_02/textures/shrub_02_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "54c24e433365d5410223b7ebd2b33042b80831f80976e10768114db5ef6911d7"
+    },
+    {
+      "path": "public/assets/river/check.webp",
+      "byteIdentical": true,
+      "sha256": "cf6569f7f38dabb38078133e8211a17bb0521214dede9eed1442ae5084b01739"
+    },
+    {
+      "path": "public/assets/river/cotton.webp",
+      "byteIdentical": true,
+      "sha256": "c0a52945641b4cbdde3c45ff688fc6328574c40c6551f4d30fc584dd46c31914"
+    },
+    {
+      "path": "public/assets/river/jamdani.webp",
+      "byteIdentical": true,
+      "sha256": "b7d40bc3f36b45e655238d392b3de46a24160c073eabbb0f39be22d63d927cc6"
+    },
+    {
+      "path": "public/assets/river/mango-canopy.webp",
+      "byteIdentical": true,
+      "sha256": "bcbce6dd97974929df219454ba12906524252eea8f3c3742fa1c4f52ea0f9cae"
+    },
+    {
+      "path": "public/assets/river/rescue-enamel.webp",
+      "byteIdentical": true,
+      "sha256": "92b46140fef9b4a916602e0d8eb89bca7bfdc8ded28bcbf87ae1158c717f87d6"
+    },
+    {
+      "path": "public/assets/road/asphalt_1k.webp",
+      "byteIdentical": true,
+      "sha256": "662119b98ee1be66170ebbbb26534ebd452745b340aca234f4b9cc47e5d0f251"
+    },
+    {
+      "path": "public/assets/road/asphalt_4k.webp",
+      "byteIdentical": true,
+      "sha256": "b3e174268a55ead93330d26d6b7a04998f23670273d57a6da78667fa623d4272"
+    },
+    {
+      "path": "public/assets/road/asphalt_normal.jpg",
+      "byteIdentical": true,
+      "sha256": "18b91c2a6d83a8fbaa8d7fe84e80a66bd6451e4ec2774a09bf4429498c8f3912"
+    },
+    {
+      "path": "public/assets/textures/bamboo_wall_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "5321f063d8d03d8666202e6f0e10619598f4d2814712f1d08f28d11b689ee79a"
+    },
+    {
+      "path": "public/assets/textures/bamboo_wall_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "817783d0ae812d1567839861b0b4c81c392fd2bb77806ce03cb86c44ba3933a2"
+    },
+    {
+      "path": "public/assets/textures/bamboo_wall_rough_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "4e439cb9d2a684a188feca3da418464147ba4b4bda1e37418ad76879e620275b"
+    },
+    {
+      "path": "public/assets/textures/bark_brown_02_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+    },
+    {
+      "path": "public/assets/textures/bark_brown_02_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857"
+    },
+    {
+      "path": "public/assets/textures/bark_brown_02_rough_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
+    },
+    {
+      "path": "public/assets/textures/clay_plaster_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "82e43c68bddebb55a18577ae3cb0d01c02c23f086d342a854ff8a174d9f4fd73"
+    },
+    {
+      "path": "public/assets/textures/clay_plaster_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "359f814292005ab16be86807678a4a51e8256a87c282ebf5f5333ce18c428fba"
+    },
+    {
+      "path": "public/assets/textures/clay_plaster_rough_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "e91a6238456b54a82dbf2c025e0b046851c90e7e772fe2affd26a46b243ce7b7"
+    },
+    {
+      "path": "public/assets/textures/concrete_floor_worn_001_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "6e40c0fc908f4d66431836f5abe203f3a4eb064e88824378a91a46a26e2f464c"
+    },
+    {
+      "path": "public/assets/textures/concrete_floor_worn_001_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "523bd94a1be5dd2f11c2ae2b7d7c77445cf5bd9e41604db515a7c8364dcba067"
+    },
+    {
+      "path": "public/assets/textures/concrete_floor_worn_001_rough_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "069efe4ca018e0ef61fd8cc9964395ba8272284ae239da68d7f87988e2e9f488"
+    },
+    {
+      "path": "public/assets/textures/corrugated_iron_02_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "7a7b43099d015c1b08ebb175da5965caeae44b86de65a727b3fffa20a7c69a93"
+    },
+    {
+      "path": "public/assets/textures/corrugated_iron_02_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "9743c93668689c36a67e9c4dc8d6a0870fe91202f82dcdaf70ddc330c12f9ecb"
+    },
+    {
+      "path": "public/assets/textures/corrugated_iron_02_rough_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "56ec8d8b04bac56b5d85ee2f35256b7b00d8c7a0ef13e6791cdabc5c05ed2f4b"
+    },
+    {
+      "path": "public/assets/textures/landing_mud_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "058b6f12493305ec6b47cb5ea77f013c9e7e58216b34af3700a3d3d7d821732d"
+    },
+    {
+      "path": "public/assets/textures/landing_mud_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "9ca6f68d25599c98ba5e594df221f5653d93faceda1ba26a0babb1143e8c615f"
+    },
+    {
+      "path": "public/assets/textures/landing_mud_rough_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "c6d5891f090554c8f51172b2c4056f490ab1ed1a69127f1f876f9d58c46f0f23"
+    },
+    {
+      "path": "public/assets/textures/waternormals.jpg",
+      "byteIdentical": true,
+      "sha256": "add9912b158a4fe9c12421745babe68c44c8af75631ac4837236cb2a03bc373f"
+    },
+    {
+      "path": "public/assets/textures/wood_planks_diff_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "3b0669f683e4bf10f5a55a381cfa9669a7b8dfd921901829daa3b35acc2bbdec"
+    },
+    {
+      "path": "public/assets/textures/wood_planks_nor_gl_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "d02abf113e17a8abe97e1be3e9d6d88add242e8c2291e2200d37aa8c68909f25"
+    },
+    {
+      "path": "public/assets/textures/wood_planks_rough_1k.jpg",
+      "byteIdentical": true,
+      "sha256": "1b7f115bfa25619b0a2db554eb1ab88a6fc5ef0b74ba4890611eae04d00b9829"
+    },
+    {
+      "path": "public/favicon.png",
+      "byteIdentical": true,
+      "sha256": "0bb1fe9b6513815db4639f08afd28a91b2ad657301a5c9e68bb7cb272265df9a"
+    },
+    {
+      "path": "public/game-icon.png",
+      "byteIdentical": true,
+      "sha256": "c00b4ac3b14a6f672022943676db6d87ac89d58dc1921239093011a363c9b82b"
+    },
+    {
+      "path": "public/game.webmanifest",
+      "byteIdentical": true,
+      "sha256": "c9eb2baf0839e1d1f993aa040099a8b1fb5d853498e2dcbf535e7a6e0e37235e"
+    }
+  ],
+  "originalMissionDefinitionsByteIdentical": true,
+  "note": "The original archive also included generated dist output; generated builds are reproducible and not shipped in this source ZIP. Original file counts do not count new co-op or upgrade files. Raw assets and licences are compared byte for byte; visual source/model constructors are intentionally enhanced."
+}

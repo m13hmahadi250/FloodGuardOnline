@@ -1,0 +1,267 @@
+{
+  "baseline": "f4acf95 / coop-v1-baseline",
+  "release": "1.1.0",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "deviceScaleFactor": 1
+  },
+  "method": "Actual browser PNGs; matching fixed camera pairs; High quality, adaptive off. HUD hidden. Separate animation/weather times. Boat scene uses original SP stage5 debug fixture. Rainy distant-camera captures repeated after sky translation fix. No concept images or image editing.",
+  "pairs": [
+    {
+      "scene": "truck-road",
+      "mission": 1,
+      "camera": {
+        "p": [
+          -645.3148818158174,
+          4.8,
+          969
+        ],
+        "l": [
+          -652.3148818158174,
+          1.9,
+          977.5
+        ]
+      },
+      "before": {
+        "file": "before-truck-road.png",
+        "errors": []
+      },
+      "after": {
+        "file": "after-truck-road.png",
+        "errors": [],
+        "quality": {
+          "pixelRatio": 1.35,
+          "adaptive": false,
+          "shadows": true,
+          "shadowSize": 1024,
+          "reflections": true,
+          "textureQuality": "4k",
+          "water": "High",
+          "vegetation": 0.8,
+          "viewDistance": 680,
+          "detail": "High",
+          "antialias": true,
+          "ambientOcclusion": false,
+          "weather": true,
+          "particles": 0.8,
+          "postProcessing": true,
+          "bloom": true,
+          "depthOfField": false,
+          "focusDistance": 15,
+          "cameraShake": 0.65,
+          "fov": 54,
+          "cameraMode": "Chase",
+          "frameLimit": 60,
+          "performance": false,
+          "preset": "High"
+        },
+        "assetFailures": []
+      }
+    },
+    {
+      "scene": "village-waterfront",
+      "mission": 2,
+      "camera": {
+        "p": [
+          -133,
+          9,
+          -325
+        ],
+        "l": [
+          -159,
+          2,
+          -352
+        ]
+      },
+      "before": {
+        "file": "before-village-waterfront.png",
+        "errors": []
+      },
+      "after": {
+        "file": "after-village-waterfront.png",
+        "errors": [],
+        "quality": {
+          "pixelRatio": 1.35,
+          "adaptive": false,
+          "shadows": true,
+          "shadowSize": 1024,
+          "reflections": true,
+          "textureQuality": "4k",
+          "water": "High",
+          "vegetation": 0.8,
+          "viewDistance": 680,
+          "detail": "High",
+          "antialias": true,
+          "ambientOcclusion": false,
+          "weather": true,
+          "particles": 0.8,
+          "postProcessing": true,
+          "bloom": true,
+          "depthOfField": false,
+          "focusDistance": 15,
+          "cameraShake": 0.65,
+          "fov": 54,
+          "cameraMode": "Chase",
+          "frameLimit": 60,
+          "performance": false,
+          "preset": "High"
+        },
+        "assetFailures": []
+      }
+    },
+    {
+      "scene": "ferry-crane",
+      "mission": 4,
+      "camera": {
+        "p": [
+          118,
+          13,
+          -47
+        ],
+        "l": [
+          81,
+          2,
+          -75
+        ]
+      },
+      "before": {
+        "file": "before-ferry-crane.png",
+        "errors": []
+      },
+      "after": {
+        "file": "after-ferry-crane.png",
+        "errors": [],
+        "quality": {
+          "pixelRatio": 1.35,
+          "adaptive": false,
+          "shadows": true,
+          "shadowSize": 1024,
+          "reflections": true,
+          "textureQuality": "4k",
+          "water": "High",
+          "vegetation": 0.8,
+          "viewDistance": 680,
+          "detail": "High",
+          "antialias": true,
+          "ambientOcclusion": false,
+          "weather": true,
+          "particles": 0.8,
+          "postProcessing": true,
+          "bloom": true,
+          "depthOfField": false,
+          "focusDistance": 15,
+          "cameraShake": 0.65,
+          "fov": 54,
+          "cameraMode": "Chase",
+          "frameLimit": 60,
+          "performance": false,
+          "preset": "High"
+        },
+        "assetFailures": []
+      }
+    },
+    {
+      "scene": "rescue-launch",
+      "mission": 2,
+      "camera": {
+        "p": [
+          101,
+          4,
+          -97
+        ],
+        "l": [
+          87,
+          0.9,
+          -108
+        ]
+      },
+      "before": {
+        "file": "before-rescue-launch.png",
+        "errors": []
+      },
+      "after": {
+        "file": "after-rescue-launch.png",
+        "errors": [],
+        "quality": {
+          "pixelRatio": 1.35,
+          "adaptive": false,
+          "shadows": true,
+          "shadowSize": 1024,
+          "reflections": true,
+          "textureQuality": "4k",
+          "water": "High",
+          "vegetation": 0.8,
+          "viewDistance": 680,
+          "detail": "High",
+          "antialias": true,
+          "ambientOcclusion": false,
+          "weather": true,
+          "particles": 0.8,
+          "postProcessing": true,
+          "bloom": true,
+          "depthOfField": false,
+          "focusDistance": 15,
+          "cameraShake": 0.65,
+          "fov": 54,
+          "cameraMode": "Chase",
+          "frameLimit": 60,
+          "performance": false,
+          "preset": "High"
+        },
+        "assetFailures": []
+      }
+    },
+    {
+      "scene": "helicopter-storm",
+      "mission": 6,
+      "camera": {
+        "p": [
+          133,
+          5.145,
+          -38
+        ],
+        "l": [
+          124,
+          2.145,
+          -48
+        ]
+      },
+      "before": {
+        "file": "before-helicopter-storm.png",
+        "errors": []
+      },
+      "after": {
+        "file": "after-helicopter-storm.png",
+        "errors": [],
+        "quality": {
+          "pixelRatio": 1.35,
+          "adaptive": false,
+          "shadows": true,
+          "shadowSize": 1024,
+          "reflections": true,
+          "textureQuality": "4k",
+          "water": "High",
+          "vegetation": 0.8,
+          "viewDistance": 680,
+          "detail": "High",
+          "antialias": true,
+          "ambientOcclusion": false,
+          "weather": true,
+          "particles": 0.8,
+          "postProcessing": true,
+          "bloom": true,
+          "depthOfField": false,
+          "focusDistance": 15,
+          "cameraShake": 0.65,
+          "fov": 54,
+          "cameraMode": "Chase",
+          "frameLimit": 60,
+          "performance": false,
+          "preset": "High"
+        },
+        "assetFailures": []
+      }
+    }
+  ]
+}

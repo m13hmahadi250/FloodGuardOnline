@@ -1,0 +1,78 @@
+{
+  "release": "1.2.0",
+  "protocol": "1.2.0",
+  "date": "2026-12-06",
+  "timezone": "Asia/Dhaka",
+  "status": "All final executed gates passed within the documented scope",
+  "builds": {
+    "frontendTypeScript": "PASS",
+    "backendTypeScript": "PASS",
+    "frontendProduction": "PASS",
+    "backendProduction": "PASS",
+    "runtime": "Node 24.22.3",
+    "npm": "11.19.1"
+  },
+  "nodeTests": {
+    "passed": 135,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 21893.675346
+  },
+  "secureWss": "docs/LOCAL_WSS_VERIFICATION.json",
+  "networkConditions": "docs/NETWORK_CONDITIONS_REPORT.json",
+  "browserResults": "docs/FINAL_BROWSER_VERIFICATION.json",
+  "originalPreservation": "docs/FINAL_SOURCE_PRESERVATION.json",
+  "scopeAndLimitations": "docs/FINAL_VERIFICATION.md",
+  "githubWrites": false,
+  "liveDeployment": false,
+  "historicalV11Verification": {
+    "sourceFilesCompared": 101,
+    "differences": [],
+    "cleanInstall": "npm ci --offline,170packages",
+    "cleanBuild": "npm run build:all,frontend/server typechecks and production targets passed",
+    "compiledServerSmoke": "docs/COMPILED_SERVER_SMOKE.json",
+    "nodeTests": {
+      "passed": 90,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browserSpecifications": {
+      "distinctPassed": 11,
+      "graphics": 4,
+      "gameplayLobby": 7,
+      "note": "Serial runs: graphics4/4; existing6/7 plus corrected same-tolerance two-browser rerun1/1. Details in TEST_REPORT.md."
+    },
+    "fourPlayerRescue": {
+      "renderedBrowsers": 4,
+      "sdkOnlySubstitutes": 0,
+      "status": "passed",
+      "fixture": "server-side mission2 landing checkpoint"
+    },
+    "originalPreservation": "docs/SOURCE_PRESERVATION.json",
+    "sourceAfterSkyFix": "Byte-identical to final clean-build copy",
+    "screenshots": {
+      "pairs": 5,
+      "captureErrors": 0,
+      "failedAssets": 0,
+      "skyRegression": "Corrected and visually verified in fresh mission4 and mission6 captures"
+    }
+  },
+  "finalDistinctBrowserResults": {
+    "chromiumCritical": {
+      "passed": 8,
+      "failedUnresolved": 0,
+      "skipped": 0
+    },
+    "firefox": {
+      "passed": 2,
+      "failed": 0,
+      "skippedNoWebGL2": 3
+    },
+    "webkit": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "latestFrontendBuild": "PASS after map caption/mobile layout correction"
+}

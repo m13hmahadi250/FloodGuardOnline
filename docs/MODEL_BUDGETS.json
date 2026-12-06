@@ -1,0 +1,96 @@
+{
+  "scope": "Headless constructor geometry inventory. This is not a GPU draw-call, FPS, memory, or whole-scene benchmark.",
+  "baseline": {
+    "gitCommit": "f4acf95b59196ce5b1585e6df2805f8f6ea25945",
+    "tag": "coop-v1-baseline"
+  },
+  "upgraded": {
+    "projectVersion": "1.1.0",
+    "description": "Realism upgrade including variant-aware rescue lightbar, original model constructors, and fixed-part batching."
+  },
+  "method": {
+    "runtime": "Node with tsx, Three.js geometry, and a stubbed Canvas2D context; no WebGL renderer or GPU",
+    "visibility": "Object3D.traverseVisible on the freshly constructed root, without frustum, occlusion, material opacity, or draw-range filtering",
+    "visibleMeshObjects": "Number of visible descendants whose isMesh flag is true, including each InstancedMesh as one object",
+    "visibleTriangles": "Sum of (geometry.index.count or geometry.position.count) / 3, multiplied by instance count for InstancedMesh",
+    "sourceGeometryTriangles": "The same sum without the instance multiplier",
+    "limits": [
+      "Truck uses createTruck(false); no original garage overlay is added, and the constructor's hidden third axle remains hidden.",
+      "Counts include only these four constructors, not the ferry, boat, crane, trailer, scenery, shadows, or post-processing.",
+      "Constructor defaults are used, before Low-detail switches or animation-driven changes.",
+      "Transparent or zero-opacity meshes can be counted when their Object3D.visible flag is true.",
+      "Mesh counts are not renderer draw calls; material groups, transparency, shadow passes, batching, and post-processing affect actual rendering work."
+    ]
+  },
+  "humanOptions": {
+    "outfit": "lungi_shirt",
+    "primary": "0x127987",
+    "secondary": "0xf9a43d",
+    "uniform": true,
+    "lifeJacket": true,
+    "orangeCap": true,
+    "seed": 7
+  },
+  "models": [
+    {
+      "name": "Relief truck",
+      "constructor": "createTruck(false)",
+      "source": "src/graphics/vehicles.ts",
+      "baseline": {
+        "visibleMeshObjects": 127,
+        "visibleTriangles": 29950,
+        "sourceGeometryTriangles": 29950
+      },
+      "upgraded": {
+        "visibleMeshObjects": 57,
+        "visibleTriangles": 58656,
+        "sourceGeometryTriangles": 58341
+      }
+    },
+    {
+      "name": "Rescue helicopter",
+      "constructor": "createHelicopter()",
+      "source": "src/graphics/helicopter.ts",
+      "baseline": {
+        "visibleMeshObjects": 48,
+        "visibleTriangles": 13258,
+        "sourceGeometryTriangles": 13258
+      },
+      "upgraded": {
+        "visibleMeshObjects": 38,
+        "visibleTriangles": 38482,
+        "sourceGeometryTriangles": 38482
+      }
+    },
+    {
+      "name": "Cargo ship",
+      "constructor": "createCargoShip()",
+      "source": "src/graphics/ship.ts",
+      "baseline": {
+        "visibleMeshObjects": 54,
+        "visibleTriangles": 13568,
+        "sourceGeometryTriangles": 9956
+      },
+      "upgraded": {
+        "visibleMeshObjects": 38,
+        "visibleTriangles": 36244,
+        "sourceGeometryTriangles": 32632
+      }
+    },
+    {
+      "name": "Uniformed rescuer with life jacket and helmet",
+      "constructor": "createHuman(humanOptions)",
+      "source": "src/graphics/humanFigure.ts",
+      "baseline": {
+        "visibleMeshObjects": 42,
+        "visibleTriangles": 10570,
+        "sourceGeometryTriangles": 10570
+      },
+      "upgraded": {
+        "visibleMeshObjects": 41,
+        "visibleTriangles": 18248,
+        "sourceGeometryTriangles": 18248
+      }
+    }
+  ]
+}

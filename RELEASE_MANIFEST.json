@@ -1,0 +1,1888 @@
+{
+  "project": "Flood Guard",
+  "version": "1.2.0",
+  "protocolVersion": "1.2.0",
+  "preparedAt": "2026-12-06T04:45:03.334186+06:00",
+  "archiveRoot": "FloodGuard_Online_Coop_Final_Production",
+  "sourceOnly": true,
+  "verification": "docs/FINAL_VERIFICATION.md",
+  "originalPreservation": "docs/FINAL_SOURCE_PRESERVATION.json",
+  "excludes": [
+    ".cache",
+    ".git",
+    ".vite",
+    "__pycache__",
+    "coverage",
+    "dist",
+    "node_modules",
+    "playwright-report",
+    "server-dist",
+    "test-results",
+    "real environment files",
+    "private credentials",
+    "temporary logs",
+    "archive duplicates"
+  ],
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 217,
+      "sha256": "6300fe7f590ea9598a9b2acc6c10fce1f03d1d0f8fad208fb43ededf72588177"
+    },
+    {
+      "path": ".env.backend.example",
+      "bytes": 631,
+      "sha256": "285573de0a204117607d8e0ef602c4a982248bb90b3cc053fc9639d08fe337d6"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 814,
+      "sha256": "8a8374a440493adc36a1deb0227dd472bab699ce30a9aa58532cb349127e3bf0"
+    },
+    {
+      "path": ".env.production.example",
+      "bytes": 845,
+      "sha256": "1faeb2e0c9f0b4947561a6012e2afabe8ec45da2ab01082de9499299be031dc1"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 186,
+      "sha256": "af1e6334cb4fb9fc052a1e5204b916acc01ab84ec681dd6231f399cf38730072"
+    },
+    {
+      "path": ".node-version",
+      "bytes": 3,
+      "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+    },
+    {
+      "path": ".nvmrc",
+      "bytes": 3,
+      "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+    },
+    {
+      "path": "ASSET_CREDITS.md",
+      "bytes": 5959,
+      "sha256": "582080443b5534c4a83d9529f25c9d529e38f359fd5246d1a55bef7b3edbbdf5"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 18408,
+      "sha256": "8f1e03c39845fc9ea5740e97c3b6ca36d4997f085f041b3aa7d7c967c0c6354a"
+    },
+    {
+      "path": "DEPLOYMENT_GUIDE.md",
+      "bytes": 11338,
+      "sha256": "b4a104269f8a61adc57771b75c2e888a778178a3bda0809faca7128b4b021012"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 895,
+      "sha256": "d080910a00e3084ce9d389f04ee308085e213ea46dbc56575882d74762ec6dd0"
+    },
+    {
+      "path": "GRAPHICS_ARCHITECTURE.md",
+      "bytes": 11264,
+      "sha256": "c66440f5e475680d87a8aa0e2bb9854aeeace64d7ec0ca3ea491265afe65cda3"
+    },
+    {
+      "path": "GRAPHICS_WORLD_NOTES.md",
+      "bytes": 9962,
+      "sha256": "68e95ac269a31a890adc585980de550f637ddacfb6b926c9cd17e1d7357592d7"
+    },
+    {
+      "path": "KNOWN_ISSUES.md",
+      "bytes": 9746,
+      "sha256": "e33d22d069e7fe70a147624ab3f38c3a55218d12186fd7e38f97862a199b5751"
+    },
+    {
+      "path": "MULTIPLAYER_ARCHITECTURE.md",
+      "bytes": 28956,
+      "sha256": "ae259dd943ec2fa76cbbe88cee09615e965261876c85cee4a86dfedd6810b332"
+    },
+    {
+      "path": "MULTIPLAYER_SETUP.md",
+      "bytes": 24295,
+      "sha256": "8e97c839d09e1b6e756bf84224527cb605ef0fe2e6584f1cb3b5bf114e59199a"
+    },
+    {
+      "path": "PERFORMANCE_REPORT.md",
+      "bytes": 15586,
+      "sha256": "1c528b83ce462dd2d81ad1c7067579e54516ba966d43a8b9342b117be9842925"
+    },
+    {
+      "path": "PHYSICS_ARCHITECTURE.md",
+      "bytes": 23780,
+      "sha256": "29007def61bb0256f54062e95fde0b20241313da3125f4f073b6c57e7b467ebf"
+    },
+    {
+      "path": "PROJECT_GUIDE.txt",
+      "bytes": 89612,
+      "sha256": "81a6f68d1d124f8d4948502965d86e1f91333a0210f46f31e725e081766db2d2"
+    },
+    {
+      "path": "PROJECT_GUIDE_Bangla.pdf",
+      "bytes": 989881,
+      "sha256": "47c23a65e9c18d0ea2e6c7882c97ac8b06a6093726628c1e9e86f9dd3a68a621"
+    },
+    {
+      "path": "README.md",
+      "bytes": 12683,
+      "sha256": "5b7071bd366ba08ba0ff5475e5fc285fd8e05e9114f08283f2d79b5eb543a9a4"
+    },
+    {
+      "path": "START-COOP.bat",
+      "bytes": 594,
+      "sha256": "037fa107393c103c55fe4a3515dc75d5e6e5095b2b93d9b90855670108104db5"
+    },
+    {
+      "path": "START-GAME.bat",
+      "bytes": 480,
+      "sha256": "2677096758995f148e306b6979747ddab43cb43ec0b71c7aecf51ae635ace854"
+    },
+    {
+      "path": "TEST_REPORT.md",
+      "bytes": 17851,
+      "sha256": "41a9c993135adb25da027828e7d790b762cf50eac7c11a14e91a2394e4ad7fb9"
+    },
+    {
+      "path": "UPGRADE_STATUS.md",
+      "bytes": 8217,
+      "sha256": "06ecae86811adcc693e22bca9b69883640ba7083a440d5dd036a391b22cb4fc2"
+    },
+    {
+      "path": "compose.yaml",
+      "bytes": 896,
+      "sha256": "f7ba1c54dc2861e82ab43daa686eb9e6f4c23f015ab90a71b70d271bd55ae721"
+    },
+    {
+      "path": "docs/BROWSER_BENCHMARK.json",
+      "bytes": 637,
+      "sha256": "f002634474c8e9bfe0820d787d9e007d42b5524b3c1a1cf0da2a7201d3b3c4d0"
+    },
+    {
+      "path": "docs/BROWSER_ENGINE_PROBE.json",
+      "bytes": 2835,
+      "sha256": "2eb6c43bdb6da9fcdb7bf766bca8e92a762f55c0138c27e98b3f97daf0c5d756"
+    },
+    {
+      "path": "docs/COMPILED_SERVER_SMOKE.json",
+      "bytes": 1885,
+      "sha256": "76865de042ed414d7abdc2ebd5c9469e48a0e333c19f809974db1d38b058e131"
+    },
+    {
+      "path": "docs/COOP_BASELINE_TEST_REPORT.md",
+      "bytes": 18472,
+      "sha256": "8e2a88d9bc994453a02320a86abdef3b7511917db68401907e9b6e4f3e41da5a"
+    },
+    {
+      "path": "docs/COOP_RENDER_BENCHMARK_V11.json",
+      "bytes": 768,
+      "sha256": "159dc56d0fcdbbb3210a9390532e22d646db820b3eaa6cf11046dc5e8a014de5"
+    },
+    {
+      "path": "docs/FINAL_BROWSER_VERIFICATION.json",
+      "bytes": 9218,
+      "sha256": "6ad8eb1a04577a59345b50a3bfead0312ca7e9a1f3870833349a4e82e4718656"
+    },
+    {
+      "path": "docs/FINAL_SOURCE_PRESERVATION.json",
+      "bytes": 8636,
+      "sha256": "2cfc587a7f51818b23c1470e67d930a5460b3f3906fc760d6c97bd47e49c9815"
+    },
+    {
+      "path": "docs/FINAL_VERIFICATION.md",
+      "bytes": 16525,
+      "sha256": "09a499388414b1370d498ab513b62aa59046ddaf78fb487337ca6b372b865d9c"
+    },
+    {
+      "path": "docs/LOCAL_WSS_VERIFICATION.json",
+      "bytes": 582,
+      "sha256": "78c7748863a2bc5908ea07a528e2e22d51bee53bddc5c09d27c8c69bd0973808"
+    },
+    {
+      "path": "docs/MODEL_BUDGETS.json",
+      "bytes": 3560,
+      "sha256": "8b00d77db70c530db140e88f9e892d0f30757e63b0649ffa40f2d54007990465"
+    },
+    {
+      "path": "docs/NETWORK_BENCHMARK.json",
+      "bytes": 1294,
+      "sha256": "997945a2963614fb15869e7bdccb6c19a1c819053af2cabc821259f4820d8489"
+    },
+    {
+      "path": "docs/NETWORK_BENCHMARK_BASELINE.json",
+      "bytes": 1265,
+      "sha256": "311321feaf1bbaec364c2c870815f8048ee986b6f03d2afece1ebf6558df3fbf"
+    },
+    {
+      "path": "docs/NETWORK_CONDITIONS_REPORT.json",
+      "bytes": 4448,
+      "sha256": "9818e2d6bf1d3dc8cba1368c43cb36bd09c26af4333476dd8a4c30576466498a"
+    },
+    {
+      "path": "docs/PHYSICS_PARITY.md",
+      "bytes": 14788,
+      "sha256": "036ca26129c6b1cc3a54903d267fa0ff14eabecbde6026e1863dd2fc733858c7"
+    },
+    {
+      "path": "docs/REFERENCES.md",
+      "bytes": 5321,
+      "sha256": "11db89165accf750924b66f159338b899dd5f3f1329cd8ef75f8cc04f18af887"
+    },
+    {
+      "path": "docs/RELEASE_VERIFICATION.json",
+      "bytes": 2350,
+      "sha256": "61decf8a1cd15fae49bf01b32da0ba9bcf916754eefd23ae2edc972201a13003"
+    },
+    {
+      "path": "docs/RENDER_BENCHMARK.json",
+      "bytes": 17863,
+      "sha256": "4c915c929a25e4035e8f5e3ee4c1a50f9747a412cce983263187f31bec09bcab"
+    },
+    {
+      "path": "docs/SOURCE_PRESERVATION.json",
+      "bytes": 29958,
+      "sha256": "efdde4ed15cc0857ceaa2f05bdbb0110adc353934f0498b7662e04f208033e41"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 5044,
+      "sha256": "b2de9dc965daa349349d4f2c5edc1dc4f54e2b95da5d2e6c43743c4085b9975b"
+    },
+    {
+      "path": "docs/VEHICLE_CHARACTER_UPGRADE.md",
+      "bytes": 7473,
+      "sha256": "45f5b5c1d1a4fb1fe6afe7a2513bb95fbe58c51e5f5421b2b675a7f9d6466886"
+    },
+    {
+      "path": "docs/after.jpg",
+      "bytes": 92657,
+      "sha256": "e1f5a22852014b0f75da93b9e875b965280f214a1d0377a7d321b53429487212"
+    },
+    {
+      "path": "docs/before.jpg",
+      "bytes": 87737,
+      "sha256": "fa51417499943278920ae74f55dc201a9db2da5550a056ceae95a3472e0a7292"
+    },
+    {
+      "path": "docs/boarding.jpg",
+      "bytes": 88115,
+      "sha256": "2a0ba769e524defa9ef9ab43e824a036b28dc1213344f4820de92b588e4552bd"
+    },
+    {
+      "path": "docs/visual-comparison/after-ferry-crane.png",
+      "bytes": 334198,
+      "sha256": "cf4aef25aa1b34b12a85f3e66f1132dccf9b028a1829838d3db24f63c1a7ab83"
+    },
+    {
+      "path": "docs/visual-comparison/after-helicopter-storm.png",
+      "bytes": 295272,
+      "sha256": "fc710bff7ee6b98a0169aaf852f1eed6651fae81fe2b64806e24b832bff4bae3"
+    },
+    {
+      "path": "docs/visual-comparison/after-rescue-launch.png",
+      "bytes": 511118,
+      "sha256": "fe35b7046bf45db0ba73ae6142e25d09e5097b672bf98caf3b20dd73f90c2af2"
+    },
+    {
+      "path": "docs/visual-comparison/after-truck-road.png",
+      "bytes": 1004470,
+      "sha256": "1a0a475810d27dbc2717b5ed2f2fdffef533126804e8b13fd29b74419769abb7"
+    },
+    {
+      "path": "docs/visual-comparison/after-village-waterfront.png",
+      "bytes": 579959,
+      "sha256": "5fd4429202d45d2e6e529a357670b1a6552c4e1eaebc651e38b369871385a92c"
+    },
+    {
+      "path": "docs/visual-comparison/before-ferry-crane.png",
+      "bytes": 270867,
+      "sha256": "5e5ceff2adf5a91dded8fa20cc35d99ca7e3b334c6ec40038f9e15467d91becf"
+    },
+    {
+      "path": "docs/visual-comparison/before-helicopter-storm.png",
+      "bytes": 207970,
+      "sha256": "4ca394ccfef183eac5a65c9edb17d4761d49f5ad8e02428a062488b87de6fdc6"
+    },
+    {
+      "path": "docs/visual-comparison/before-rescue-launch.png",
+      "bytes": 451431,
+      "sha256": "6760b678da9e58179bc3e354e60f75f46cfca6f083fa247504045e5be8146a52"
+    },
+    {
+      "path": "docs/visual-comparison/before-truck-road.png",
+      "bytes": 1031589,
+      "sha256": "4a8d025c3f4ac23eec6068b45da51dea630de963450ef157b7ed51d5d6948518"
+    },
+    {
+      "path": "docs/visual-comparison/before-village-waterfront.png",
+      "bytes": 538148,
+      "sha256": "4807d784cf7620d90d6b16f7605455efdff4e1947485c1eeb8a01c39210e09b2"
+    },
+    {
+      "path": "docs/visual-comparison/capture-metadata.json",
+      "bytes": 6427,
+      "sha256": "ba7d7b278f60621b5f5bedef700ac9cade1bc414fd5e6f494c719d308e8bcfa9"
+    },
+    {
+      "path": "docs/visual-comparison/index.html",
+      "bytes": 6989,
+      "sha256": "92da8467833f34928b3bf0faaec3b16c6b25fa87b0d6fb025f0c7bfd1eb4d4db"
+    },
+    {
+      "path": "docs/visual-comparison/shared-loaded-launch.png",
+      "bytes": 277615,
+      "sha256": "57d3053fbaca59155f369580b42d27a22233ff9f156e64aeba880a1541b29180"
+    },
+    {
+      "path": "docs/visual-comparison/shared-rescue-victory.png",
+      "bytes": 82906,
+      "sha256": "9534d32ff5ea814f7fb9118f22580784c596fe3fe818db6ced12cf9b3bded61e"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1574,
+      "sha256": "094748565c96bc70d56bcc0502156a41052441a75156ddc3ece33d2c5f9093de"
+    },
+    {
+      "path": "licenses/Asphalt.txt",
+      "bytes": 349,
+      "sha256": "000950659623682c6898f02d79889ca776a944e1dffd1766b991af0656f7e782"
+    },
+    {
+      "path": "licenses/Dock-Lantern.md",
+      "bytes": 1080,
+      "sha256": "58a4903ae9c0bbb7d3f6ff1b9263b3b480edb7ca82109afdb06723275835a6c7"
+    },
+    {
+      "path": "licenses/Poly-Haven-Landing.txt",
+      "bytes": 189,
+      "sha256": "890e1fc5b749bf4806151983105c7576e5753be1cd5eb326ce581df5b51a8ee5"
+    },
+    {
+      "path": "licenses/lucide-react.txt",
+      "bytes": 2004,
+      "sha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e"
+    },
+    {
+      "path": "licenses/multiplayer/colyseus-core-LICENSE.txt",
+      "bytes": 1075,
+      "sha256": "58f5d8920f8d425a9eec9e8cb07f9d0ac5ac08d2aba15f98270c0caddb9de3e4"
+    },
+    {
+      "path": "licenses/multiplayer/colyseus-schema-LICENSE.txt",
+      "bytes": 1070,
+      "sha256": "38de086c59d8290eb7fc74642a1492bb3610ba39a74b991f2cb4685eb42464ec"
+    },
+    {
+      "path": "licenses/multiplayer/colyseus-sdk-LICENSE.txt",
+      "bytes": 1075,
+      "sha256": "58f5d8920f8d425a9eec9e8cb07f9d0ac5ac08d2aba15f98270c0caddb9de3e4"
+    },
+    {
+      "path": "licenses/multiplayer/colyseus-ws-transport-LICENSE.txt",
+      "bytes": 1075,
+      "sha256": "58f5d8920f8d425a9eec9e8cb07f9d0ac5ac08d2aba15f98270c0caddb9de3e4"
+    },
+    {
+      "path": "licenses/multiplayer/concurrently-LICENSE.txt",
+      "bytes": 1082,
+      "sha256": "bbaf3620b43019e895e662543df7eb6f7a8c8bd81f2b611ef34db6ee0cc8219e"
+    },
+    {
+      "path": "licenses/multiplayer/dotenv-LICENSE.txt",
+      "bytes": 1294,
+      "sha256": "74b629b24865e1e83c5277ee84590b7937644d6fd959d0c7bdce758676cd2ced"
+    },
+    {
+      "path": "licenses/multiplayer/esbuild-LICENSE.md.txt",
+      "bytes": 1069,
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    },
+    {
+      "path": "licenses/multiplayer/playwright-test-LICENSE.txt",
+      "bytes": 11601,
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    },
+    {
+      "path": "licenses/multiplayer/playwright-test-NOTICE.txt",
+      "bytes": 254,
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+    },
+    {
+      "path": "licenses/multiplayer/prettier-LICENSE.txt",
+      "bytes": 1065,
+      "sha256": "b0f2417199889f1c0d28ec4e0244eacf1a15de5819d61f641dd7d8f45153ac9c"
+    },
+    {
+      "path": "licenses/multiplayer/tsx-LICENSE.txt",
+      "bytes": 1088,
+      "sha256": "8dded67841a9261a622c739fb61c81785e93765de852828ceeb9403d20a74581"
+    },
+    {
+      "path": "licenses/multiplayer/ws-LICENSE.txt",
+      "bytes": 1183,
+      "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
+    },
+    {
+      "path": "licenses/react-dom.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/react.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/scheduler.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/three.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 134711,
+      "sha256": "df09c8140412366870a5ef6ae026dfa97ea0310d501b26300e63619438a3207e"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2237,
+      "sha256": "1c1a20097b234225a07cde2c4e5dd1b6ea54c3d75dea4a68a5af7e48f61cf441"
+    },
+    {
+      "path": "playwright.config.ts",
+      "bytes": 1478,
+      "sha256": "3970c49196eea0ebdfdd1ec61c90f2269ff29279924d6d390c58850795ae74a2"
+    },
+    {
+      "path": "playwright.production.config.ts",
+      "bytes": 858,
+      "sha256": "3a2985b8c3875cb1fe0860c290ab0de581d7c9b0227b28d89dd6a1f6083561e7"
+    },
+    {
+      "path": "public/assets/asset-manifest.json",
+      "bytes": 13635,
+      "sha256": "e0eed76bbeeca764ace27b5ad420ba2f321897ff2919c4d795462c4c0b79b9c9"
+    },
+    {
+      "path": "public/assets/atlas/delta.webp",
+      "bytes": 362186,
+      "sha256": "d30f24ad09de3f1114af899119a26aa80ef0d61e4b9189b5264b3d0f464d6f65"
+    },
+    {
+      "path": "public/assets/atlas/paper.webp",
+      "bytes": 17500,
+      "sha256": "a0dbc6328296e63e533ad41197ac0576835164784efa4fae1b5f23931bf03b03"
+    },
+    {
+      "path": "public/assets/audio/call-elder.ogg",
+      "bytes": 7561,
+      "sha256": "e692ffbdb677f7cd013786d49f97535a9350bd7854ce253643670001d0f818a3"
+    },
+    {
+      "path": "public/assets/audio/call-porch.ogg",
+      "bytes": 11124,
+      "sha256": "94e370e6f6552d5275ab9285069ce32b5c6db79c57cfb761dd75132ce8c64e89"
+    },
+    {
+      "path": "public/assets/audio/call-volunteer.ogg",
+      "bytes": 8691,
+      "sha256": "49614760174dfe996b4c76ee3bff60428e7d869756fb60203383891b75b0b72d"
+    },
+    {
+      "path": "public/assets/audio/ghat.ogg",
+      "bytes": 40440,
+      "sha256": "539762382740d8290780da370faa3c23e4c2952a78210284c5d918a9327c8e35"
+    },
+    {
+      "path": "public/assets/audio/radio/017979ab427f.mp3",
+      "bytes": 72044,
+      "sha256": "db6dd4e7536325e3c7c48d49157500b195b353a3a973437178df21c0e1788e43"
+    },
+    {
+      "path": "public/assets/audio/radio/02ccfa74a8d4.mp3",
+      "bytes": 98540,
+      "sha256": "85da41f925001ca9dbede0f57b4014ec1137a29376f979a41eb2694af8ec67df"
+    },
+    {
+      "path": "public/assets/audio/radio/0ab87dce2d9c.mp3",
+      "bytes": 50444,
+      "sha256": "2ce751d8f24b27e8eb7ae6f74d99bc57238c32f967763f873d0152169fd95bdb"
+    },
+    {
+      "path": "public/assets/audio/radio/0b0eca93bfa3.mp3",
+      "bytes": 91916,
+      "sha256": "cd10bfd8d4fb7cb9f2915869eb725210431a4ad8c5b958e58fb119c5e22897f8"
+    },
+    {
+      "path": "public/assets/audio/radio/0d7e26d5505e.mp3",
+      "bytes": 94796,
+      "sha256": "7b84c441c36e4eddf55f22ae15bb8c3315a13be1861289192e6073ef0f196027"
+    },
+    {
+      "path": "public/assets/audio/radio/0eb016772958.mp3",
+      "bytes": 68300,
+      "sha256": "c1afa62dd9e51894629e6b063a8ebcc1dedb28a552c0ad4e01a77242e3bbc67e"
+    },
+    {
+      "path": "public/assets/audio/radio/1c10749d9175.mp3",
+      "bytes": 80972,
+      "sha256": "6207980de73185b5de4e2de9b8045b1a4b45fc89f677be982d84ba068f9ebeb3"
+    },
+    {
+      "path": "public/assets/audio/radio/1ca53ee5cf8e.mp3",
+      "bytes": 97100,
+      "sha256": "db49c1e5260352d0351a68fe73072d0bfe0182f61e5a76f1d762d716790e8c95"
+    },
+    {
+      "path": "public/assets/audio/radio/26c345e80cdb.mp3",
+      "bytes": 52172,
+      "sha256": "a36d2fb4e2c6d3bf8d3ce661de704c3fc1f62125e3777043e7ed4e9f206b4e84"
+    },
+    {
+      "path": "public/assets/audio/radio/26cf8c216ca0.mp3",
+      "bytes": 69164,
+      "sha256": "75a3822adbcd3c27e2aa6dd53fc8ae5d352212248fc7b011125a8992e5ad86f6"
+    },
+    {
+      "path": "public/assets/audio/radio/2768d2039077.mp3",
+      "bytes": 69452,
+      "sha256": "0b1105d0e27433abb4194685d397b4a7d3ef4525d5dd83d615c5430c62b04d45"
+    },
+    {
+      "path": "public/assets/audio/radio/2c503eadb260.mp3",
+      "bytes": 108044,
+      "sha256": "ad7434a2c255eaf14d097bb8c0144f65a8b445cb3e6d862bd4789b7c1c632156"
+    },
+    {
+      "path": "public/assets/audio/radio/2eb4385588d1.mp3",
+      "bytes": 68588,
+      "sha256": "a4895094598e8583b48ba4e30a3f3db9f86fc35c80f6f6520903ee4ade6e2d3d"
+    },
+    {
+      "path": "public/assets/audio/radio/308baf4423be.mp3",
+      "bytes": 113804,
+      "sha256": "c3119e3601dc264eedd336df054c2553a6e49d0e8c24b873364b7f0aa78980d4"
+    },
+    {
+      "path": "public/assets/audio/radio/3431941b179e.mp3",
+      "bytes": 73196,
+      "sha256": "1229d4d69410361ae7bd7f184e5cb3ad7acdc260bd3224ce6af5c3b47afd772b"
+    },
+    {
+      "path": "public/assets/audio/radio/373ce0150b12.mp3",
+      "bytes": 66284,
+      "sha256": "f0646fc423073352b1e8cce2173b1b3e00a08a7b8c7ccd87be01252c50b18dd3"
+    },
+    {
+      "path": "public/assets/audio/radio/37b8a908aa7d.mp3",
+      "bytes": 60812,
+      "sha256": "766cc9a1993ae966d2740904e927cfced938cf21f2bac7ddbf4d7ffad4a3fd73"
+    },
+    {
+      "path": "public/assets/audio/radio/3f1ccf7c531a.mp3",
+      "bytes": 108620,
+      "sha256": "33b1906ce6f387a62cbee46abcaaeb4dcfd99f96e3e6074d16bde100f54d2878"
+    },
+    {
+      "path": "public/assets/audio/radio/3f68a2426e6a.mp3",
+      "bytes": 76652,
+      "sha256": "be289f019bfbe69c4e7bf1da1f556b02db786f6d28a9656bb8096d519d9b158b"
+    },
+    {
+      "path": "public/assets/audio/radio/484cc52566f8.mp3",
+      "bytes": 68588,
+      "sha256": "921e365692e337d3d0579ec13364cff238ee375e8988bee5c41e46484dba98e3"
+    },
+    {
+      "path": "public/assets/audio/radio/4c778256c89d.mp3",
+      "bytes": 66860,
+      "sha256": "404b584e7ac8df79be0855f0d50dbc9afbc7d40eb957b7b7b4622a577e8310a2"
+    },
+    {
+      "path": "public/assets/audio/radio/53745e04f145.mp3",
+      "bytes": 74348,
+      "sha256": "6217c7733eac01ec5376a6aa4e6693a6a36aed5dc9b1fa006e6fc6d92369070e"
+    },
+    {
+      "path": "public/assets/audio/radio/5af3f5d3d0a4.mp3",
+      "bytes": 79244,
+      "sha256": "e76a090448c60a11830a90d0836c8074a69a31260c2b04c7a50afad9194ddee7"
+    },
+    {
+      "path": "public/assets/audio/radio/5ef0f8bc5b5c.mp3",
+      "bytes": 15596,
+      "sha256": "ac6bbe29077225afaa3fbe18c6d3618397addc0c9c91be518394cdfe6dc9025f"
+    },
+    {
+      "path": "public/assets/audio/radio/5fb73338ef4c.mp3",
+      "bytes": 53900,
+      "sha256": "b7710b8249eb6e45e4da6ed83727e43c07ccc7426c08d9bf0706ed3afbe9f6b1"
+    },
+    {
+      "path": "public/assets/audio/radio/607619b150d4.mp3",
+      "bytes": 79244,
+      "sha256": "ce96fec12cbaa9ec11a965ffa52c422a1130234491d5edc77e4dda70cc60cf8b"
+    },
+    {
+      "path": "public/assets/audio/radio/61da6eda4c4d.mp3",
+      "bytes": 117836,
+      "sha256": "6ce73350311b8d038b3ea171b39106ce7a5d667cdd98040eb92d84dc56a2b6c3"
+    },
+    {
+      "path": "public/assets/audio/radio/61f1a9f96709.mp3",
+      "bytes": 99404,
+      "sha256": "446c11dd472d86e9a4c9f0ba375f89b8b1c2b62f3922a67c598b6fd159603ab1"
+    },
+    {
+      "path": "public/assets/audio/radio/690aca32d540.mp3",
+      "bytes": 100268,
+      "sha256": "a6e93fa1beed2cf38f49c702bfe1e169b162b40b904d81589e3fa9d61e09faad"
+    },
+    {
+      "path": "public/assets/audio/radio/6bdfef8cce2c.mp3",
+      "bytes": 97100,
+      "sha256": "e3ac2ab15053e67817d69c13d6b610de1eaa87b4dbf56e9c86aabbb8d2cde7f0"
+    },
+    {
+      "path": "public/assets/audio/radio/6f21e7a12514.mp3",
+      "bytes": 76364,
+      "sha256": "5d2d1b49fb6f594508a562352c494b2f0c974c747eac4f2b859fbcf1216a73d5"
+    },
+    {
+      "path": "public/assets/audio/radio/705cca67070b.mp3",
+      "bytes": 141740,
+      "sha256": "e4d674f8ffbb85e3af7cc00955da4c845eba2cc0fc9a406a70b94800dec7b4f0"
+    },
+    {
+      "path": "public/assets/audio/radio/7113a42cb0a1.mp3",
+      "bytes": 55628,
+      "sha256": "5111fc4f4fe90336ddc9460eaf40223092db3c76cb43f40e0ffe0d478c8b3c80"
+    },
+    {
+      "path": "public/assets/audio/radio/7720fd0e4eb2.mp3",
+      "bytes": 67724,
+      "sha256": "be5e272f21cc48149abd85bd3226f4b032bb24c19b0fcb649b14d36ede545dc2"
+    },
+    {
+      "path": "public/assets/audio/radio/7a13bd7bbe9d.mp3",
+      "bytes": 65708,
+      "sha256": "23f3898df226d2aa9010d51be29b5d17b3da2c2b47d69a919bccf9d73ab3585a"
+    },
+    {
+      "path": "public/assets/audio/radio/7f4510b14fdd.mp3",
+      "bytes": 91916,
+      "sha256": "b4fb06ada6c5e576e9a74beda3e0feb92b3e82f1cd5b8f887f13c95b2a524b09"
+    },
+    {
+      "path": "public/assets/audio/radio/7fec3c448e8b.mp3",
+      "bytes": 121292,
+      "sha256": "fc770c797ba80a259f164a1a49e9043c4adeec41629fd170868554ab0d5e47b9"
+    },
+    {
+      "path": "public/assets/audio/radio/81cc4fa77ff0.mp3",
+      "bytes": 66572,
+      "sha256": "d7e15c6089ad3698d38df1fa3758d835928a26a72aa198ad854d22a0b0174f10"
+    },
+    {
+      "path": "public/assets/audio/radio/864accee436f.mp3",
+      "bytes": 17036,
+      "sha256": "9478338e0d233740422662a87c2b0afec311d6ddae09cc87373f4e3f8766b2d4"
+    },
+    {
+      "path": "public/assets/audio/radio/87229c633bc0.mp3",
+      "bytes": 19052,
+      "sha256": "aa522bd9d499b044d6b9cda87bf0ae936ca78ba43e0956b12140f837ba3ac429"
+    },
+    {
+      "path": "public/assets/audio/radio/8a05cb113bec.mp3",
+      "bytes": 21068,
+      "sha256": "c5d0c84d5985ec73da10059155668bdf526683445d70f2ee4a31375050426de6"
+    },
+    {
+      "path": "public/assets/audio/radio/8e5f804c38f6.mp3",
+      "bytes": 102572,
+      "sha256": "bdc948d506a3d24b3d596e5417d3a8928be61757b37d721c0eedb05d59467177"
+    },
+    {
+      "path": "public/assets/audio/radio/8f505cba6d43.mp3",
+      "bytes": 114380,
+      "sha256": "2b1c567e59552f87030704ba108d8df049604815de8c00b9e3bcd26e8ee1a08b"
+    },
+    {
+      "path": "public/assets/audio/radio/8fecea67c308.mp3",
+      "bytes": 84140,
+      "sha256": "57b94d098c66c612342f9e94284401eaba274ab3dd24ae6c1490ba2e773ea455"
+    },
+    {
+      "path": "public/assets/audio/radio/91de39ab81c5.mp3",
+      "bytes": 150092,
+      "sha256": "f8fd5d3cefa1eccf7e41476090922992ea7ddfcb0044449d1558d462bcc14246"
+    },
+    {
+      "path": "public/assets/audio/radio/922b8289624f.mp3",
+      "bytes": 115820,
+      "sha256": "4c99962b5c74d78cb2f774d1d33561589c8a0d73bd644dd584d7a0df42f6c7b4"
+    },
+    {
+      "path": "public/assets/audio/radio/92f3d46c3e1d.mp3",
+      "bytes": 94796,
+      "sha256": "0873a7a979422721db21503934c969115900f7cac1b2a30499d15aec3be0b84a"
+    },
+    {
+      "path": "public/assets/audio/radio/93150238e932.mp3",
+      "bytes": 143756,
+      "sha256": "40198b492b6639c3c10f59e656c92f7b38a893c530b8a6beedf788ee9bdab531"
+    },
+    {
+      "path": "public/assets/audio/radio/93c5af3cf9ed.mp3",
+      "bytes": 70892,
+      "sha256": "a39d6dfc74b15db4abad6b0717d26feabc39beaf20acc5bd5b03065790aef64c"
+    },
+    {
+      "path": "public/assets/audio/radio/9893871768ad.mp3",
+      "bytes": 89324,
+      "sha256": "942bf8b3843da44b8e3629438cbcf0f4b8fc4a24e9b90c3d3c468c05740583c1"
+    },
+    {
+      "path": "public/assets/audio/radio/9b1690178455.mp3",
+      "bytes": 107468,
+      "sha256": "7aeda45162209fe30a2d9c41dda333d189aaa83f91f5cd90754972edc48cbc70"
+    },
+    {
+      "path": "public/assets/audio/radio/9b2b234907e1.mp3",
+      "bytes": 18188,
+      "sha256": "f08f92d8f0e12f2e863f49396947b2bf347eb20d8bce69c7fa6ef70992d87df3"
+    },
+    {
+      "path": "public/assets/audio/radio/9d73b3322c31.mp3",
+      "bytes": 76364,
+      "sha256": "12abc776f0f6e5b53d16d4484e722fd53dd8a9ccf4e0dda87fff001b2465aa2b"
+    },
+    {
+      "path": "public/assets/audio/radio/a22aa2b34fa1.mp3",
+      "bytes": 131660,
+      "sha256": "771d7f279f8075b391f2d5c6f1c31fb5744fe237308c413e7515c45b9152cac6"
+    },
+    {
+      "path": "public/assets/audio/radio/a4a7859aaa8b.mp3",
+      "bytes": 99116,
+      "sha256": "40b5087a8ea787a14cf3447acb3115f8cacfc57cc622da681d4e5c873ff8f73e"
+    },
+    {
+      "path": "public/assets/audio/radio/a4ac53f9e222.mp3",
+      "bytes": 60812,
+      "sha256": "0389b63cab1fd1ab269123b59516f300906949663dbf025465e22f5f6760a29d"
+    },
+    {
+      "path": "public/assets/audio/radio/ae98f5bafb09.mp3",
+      "bytes": 88748,
+      "sha256": "394d037da5acb4775d956302bd1f5697fb7d1d24cba868d578713cd0137edeee"
+    },
+    {
+      "path": "public/assets/audio/radio/af808500bb68.mp3",
+      "bytes": 145484,
+      "sha256": "5a0a39943343cca54182bb40d8d152ff0a06170f0568b7c606add3803a81eb34"
+    },
+    {
+      "path": "public/assets/audio/radio/b05aeab4b091.mp3",
+      "bytes": 39212,
+      "sha256": "5bca6a3d63e7083dcc029b14ae28300b3a555f537be841510528e299e7d5ac98"
+    },
+    {
+      "path": "public/assets/audio/radio/b2fd2da9d59f.mp3",
+      "bytes": 73196,
+      "sha256": "4233fad53f2258b41f7a77627b97f08a2a1c1ee19f357c35cb170d826b9829c9"
+    },
+    {
+      "path": "public/assets/audio/radio/bba1a3399fde.mp3",
+      "bytes": 100844,
+      "sha256": "21bd4099c0360c9e4fb78489a2f97b946f2f3099dc8bb8827938462b5317741c"
+    },
+    {
+      "path": "public/assets/audio/radio/bedd5c58f754.mp3",
+      "bytes": 119852,
+      "sha256": "0ec67e8a04cca0a3d0d98271d9977bec8ed7b960a50076d671102d9f4d601f35"
+    },
+    {
+      "path": "public/assets/audio/radio/bef43b350894.mp3",
+      "bytes": 92492,
+      "sha256": "b3394028d43466dcc4f0078d27aa25f71f01baffdc9c733269e9aed2ec9a59a2"
+    },
+    {
+      "path": "public/assets/audio/radio/c1350ebfafef.mp3",
+      "bytes": 57356,
+      "sha256": "492528fa140fff794e4d5abdcde579a77f567feed9a8e6511ac5137ec9ee6ae0"
+    },
+    {
+      "path": "public/assets/audio/radio/c93434cca066.mp3",
+      "bytes": 133100,
+      "sha256": "1937825c077aa560ccc1e8e8840037240f226ce900e078a8550c5cbe9fe7bffd"
+    },
+    {
+      "path": "public/assets/audio/radio/ca2185c8a1dc.mp3",
+      "bytes": 79244,
+      "sha256": "e7c8306b53422ace032823570561e8a5e9798328170b5689c922adb5a700d4c7"
+    },
+    {
+      "path": "public/assets/audio/radio/d0643e6e099d.mp3",
+      "bytes": 153548,
+      "sha256": "58800468881ca8940a94eb7b2281e6241b24aa575d3bb2c45c2a2cf1abaaa9a3"
+    },
+    {
+      "path": "public/assets/audio/radio/d06f3f181d77.mp3",
+      "bytes": 106604,
+      "sha256": "0aa24f3f57e00a38d73d1cae12bc2a472bb588ba00ccb0cbbcbef0dd078a6714"
+    },
+    {
+      "path": "public/assets/audio/radio/d447691e94b5.mp3",
+      "bytes": 83852,
+      "sha256": "08b3f65f29ebdd5411253c299c0a27a5b7206ac9cc430f356e09b2f6f213b5aa"
+    },
+    {
+      "path": "public/assets/audio/radio/d5a642a33bf8.mp3",
+      "bytes": 61100,
+      "sha256": "14ea5e1632ffddd5b38c539c50ee632795ff6902d99a933389bd2f884c4b4d0b"
+    },
+    {
+      "path": "public/assets/audio/radio/d5b7059be22d.mp3",
+      "bytes": 66572,
+      "sha256": "3de55700dd4364401dec65a500c2b73f218b122cb596d5da92ee7b38a43b7820"
+    },
+    {
+      "path": "public/assets/audio/radio/d727250d5b15.mp3",
+      "bytes": 69164,
+      "sha256": "f8b82533a90c0eee5050d0d69600ed10eb42963acd5282190cdaeba368303b0f"
+    },
+    {
+      "path": "public/assets/audio/radio/d87dea8d54ab.mp3",
+      "bytes": 81260,
+      "sha256": "a12f5a434c3a85847cd12919838a19b4037ed1afb533adb75386382ec2c97472"
+    },
+    {
+      "path": "public/assets/audio/radio/da2ac356c9ba.mp3",
+      "bytes": 71180,
+      "sha256": "f82c4c8f466b875f6227a21c0ba686e95468dd4a063948fa6709c79cad0d4449"
+    },
+    {
+      "path": "public/assets/audio/radio/e095f9e7bcc5.mp3",
+      "bytes": 44108,
+      "sha256": "13570e281931395f148ce7743f65ad351e437610b889146a6174209209ded39c"
+    },
+    {
+      "path": "public/assets/audio/radio/e4880ca08eea.mp3",
+      "bytes": 105164,
+      "sha256": "b6482d23dd565877072d97b2334de65b328d07119b78e326fb8495f30e9e9c2a"
+    },
+    {
+      "path": "public/assets/audio/radio/e52cbcd5f966.mp3",
+      "bytes": 126188,
+      "sha256": "edfd6efb0ccd6eb16b331862b061d4193ee9e7ddda51be29652b9d3d49ee4231"
+    },
+    {
+      "path": "public/assets/audio/radio/e66165000f98.mp3",
+      "bytes": 120716,
+      "sha256": "8f72843d55e4e79002282b7d0d7b9186c0bef7c1627dac919d31211a0cd746d0"
+    },
+    {
+      "path": "public/assets/audio/radio/e9cc26854b46.mp3",
+      "bytes": 90476,
+      "sha256": "ef9fa714428a1acab687e1ef2b6adb08890664e87147d993ae9782dd7da32a71"
+    },
+    {
+      "path": "public/assets/audio/radio/eb8047cf5f20.mp3",
+      "bytes": 89612,
+      "sha256": "1e72854f746ccaf818caadea42116cda976fe0503160a837a63681f4d69bdc78"
+    },
+    {
+      "path": "public/assets/audio/radio/ebfdb4c0256a.mp3",
+      "bytes": 118700,
+      "sha256": "cb5cdacf6cad99a34233984eff2143ede326ccb08b3c350c5ea4dd5a3f11009c"
+    },
+    {
+      "path": "public/assets/audio/radio/effcd7147181.mp3",
+      "bytes": 108044,
+      "sha256": "ccad8423cabc1f9db3db6c6220557ab8ea1269cc76410f7aa67f0b4be5fad09a"
+    },
+    {
+      "path": "public/assets/audio/radio/f4c536de503b.mp3",
+      "bytes": 58508,
+      "sha256": "e83037b44e7017f77ea7efe63184ff0e2fbdb1bbb18ae67550061faf1ddcb52e"
+    },
+    {
+      "path": "public/assets/audio/radio/f740b08e620c.mp3",
+      "bytes": 101420,
+      "sha256": "d0aec0d1a383d8c6225649af6b9ac89452fe40c39e6b2ef97fd41bf256d0b1a7"
+    },
+    {
+      "path": "public/assets/audio/radio/f99d292538bd.mp3",
+      "bytes": 73196,
+      "sha256": "95f37570cb293e5881cf22200f064b364b4b9baf8bd4cd85459dfb0787b615d5"
+    },
+    {
+      "path": "public/assets/audio/radio/feaf64db44f1.mp3",
+      "bytes": 77516,
+      "sha256": "eb3c98620b95f8e799d9769df888ba489a056aa513ba4d1c434304aebfcc395d"
+    },
+    {
+      "path": "public/assets/audio/rescue_chime.wav",
+      "bytes": 28708,
+      "sha256": "672689f5b485fb6bae710064d00e0b39175ac8396b2b274e01bca5be73a458d1"
+    },
+    {
+      "path": "public/assets/audio/river_lap_loop.wav",
+      "bytes": 132344,
+      "sha256": "3eccca0b93498af985ead06c50cee4925dd02d9d554e888c6567b67c180dddca"
+    },
+    {
+      "path": "public/assets/environment/kloppenheim_06_puresky_1k.hdr",
+      "bytes": 1173154,
+      "sha256": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/rock_moss_set_01.bin",
+      "bytes": 1466380,
+      "sha256": "de8360e6175879aaf02c171911069cf5f1852547f9ca7f10e440085dbcc3315e"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/rocks.gltf",
+      "bytes": 9987,
+      "sha256": "c36675aca9c6b2be7785c2534cf413b03ec82a5a2a5407a2b1c0cdb0346c9727"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/textures/rock_moss_set_01_diff_1k.jpg",
+      "bytes": 168099,
+      "sha256": "40cea65d8aa4ee73a93b04af19963834d061eee9779c3fc2c1cba76eef812ccc"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/textures/rock_moss_set_01_nor_gl_1k.jpg",
+      "bytes": 209975,
+      "sha256": "eb4aad3f207f1dc5b624d74ae240372171626a66912bd71adf7bd3e518181d6e"
+    },
+    {
+      "path": "public/assets/models/bank-rocks/textures/rock_moss_set_01_rough_1k.jpg",
+      "bytes": 82624,
+      "sha256": "4d6ec46623abd8e2cdb855f59c7ce31873ad61b36b60e4de579e9e776a497c6b"
+    },
+    {
+      "path": "public/assets/models/dock-lantern.glb",
+      "bytes": 389392,
+      "sha256": "45abc91186d32fdfa7acd024658a09686c07f5d43251e5cded622daaaaf2b08c"
+    },
+    {
+      "path": "public/assets/models/fern_02/fern_02.bin",
+      "bytes": 176176,
+      "sha256": "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c"
+    },
+    {
+      "path": "public/assets/models/fern_02/fern_02_1k.gltf",
+      "bytes": 6899,
+      "sha256": "33974295ee19670af4877705fc7d91f33f42d6302f0d44a625e072271223031f"
+    },
+    {
+      "path": "public/assets/models/fern_02/textures/fern_02_arm_1k.jpg",
+      "bytes": 280359,
+      "sha256": "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7"
+    },
+    {
+      "path": "public/assets/models/fern_02/textures/fern_02_diff_1k.jpg",
+      "bytes": 315705,
+      "sha256": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029"
+    },
+    {
+      "path": "public/assets/models/fern_02/textures/fern_02_nor_gl_1k.jpg",
+      "bytes": 367222,
+      "sha256": "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621"
+    },
+    {
+      "path": "public/assets/models/shrub_02/shrub_02.bin",
+      "bytes": 758692,
+      "sha256": "5c1b79da1cfdbac90599542ccd1f75ba433a3a4d356b1ea03655adb39b0e2c96"
+    },
+    {
+      "path": "public/assets/models/shrub_02/shrub_02_1k.gltf",
+      "bytes": 8083,
+      "sha256": "99de0a70fe88ad414615cc8d8e020617c8512e2abfe08b911b153a6fcc40d93e"
+    },
+    {
+      "path": "public/assets/models/shrub_02/textures/shrub_02_arm_1k.jpg",
+      "bytes": 313715,
+      "sha256": "7186bf604d5c02f873aef6de2346cc06b6fa48f47d054edbef36d2c3772c0890"
+    },
+    {
+      "path": "public/assets/models/shrub_02/textures/shrub_02_diff_1k.jpg",
+      "bytes": 395120,
+      "sha256": "9956eff294034d70516d867e9668428a23d782feb3d4c34061dce5e44bacd5a8"
+    },
+    {
+      "path": "public/assets/models/shrub_02/textures/shrub_02_nor_gl_1k.jpg",
+      "bytes": 490815,
+      "sha256": "54c24e433365d5410223b7ebd2b33042b80831f80976e10768114db5ef6911d7"
+    },
+    {
+      "path": "public/assets/river/check.webp",
+      "bytes": 6968,
+      "sha256": "cf6569f7f38dabb38078133e8211a17bb0521214dede9eed1442ae5084b01739"
+    },
+    {
+      "path": "public/assets/river/cotton.webp",
+      "bytes": 5834,
+      "sha256": "c0a52945641b4cbdde3c45ff688fc6328574c40c6551f4d30fc584dd46c31914"
+    },
+    {
+      "path": "public/assets/river/jamdani.webp",
+      "bytes": 9686,
+      "sha256": "b7d40bc3f36b45e655238d392b3de46a24160c073eabbb0f39be22d63d927cc6"
+    },
+    {
+      "path": "public/assets/river/mango-canopy.webp",
+      "bytes": 36080,
+      "sha256": "bcbce6dd97974929df219454ba12906524252eea8f3c3742fa1c4f52ea0f9cae"
+    },
+    {
+      "path": "public/assets/river/rescue-enamel.webp",
+      "bytes": 32626,
+      "sha256": "92b46140fef9b4a916602e0d8eb89bca7bfdc8ded28bcbf87ae1158c717f87d6"
+    },
+    {
+      "path": "public/assets/road/asphalt_1k.webp",
+      "bytes": 251868,
+      "sha256": "662119b98ee1be66170ebbbb26534ebd452745b340aca234f4b9cc47e5d0f251"
+    },
+    {
+      "path": "public/assets/road/asphalt_4k.webp",
+      "bytes": 5259744,
+      "sha256": "b3e174268a55ead93330d26d6b7a04998f23670273d57a6da78667fa623d4272"
+    },
+    {
+      "path": "public/assets/road/asphalt_normal.jpg",
+      "bytes": 986045,
+      "sha256": "18b91c2a6d83a8fbaa8d7fe84e80a66bd6451e4ec2774a09bf4429498c8f3912"
+    },
+    {
+      "path": "public/assets/textures/bamboo_wall_diff_1k.jpg",
+      "bytes": 677974,
+      "sha256": "5321f063d8d03d8666202e6f0e10619598f4d2814712f1d08f28d11b689ee79a"
+    },
+    {
+      "path": "public/assets/textures/bamboo_wall_nor_gl_1k.jpg",
+      "bytes": 726676,
+      "sha256": "817783d0ae812d1567839861b0b4c81c392fd2bb77806ce03cb86c44ba3933a2"
+    },
+    {
+      "path": "public/assets/textures/bamboo_wall_rough_1k.jpg",
+      "bytes": 479118,
+      "sha256": "4e439cb9d2a684a188feca3da418464147ba4b4bda1e37418ad76879e620275b"
+    },
+    {
+      "path": "public/assets/textures/bark_brown_02_diff_1k.jpg",
+      "bytes": 659592,
+      "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+    },
+    {
+      "path": "public/assets/textures/bark_brown_02_nor_gl_1k.jpg",
+      "bytes": 1015623,
+      "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857"
+    },
+    {
+      "path": "public/assets/textures/bark_brown_02_rough_1k.jpg",
+      "bytes": 337946,
+      "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
+    },
+    {
+      "path": "public/assets/textures/clay_plaster_diff_1k.jpg",
+      "bytes": 354209,
+      "sha256": "82e43c68bddebb55a18577ae3cb0d01c02c23f086d342a854ff8a174d9f4fd73"
+    },
+    {
+      "path": "public/assets/textures/clay_plaster_nor_gl_1k.jpg",
+      "bytes": 784921,
+      "sha256": "359f814292005ab16be86807678a4a51e8256a87c282ebf5f5333ce18c428fba"
+    },
+    {
+      "path": "public/assets/textures/clay_plaster_rough_1k.jpg",
+      "bytes": 345709,
+      "sha256": "e91a6238456b54a82dbf2c025e0b046851c90e7e772fe2affd26a46b243ce7b7"
+    },
+    {
+      "path": "public/assets/textures/concrete_floor_worn_001_diff_1k.jpg",
+      "bytes": 118806,
+      "sha256": "6e40c0fc908f4d66431836f5abe203f3a4eb064e88824378a91a46a26e2f464c"
+    },
+    {
+      "path": "public/assets/textures/concrete_floor_worn_001_nor_gl_1k.jpg",
+      "bytes": 110906,
+      "sha256": "523bd94a1be5dd2f11c2ae2b7d7c77445cf5bd9e41604db515a7c8364dcba067"
+    },
+    {
+      "path": "public/assets/textures/concrete_floor_worn_001_rough_1k.jpg",
+      "bytes": 181942,
+      "sha256": "069efe4ca018e0ef61fd8cc9964395ba8272284ae239da68d7f87988e2e9f488"
+    },
+    {
+      "path": "public/assets/textures/corrugated_iron_02_diff_1k.jpg",
+      "bytes": 568492,
+      "sha256": "7a7b43099d015c1b08ebb175da5965caeae44b86de65a727b3fffa20a7c69a93"
+    },
+    {
+      "path": "public/assets/textures/corrugated_iron_02_nor_gl_1k.jpg",
+      "bytes": 489773,
+      "sha256": "9743c93668689c36a67e9c4dc8d6a0870fe91202f82dcdaf70ddc330c12f9ecb"
+    },
+    {
+      "path": "public/assets/textures/corrugated_iron_02_rough_1k.jpg",
+      "bytes": 793854,
+      "sha256": "56ec8d8b04bac56b5d85ee2f35256b7b00d8c7a0ef13e6791cdabc5c05ed2f4b"
+    },
+    {
+      "path": "public/assets/textures/landing_mud_diff_1k.jpg",
+      "bytes": 527741,
+      "sha256": "058b6f12493305ec6b47cb5ea77f013c9e7e58216b34af3700a3d3d7d821732d"
+    },
+    {
+      "path": "public/assets/textures/landing_mud_nor_gl_1k.jpg",
+      "bytes": 1397011,
+      "sha256": "9ca6f68d25599c98ba5e594df221f5653d93faceda1ba26a0babb1143e8c615f"
+    },
+    {
+      "path": "public/assets/textures/landing_mud_rough_1k.jpg",
+      "bytes": 422119,
+      "sha256": "c6d5891f090554c8f51172b2c4056f490ab1ed1a69127f1f876f9d58c46f0f23"
+    },
+    {
+      "path": "public/assets/textures/waternormals.jpg",
+      "bytes": 248813,
+      "sha256": "add9912b158a4fe9c12421745babe68c44c8af75631ac4837236cb2a03bc373f"
+    },
+    {
+      "path": "public/assets/textures/wood_planks_diff_1k.jpg",
+      "bytes": 609525,
+      "sha256": "3b0669f683e4bf10f5a55a381cfa9669a7b8dfd921901829daa3b35acc2bbdec"
+    },
+    {
+      "path": "public/assets/textures/wood_planks_nor_gl_1k.jpg",
+      "bytes": 652441,
+      "sha256": "d02abf113e17a8abe97e1be3e9d6d88add242e8c2291e2200d37aa8c68909f25"
+    },
+    {
+      "path": "public/assets/textures/wood_planks_rough_1k.jpg",
+      "bytes": 299757,
+      "sha256": "1b7f115bfa25619b0a2db554eb1ab88a6fc5ef0b74ba4890611eae04d00b9829"
+    },
+    {
+      "path": "public/favicon.png",
+      "bytes": 1614,
+      "sha256": "0bb1fe9b6513815db4639f08afd28a91b2ad657301a5c9e68bb7cb272265df9a"
+    },
+    {
+      "path": "public/game-icon.png",
+      "bytes": 3234,
+      "sha256": "c00b4ac3b14a6f672022943676db6d87ac89d58dc1921239093011a363c9b82b"
+    },
+    {
+      "path": "public/game.webmanifest",
+      "bytes": 260,
+      "sha256": "c9eb2baf0839e1d1f993aa040099a8b1fb5d853498e2dcbf535e7a6e0e37235e"
+    },
+    {
+      "path": "render.yaml",
+      "bytes": 1089,
+      "sha256": "162b653288785e9584fc713dc51cdf67e0bd6bd22063dba844c9f86246ea3e0f"
+    },
+    {
+      "path": "scripts/check-deployment.mjs",
+      "bytes": 3103,
+      "sha256": "51c2bd412c2d53cfe05a09f9b5e68bae53243454aa34b889d1fd27b3c7e85ad2"
+    },
+    {
+      "path": "serve.mjs",
+      "bytes": 2098,
+      "sha256": "a79bdcaf4dd2f3624d1fbb05c020a231e37cf475e68c74019c5459762eac8dd1"
+    },
+    {
+      "path": "server/DEPLOYMENT_NOTES.md",
+      "bytes": 10364,
+      "sha256": "62b5faaa445cf89c42728d1617620ccbf54ff435aaa53376cd5faaedb0f93a25"
+    },
+    {
+      "path": "server/config/config.ts",
+      "bytes": 3088,
+      "sha256": "e1f8c2fb27bc548eb5f84c3aacd33e3aa1af8c854081e14f2dad3e9ebcabe3db"
+    },
+    {
+      "path": "server/index.ts",
+      "bytes": 5130,
+      "sha256": "92a46aba58f0abc8257240e5ac134e5f6f2e0dafb53f1ba2ed901779eea2cecf"
+    },
+    {
+      "path": "server/rooms/FloodRoom.ts",
+      "bytes": 25386,
+      "sha256": "9d93dbb2b1284737e97abbc3b20b6b5aa0f29b369831c5d9409c8cad158e03f9"
+    },
+    {
+      "path": "server/services/clientAddress.ts",
+      "bytes": 2008,
+      "sha256": "2031e8b5fb31cc71f675c07212bfc750529948b262eadcd18ab6f8aecf0d61b1"
+    },
+    {
+      "path": "server/services/rateLimiter.ts",
+      "bytes": 1183,
+      "sha256": "5b7172c9863974c7a3dc2fb4a44a1f6a33aca8015e8521aa6b4725a360c6712f"
+    },
+    {
+      "path": "server/services/teamCoordinator.ts",
+      "bytes": 23601,
+      "sha256": "511d09ee2c8860ab2e162cf15fe4f8ff4adc7ec83aaddd62e9a520911df62693"
+    },
+    {
+      "path": "server/tsconfig.json",
+      "bytes": 294,
+      "sha256": "29518ab24375b5099e7366f4dbbc9efe33b304cdbcab62a3b6864959f31e55b0"
+    },
+    {
+      "path": "server/validation/messages.ts",
+      "bytes": 8370,
+      "sha256": "93beda7c1c4db3c2126a2425fe2e61ef64f75c50ed63870dc384bfea2bff13ff"
+    },
+    {
+      "path": "shared/coordination.ts",
+      "bytes": 3669,
+      "sha256": "41c2f0eb30fca0c5efc23ad9412eb9b452cfb6892ade7ccf098fed50b4bccaf5"
+    },
+    {
+      "path": "shared/expeditionMap.ts",
+      "bytes": 14522,
+      "sha256": "206b9c1f443a8aaaab43d27f1028e7b43df2b555e0c9825764becd72177aced6"
+    },
+    {
+      "path": "shared/expeditionSimulation.ts",
+      "bytes": 82746,
+      "sha256": "66a821b06db42f3820afd21010030901ddd421b50fffe46b860a8cc38fcd057f"
+    },
+    {
+      "path": "shared/gameTypes.ts",
+      "bytes": 4648,
+      "sha256": "65d2a778ec7eb8b7e4f73ec0941886dc6913907b75c2b29864f9944f1dd1eb56"
+    },
+    {
+      "path": "shared/networkSchemas.ts",
+      "bytes": 5261,
+      "sha256": "800148373d05cb4031aca3fead92d76c4967ccd0475b6ef995b604944034d463"
+    },
+    {
+      "path": "shared/networkTypes.ts",
+      "bytes": 3065,
+      "sha256": "5c070f9a64d34d73c73141cb3467326994b84c4e39ed542eccd9dbe668406ad9"
+    },
+    {
+      "path": "shared/vehicleDynamics.ts",
+      "bytes": 13682,
+      "sha256": "5dc95a74cc6debca27450abe707fb258ebd0d67f43ace43b9a91f2022eed1ed8"
+    },
+    {
+      "path": "shared/vehiclePhysics.ts",
+      "bytes": 25268,
+      "sha256": "326ed807fd42fae7121b044c87e2c2d71ba5572b9a487da12d08e0a6d432e226"
+    },
+    {
+      "path": "src/App.tsx",
+      "bytes": 16558,
+      "sha256": "7279b39c96730406ea716566f41d8074296d3795ba98f08191c32283d37c31c8"
+    },
+    {
+      "path": "src/atlas.css",
+      "bytes": 17503,
+      "sha256": "cecdabd747353d22d25865caf4f1107a595b1ddb893df5d514fd335dee51e536"
+    },
+    {
+      "path": "src/audio/radioLines.json",
+      "bytes": 19967,
+      "sha256": "c14b0d038799ecf69ea7faeef3bafd83352fc057f1bbb25bdcd8ed73e9e216be"
+    },
+    {
+      "path": "src/audio/radioVoice.ts",
+      "bytes": 1636,
+      "sha256": "06a9fc13fc6c35bd781bfb68858d8eee1d1629e82b9ef3e5999975466033c9bf"
+    },
+    {
+      "path": "src/audio/soundEngine.ts",
+      "bytes": 9946,
+      "sha256": "af18253cacac4596b9bf3182a28c42099ac3fc1280181fbee4fbfa60487b8202"
+    },
+    {
+      "path": "src/audio/spatialFleet.ts",
+      "bytes": 4106,
+      "sha256": "7e769e96f00fb5dbcebb2a3814a01d665451f56c246f6d785a1bd6f7a5d8671a"
+    },
+    {
+      "path": "src/audio/vehicleVoices.ts",
+      "bytes": 3379,
+      "sha256": "bcf5cf4a4c82b276213eb3b111e0407973f13e1a490ddff512ee326d1e37e95e"
+    },
+    {
+      "path": "src/components/GameMenus.tsx",
+      "bytes": 33261,
+      "sha256": "31d51747b5bdc263115fe27326fb9f1f75f160c93db2585372bd58d7c0cdc237"
+    },
+    {
+      "path": "src/components/GraphicsLab.tsx",
+      "bytes": 6805,
+      "sha256": "4ec2320f0f486b9d8c42e601b812835c5813564c0cd16fe6b87cb8573ec4a238"
+    },
+    {
+      "path": "src/components/HUD.tsx",
+      "bytes": 16218,
+      "sha256": "922bc21a02c9fb9a67123465e14faaf1de6fe453e549b72c2563e03a02736191"
+    },
+    {
+      "path": "src/components/Minimap.tsx",
+      "bytes": 9207,
+      "sha256": "620899b4eaa2c48f7f629d42c0ecc93e252305081715bbcb3a273392c03cd051"
+    },
+    {
+      "path": "src/components/Multiplayer.tsx",
+      "bytes": 48670,
+      "sha256": "9227abf7ecb41c8fef40d69218217f36d50935eeb7cf32ac39f195d060656763"
+    },
+    {
+      "path": "src/controller.ts",
+      "bytes": 4282,
+      "sha256": "97e8cd8b895c10b70000b4f4e53e0243ece31e63145f171a19d7109781684bf4"
+    },
+    {
+      "path": "src/dispatchGear.ts",
+      "bytes": 1656,
+      "sha256": "95382773d6ab15d36d978e91e7247cb3f29a69cce59842d8954c9ccd6c576f23"
+    },
+    {
+      "path": "src/expeditionSound.ts",
+      "bytes": 11361,
+      "sha256": "2bf8a22384bbb60c40ff85cc8a966a54bfc6261224839aa49ac36da1186402b0"
+    },
+    {
+      "path": "src/geometry2d.ts",
+      "bytes": 2556,
+      "sha256": "dfe948967be6130779a8595c09f392bf45cf00e325b5a173485e321d5bed09dc"
+    },
+    {
+      "path": "src/graphics/assetLoadStatus.ts",
+      "bytes": 1885,
+      "sha256": "64110aca2060cfe0fa5006a121b97bad2e0c4af074c0df64a235c000d3e08de3"
+    },
+    {
+      "path": "src/graphics/assetPipeline.ts",
+      "bytes": 9834,
+      "sha256": "f8bb99ad2c9abdbebc220c5023972677795003acee2b144efa461cab53ecc773"
+    },
+    {
+      "path": "src/graphics/atlasChart.ts",
+      "bytes": 2238,
+      "sha256": "0796abb70c8dfbffae09b4b4e706ac1dbc39e55134f61151038b8b516b91033d"
+    },
+    {
+      "path": "src/graphics/atlasLandscape.ts",
+      "bytes": 5643,
+      "sha256": "9d0d4ce99d72202d7e6e29429d8743270a95039f9d2f030a1772bbf59a79a284"
+    },
+    {
+      "path": "src/graphics/atmosphere.ts",
+      "bytes": 10652,
+      "sha256": "c7ae7a96235966a470390c8fb82ede27a0b962617268634fdd506b7fdf47139d"
+    },
+    {
+      "path": "src/graphics/boardingPose.ts",
+      "bytes": 1285,
+      "sha256": "ecaa735c7b73a5ba38a94e92f166d4899a13e0352ff20cc2262b3a8c63557f56"
+    },
+    {
+      "path": "src/graphics/cargo.ts",
+      "bytes": 9173,
+      "sha256": "f93b529f966c46d662808b0a8d9911b75f7d3dd11f1f65eec403cd2eec08b230"
+    },
+    {
+      "path": "src/graphics/charLife.ts",
+      "bytes": 3767,
+      "sha256": "a83a12b43e101abc97481590ee3ba7fb441079712b4a05561fcf4420a46cbfac"
+    },
+    {
+      "path": "src/graphics/environmentRealism.ts",
+      "bytes": 24180,
+      "sha256": "a7dda3b09f463e3ca6a3385cefc71119e953329fc5eecbc1fa70095a6b38c00b"
+    },
+    {
+      "path": "src/graphics/floodplain.ts",
+      "bytes": 4708,
+      "sha256": "59bcbf0a6468bbce85fdc673eed68d8aa85bd9697ae47aacc67829a7274c42c4"
+    },
+    {
+      "path": "src/graphics/ghat.ts",
+      "bytes": 10204,
+      "sha256": "8850ec8e0b8bf61625c91be30a57ad58227335869e278fbc382ad01bc7dbacc3"
+    },
+    {
+      "path": "src/graphics/graphicsPanel.ts",
+      "bytes": 8850,
+      "sha256": "6ee53df393574a25c71f1f69207dcea74ea8e48948a054d4368e1dd3fbe4f7a6"
+    },
+    {
+      "path": "src/graphics/helicopter.ts",
+      "bytes": 12586,
+      "sha256": "5384cf40f5e6716d1f575cd313e2f3d294e2d35bb45becf840eb425cbbfab1ce"
+    },
+    {
+      "path": "src/graphics/humanFigure.ts",
+      "bytes": 27699,
+      "sha256": "77aa7e264a7e5d36dcb193081f3d3831322d2d3d8a0fa55f8bb462489b01cb88"
+    },
+    {
+      "path": "src/graphics/humanMotion.ts",
+      "bytes": 4876,
+      "sha256": "4df797f2da3c2467560e2944aac1fe0001e4f5842dd95ff187f1528cfd8e50ab"
+    },
+    {
+      "path": "src/graphics/landingBank.ts",
+      "bytes": 3126,
+      "sha256": "75b359013c7af2ed4a981bfac6e0bb685008b9a790f5c310a66d5aec8e26db39"
+    },
+    {
+      "path": "src/graphics/paddy.ts",
+      "bytes": 2222,
+      "sha256": "3afada5e786cafab9cf9b044e993564068a88a39e3e1533d19659163bb44ddda"
+    },
+    {
+      "path": "src/graphics/portVessels.ts",
+      "bytes": 6321,
+      "sha256": "97b8d37ca870b0b4a18c541eb052d34c50a87afa415cf2d26dbda047928fa3d2"
+    },
+    {
+      "path": "src/graphics/postEffects.ts",
+      "bytes": 3552,
+      "sha256": "9f6f292338716f92b9e3d618c5c587e35c025731778e3b7804a18de48cce3e25"
+    },
+    {
+      "path": "src/graphics/presentationRenderer.ts",
+      "bytes": 7751,
+      "sha256": "3cb9ee1980ea91f7b90f36e5a3a4cfafb6f3942b6250a21ed43c150023a80e3d"
+    },
+    {
+      "path": "src/graphics/proceduralAssets.ts",
+      "bytes": 88208,
+      "sha256": "573712c897b3da95cc2e001bd666e32c28617a3a7e04742bd7d01e2471c3d27d"
+    },
+    {
+      "path": "src/graphics/quality.ts",
+      "bytes": 7617,
+      "sha256": "c048d2e66344668b4db35963171e4a167b5606d7e09f9bc5e6963789a232dc82"
+    },
+    {
+      "path": "src/graphics/rainFront.ts",
+      "bytes": 2895,
+      "sha256": "8204ee73e3641f42002754efdba9993dc3c40a0462983fbf065c670521775fe3"
+    },
+    {
+      "path": "src/graphics/riverArt.ts",
+      "bytes": 11736,
+      "sha256": "5eaeddc5826fad6d014d894b012c50cf72fb79ed141d333ac91c5086eaa60160"
+    },
+    {
+      "path": "src/graphics/riverFleetFinish.ts",
+      "bytes": 1684,
+      "sha256": "130616d84505a965dd6bd53e1bc9ec4c11ce2c7c13de17162c24ed9bcad9b3d9"
+    },
+    {
+      "path": "src/graphics/sceneManager.ts",
+      "bytes": 54620,
+      "sha256": "18c897b251f26db2db3c74413ca126b2c194fc7cd73b7584915b3e350b5e91d4"
+    },
+    {
+      "path": "src/graphics/ship.ts",
+      "bytes": 8350,
+      "sha256": "37fefe66b1c2b1fac1f1a96f0ee1036233107e4fcbb4d49cbfce323da9f22c71"
+    },
+    {
+      "path": "src/graphics/shoals.ts",
+      "bytes": 5673,
+      "sha256": "7630a47b9754a9100ac2b934e4a76bd0de1a296e68cd6de23625c0b033a85d6a"
+    },
+    {
+      "path": "src/graphics/terrainTiles.ts",
+      "bytes": 2562,
+      "sha256": "fec1d2fddaa35de5505553493366af06a5ee900302f2fc034f6097481b462ef3"
+    },
+    {
+      "path": "src/graphics/vehicleRealism.ts",
+      "bytes": 19896,
+      "sha256": "434dbaec5bb6462b81f31d47a88f21e02fe6657baece7d33030d4464a0e64a46"
+    },
+    {
+      "path": "src/graphics/vehicleSurfaces.ts",
+      "bytes": 4857,
+      "sha256": "252aa8f8d964902a63280515256bc0ba2f93d1aa7923a9171d00fa4a27faa1fd"
+    },
+    {
+      "path": "src/graphics/vehicles.ts",
+      "bytes": 21551,
+      "sha256": "6ba9ba0856a310776b7c964fec111654910cefaa841e6bf94b5ec152461abd7e"
+    },
+    {
+      "path": "src/graphics/vesselFoam.ts",
+      "bytes": 5493,
+      "sha256": "fae2c657f174b480dbca57ac356d772591284b624f0f2f3b67626f861fb5815a"
+    },
+    {
+      "path": "src/graphics/vivaOverlay.ts",
+      "bytes": 2394,
+      "sha256": "6faae57b190e67df5cd7d13c896190f99b033f4e49beb616c6201e3ba922b471"
+    },
+    {
+      "path": "src/graphics/waterAndEffects.ts",
+      "bytes": 25931,
+      "sha256": "400ba2e7ef302d1e49f6b4a3f9303404fad3cae9242329471a695c40f86aeb85"
+    },
+    {
+      "path": "src/haptics.ts",
+      "bytes": 3203,
+      "sha256": "1398b8b6ff30967a6f46684595e32369de1b5fbfcbffb857eaec87b6f8ce69e5"
+    },
+    {
+      "path": "src/heliSim.ts",
+      "bytes": 5938,
+      "sha256": "1d43f316102df06b1ebbc5c83c85935bb9f57380e3c2207a6c06c907ba67f96d"
+    },
+    {
+      "path": "src/index.css",
+      "bytes": 15265,
+      "sha256": "134c3f75000b0827a3d5ef89202823a59ba4cfce077280d1ba7f6dbba3066b6f"
+    },
+    {
+      "path": "src/levels.ts",
+      "bytes": 10099,
+      "sha256": "ef0071041dff4bcc0eb65ae21de951bbf434601ec12fbe4ef06d11e61f2cc85a"
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 1823,
+      "sha256": "f0e037f9e1577b9b92dad3fc0df513fa57ffc95249c960d81a3f06330ada8726"
+    },
+    {
+      "path": "src/multiplayer.css",
+      "bytes": 20087,
+      "sha256": "446a7634d68d236953118111e47a87fe17602b80621cb2ee0efe38fcd69a22c5"
+    },
+    {
+      "path": "src/network/expeditionMultiplayer.ts",
+      "bytes": 12314,
+      "sha256": "2052a109ab695d707beb5bf7318b23a7767030fa1990de1f31b2a4b7e73ea6a5"
+    },
+    {
+      "path": "src/network/liveGamepad.ts",
+      "bytes": 2301,
+      "sha256": "5cb463fbb91e742b4c0eb61bb9e87e3e1157621ab8d6c2add3c3a568596a5423"
+    },
+    {
+      "path": "src/network/multiplayerClient.ts",
+      "bytes": 16877,
+      "sha256": "1e40d272e07d4536a8779930dbeb241c1ce519fc3405ea770be7e55a6d0d1c0b"
+    },
+    {
+      "path": "src/network/multiplayerHUD.css",
+      "bytes": 3712,
+      "sha256": "995f70fb54e53c2aefad67d49d58e87840779b221cb3a286944a3c81d4b51ff5"
+    },
+    {
+      "path": "src/network/multiplayerHUD.ts",
+      "bytes": 7455,
+      "sha256": "4e99c69ce8e0bd32c21638f1cb340b3f21816d6290c1cf93d834a210d85a9df7"
+    },
+    {
+      "path": "src/network/networkInterpolation.ts",
+      "bytes": 5413,
+      "sha256": "560a73c137dbcf2829639ab8c6c46fd06715b7e14be30db555c797eed477c93a"
+    },
+    {
+      "path": "src/network/playerReplication.ts",
+      "bytes": 13507,
+      "sha256": "9c9e445ba03fd39336b17c7b9cf6466f3a091a3a4dc8c25929cc195549db85a1"
+    },
+    {
+      "path": "src/network/serverAddress.ts",
+      "bytes": 2663,
+      "sha256": "0d6e244b21217443a7fab5bd60660a4a6038b1cc7842a5c15586f96ae35797fd"
+    },
+    {
+      "path": "src/network/serverDirectory.ts",
+      "bytes": 4811,
+      "sha256": "fb4ce56b4617a6b2d632a8104374caad3e6504d14f4aab9136e4a51183a211fd"
+    },
+    {
+      "path": "src/network/teamCommands.ts",
+      "bytes": 16510,
+      "sha256": "5f5281e46d03070a7cadba0779335de9f74ede3fb70261ea1d3971bc1ecf06f3"
+    },
+    {
+      "path": "src/network/teamMap.ts",
+      "bytes": 17574,
+      "sha256": "77721515b5960ac2f442f1619b9597c7da7102a200bba110d7ae16877f7872f5"
+    },
+    {
+      "path": "src/network/teamMapModel.ts",
+      "bytes": 7268,
+      "sha256": "ef57011ed0ae7e1935e99c60e25eb982d6ebd909f62000156dc6619ac07a5ff0"
+    },
+    {
+      "path": "src/network/teamTools.css",
+      "bytes": 10141,
+      "sha256": "2e647f6b4840741c151b58a3388d6e9e0fd9c51582ebb83470db290178d8320b"
+    },
+    {
+      "path": "src/network/teamUI.ts",
+      "bytes": 2013,
+      "sha256": "3fcfc5c4064d206892c2077442b162f264a1bd90bf300e11e3c1662ef842b970"
+    },
+    {
+      "path": "src/realism.css",
+      "bytes": 3909,
+      "sha256": "3a1b2e25c00638e8d679e35ec63bf04177d9144a7a07ab2b8e4b28e6955d909f"
+    },
+    {
+      "path": "src/relief.ts",
+      "bytes": 300725,
+      "sha256": "4272122d6febf1d2240879258dbedabb0ea21f5eae6d69519c2bc0c9e12a2f5d"
+    },
+    {
+      "path": "src/roadSurface.ts",
+      "bytes": 3520,
+      "sha256": "652aa16d3f04b60eb67cfa9a0c2018c52db6ea3f77da0e2df495322d5ceae905"
+    },
+    {
+      "path": "src/simulation/boatController.ts",
+      "bytes": 25394,
+      "sha256": "4574d61f26bd8856267bf223c00c38ba91cf7df96704f88bc8419a31c708f94c"
+    },
+    {
+      "path": "src/simulation/cameraController.ts",
+      "bytes": 6623,
+      "sha256": "d06ad0bcac5eb657e2bab4f0bf240dff61126f851256faca83a85aef5617ad2f"
+    },
+    {
+      "path": "src/simulation/npcSystem.ts",
+      "bytes": 26206,
+      "sha256": "65636ea99a6305c7216f5fa2763f943e23cde7fb084ab6e55979ce57cb305e5d"
+    },
+    {
+      "path": "src/storage/saveSystem.ts",
+      "bytes": 4032,
+      "sha256": "f60a2950c26e0250e645191566266cbfeadd8f0f465d86ac2edd55ca61f58a5c"
+    },
+    {
+      "path": "src/story.ts",
+      "bytes": 12933,
+      "sha256": "e92a913bf62423efe7cfabe7ad50ae21ce813b43fd39fc857878454d02adb663"
+    },
+    {
+      "path": "src/trailerSim.ts",
+      "bytes": 2566,
+      "sha256": "e77f132b522a638547c01c3b872f8a8536c440324ebc1db4735bb79fda734538"
+    },
+    {
+      "path": "src/types/game.ts",
+      "bytes": 7024,
+      "sha256": "979d4c4e0397e57f83bc6aa54c1c2d4a5def8ac1b19d4b35ad8e65a0a1e854f0"
+    },
+    {
+      "path": "src/world/atlasRiver.ts",
+      "bytes": 6374,
+      "sha256": "1f4131a881c0c887824c0c5ac1cf032ebbf00512a0d2f3bc1fab3eae9bf8e0db"
+    },
+    {
+      "path": "src/world/environment.ts",
+      "bytes": 6229,
+      "sha256": "490174b6e3ceabe9aa05247b3914b594c4e297623d6c44f335895f7f1be7e470"
+    },
+    {
+      "path": "src/world/ferryDeck.ts",
+      "bytes": 764,
+      "sha256": "f43e63b3fd4714ed2370abd3842986aa076653155a840a04c003ed83b0f6b2c3"
+    },
+    {
+      "path": "src/world/fleet.ts",
+      "bytes": 539,
+      "sha256": "8167ecd02aa2733e42a27658e6143a2ca43cdf57815007315bdbb956fccac3a3"
+    },
+    {
+      "path": "src/world/mapData.ts",
+      "bytes": 37559,
+      "sha256": "e7abe576bc3cb71fb1f00b1f6f99e039ba98c1b46d5fd96832ef03f1d71526e8"
+    },
+    {
+      "path": "src/world/missions.ts",
+      "bytes": 12416,
+      "sha256": "c3e2fce2756822bc063c2fa80dcff6e88ff2d08b7af51f7c5dfb26b20335996a"
+    },
+    {
+      "path": "src/world/monsoon.ts",
+      "bytes": 311,
+      "sha256": "cd2abf079b8435fc29e66c4bb9ec9757a3f73dd1e711972094b147861a4a8773"
+    },
+    {
+      "path": "src/world/shoreHandling.ts",
+      "bytes": 1058,
+      "sha256": "3c45f71379a615e5d2937be11bed7d55528608f909571d7521e505045b1911dc"
+    },
+    {
+      "path": "src/world/waterZones.ts",
+      "bytes": 1278,
+      "sha256": "b1a154567a572c3b53fc03ba1b1c2c09de34c9240d05551c92a140a171c63e31"
+    },
+    {
+      "path": "src/world/westLanding.ts",
+      "bytes": 650,
+      "sha256": "3fe9c0dbceddd3290620cba29830f515666672ba1589457882770aab5c85025a"
+    },
+    {
+      "path": "tests/adaptiveGraphics.test.ts",
+      "bytes": 4932,
+      "sha256": "34b48658f34acc8a6c92c8e84083c619cce4516cdb55f055e85b1db5dfe5c3ce"
+    },
+    {
+      "path": "tests/browser/compatibility.spec.ts",
+      "bytes": 3101,
+      "sha256": "a8b39fcf7144ac77b6225cf279a743df5b0b6ade92bdfea55f9ada4ecf9a8812"
+    },
+    {
+      "path": "tests/browser/expedition.spec.ts",
+      "bytes": 8742,
+      "sha256": "88aebb336a4d9e2d98e991dc49a4383692ba6d438734d4bae3adcf247ff73316"
+    },
+    {
+      "path": "tests/browser/lobby.spec.ts",
+      "bytes": 9592,
+      "sha256": "ebfda2f97044ea3a65a67ce1f2c00fbfa9a76adef92cea4afb367a9b4b655213"
+    },
+    {
+      "path": "tests/browser/menu-loading.spec.ts",
+      "bytes": 6019,
+      "sha256": "9eafbcd9c09c5d16acbc92ffbdac527b51bfab427195906f0775db4d212759c2"
+    },
+    {
+      "path": "tests/browser/realism.spec.ts",
+      "bytes": 14338,
+      "sha256": "e5ca98bd06b7dc07695d79ec4e91bc086d8628d0eb7a9392019402bca1ceb721"
+    },
+    {
+      "path": "tests/browser/rescue.spec.ts",
+      "bytes": 10869,
+      "sha256": "a43e2025db80308c105a7ce1a1a36a214e5745a890a3649d06ffdbf6719c3291"
+    },
+    {
+      "path": "tests/browser/team-coordination.spec.ts",
+      "bytes": 6380,
+      "sha256": "c2197b7befd8cfbc27cac6296e982ab53469374896a3b1429a96a4ba2575f595"
+    },
+    {
+      "path": "tests/coordination.test.ts",
+      "bytes": 15635,
+      "sha256": "67b4ed1b9ea9240acd5840f0d8383aee08addfd225adbdaffadc49d0e6d32261"
+    },
+    {
+      "path": "tests/fleet-jump.test.ts",
+      "bytes": 16539,
+      "sha256": "9a1dc9a409206ef1a85195f596b653a05d0d57580d87dea89161687165c3d5e1"
+    },
+    {
+      "path": "tests/gameplay.test.ts",
+      "bytes": 25048,
+      "sha256": "2cb595017603ea7087668968979c5a2c4a5f338165e6d1ef935f43cb24b149db"
+    },
+    {
+      "path": "tests/graphicsQuality.test.ts",
+      "bytes": 5234,
+      "sha256": "639a6b5422c146a963cc9e5233c9bd4ec9543cea0cee6eaade4f092457a189cc"
+    },
+    {
+      "path": "tests/graphicsResources.test.ts",
+      "bytes": 4876,
+      "sha256": "6d8993619a66d6e5998fba1a21ca53090ed3a04d01d45fc30ca199adb60df503"
+    },
+    {
+      "path": "tests/humanMotion.test.ts",
+      "bytes": 1625,
+      "sha256": "2e3ccb825bac33ff540963216b00b9f9b21d2d86b7906f0d1951e09750622e02"
+    },
+    {
+      "path": "tests/liveGamepad.test.ts",
+      "bytes": 4516,
+      "sha256": "c2870e05908a457e64ef52d6828c34d4d27d21034d8977d5e5ca9e86f88ea256"
+    },
+    {
+      "path": "tests/network-benchmark.ts",
+      "bytes": 5054,
+      "sha256": "f9ec67ca836045301bcc4f28500814e0a79e049c248fcaf88642b1aeabd2655f"
+    },
+    {
+      "path": "tests/network.test.ts",
+      "bytes": 24841,
+      "sha256": "0b647a4822b8b3531481678366d1b7ccf57d4ee87288e758ec100c68fb7981f2"
+    },
+    {
+      "path": "tests/networkConditions.test.ts",
+      "bytes": 12094,
+      "sha256": "38d387a5f6ae7aa664f025e09a53a471d694c413a1c83114691a52371e31fdab"
+    },
+    {
+      "path": "tests/physics-realism.test.ts",
+      "bytes": 17041,
+      "sha256": "8775ce402549e8d301db4fae34380daa5c540120452851a4498dcbf982196a9b"
+    },
+    {
+      "path": "tests/prediction.test.ts",
+      "bytes": 11403,
+      "sha256": "1d25594f2ce8d570acd17ae0efaab054edfd4a214f2a3c335e3bf2f53a2998d3"
+    },
+    {
+      "path": "tests/serverAddress.test.ts",
+      "bytes": 4063,
+      "sha256": "875a601038951a161b79198699461aae65523eb00c216dad39c6dde88d9e3807"
+    },
+    {
+      "path": "tests/serverDirectory.test.ts",
+      "bytes": 2355,
+      "sha256": "2cd6dfe963e140e2e29bc50a74fd5593a3dfdcd5c7bee2be18a9ff7f161a44dc"
+    },
+    {
+      "path": "tests/serverProduction.test.ts",
+      "bytes": 6755,
+      "sha256": "8812cdab7e55d6002524e3b7defbf440f5606192f2a6887af9cfdcb9b4c4f2c9"
+    },
+    {
+      "path": "tests/teamMap.test.ts",
+      "bytes": 5321,
+      "sha256": "3e6a99253f9f3c69617932e86af187c9a8829b11d1eb6c166c63019330245838"
+    },
+    {
+      "path": "tests/worldVisuals.test.ts",
+      "bytes": 7312,
+      "sha256": "4e76cec1399720b8adc1f3ba343d1c6434bccc731e81bc3af8138b203a804b94"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 561,
+      "sha256": "cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 1012,
+      "sha256": "b3d746604173a89132cf6982f2713d522190410e4f1c497902b28c88647e8131"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 2568,
+      "sha256": "e4e71ab7b3fed9385fc82e5c8b60dbea0bf00db8aca5ea850b72847e055ed9ae"
+    }
+  ]
+}

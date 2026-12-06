@@ -1,0 +1,20 @@
+{
+  "browser": "158.0.8127.0",
+  "viewport": "640x480",
+  "quality": "Custom, 0.75 pixel ratio, shadows/reflections off",
+  "renderedContexts": 4,
+  "connectedCrew": 4,
+  "frames": 5,
+  "seconds": 2.6661999999999972,
+  "fps": 1.8753281824319277,
+  "medianFrameMs": 299.90000000000146,
+  "p95FrameMs": 1383.2999999999956,
+  "release": "1.2.0",
+  "protocol": "1.2.0",
+  "source": "Final production Chromium four-rendered-client rescue test",
+  "limitations": [
+    "SwiftShader software rendering; not consumer GPU or target60FPS evidence.",
+    "Short sample during a checkpoint-fixture rescue scenario; not full human mission completion or a cross-country benchmark.",
+    "File retains its historical V11 filename; release metadata identifies this new sample."
+  ]
+}

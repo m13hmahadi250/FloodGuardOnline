@@ -1,0 +1,170 @@
+import { schema, t } from "@colyseus/schema";
+import { PROTOCOL_VERSION } from "./networkTypes";
+
+/** Schema 5 declarative builders keep wire fields typed without decorator transforms. */
+export class PlayerSchema extends schema(
+  {
+    id: t.string().default(""),
+    nickname: t.string().default(""),
+    color: t.string().default("#efb64e"),
+    appearance: t.uint8().default(0),
+    role: t.string().default("rescue"),
+    ready: t.boolean().default(false),
+    connected: t.boolean().default(true),
+    x: t.float32().default(0),
+    y: t.float32().default(0),
+    z: t.float32().default(0),
+    heading: t.float32().default(0),
+    vehicleId: t.string().default(""),
+    seat: t.int8().default(-1),
+    ack: t.int32().default(-1),
+    hold: t.float32().default(0),
+    interaction: t.string().default(""),
+    animation: t.string().default("idle"),
+    supportId: t.string().default(""),
+    jumpOffset: t.float32().default(0),
+    verticalVelocity: t.float32().default(0),
+    jumpHeld: t.boolean().default(false),
+    target: t.string().default("{}"),
+  },
+  "FloodPlayer",
+) {}
+
+export class VehicleDynamicsSchema extends schema(
+  {
+    massKg: t.float32().default(0),
+    payloadKg: t.float32().default(0),
+    traction: t.float32().default(1),
+    slip: t.float32().default(0),
+    gear: t.int8().default(0),
+    rpm: t.float32().default(0),
+    pitch: t.float32().default(0),
+    roll: t.float32().default(0),
+    draft: t.float32().default(0),
+    heave: t.float32().default(0),
+  },
+  "FloodVehicleDynamics",
+) {}
+
+export class VehicleSchema extends schema(
+  {
+    id: t.string().default(""),
+    kind: t.string().default(""),
+    x: t.float32().default(0),
+    y: t.float32().default(0),
+    z: t.float32().default(0),
+    heading: t.float32().default(0),
+    speed: t.float32().default(0),
+    lat: t.float32().default(0),
+    yawV: t.float32().default(0),
+    yawRate: t.float32().default(0),
+    brakeLatch: t.float32().default(0),
+    health: t.float32().default(100),
+    throttle: t.float32().default(0),
+    turn: t.float32().default(0),
+    brake: t.boolean().default(false),
+    acceleration: t.float32().default(0),
+    grounded: t.boolean().default(false),
+    sliding: t.boolean().default(false),
+    hop: t.float32().default(0),
+    curSteer: t.float32().default(0),
+    throttleWater: t.float32().default(0),
+    engineLever: t.float32().default(0),
+    owner: t.string().default(""),
+    parentId: t.string().default(""),
+    active: t.boolean().default(false),
+    dynamics: t
+      .ref(VehicleDynamicsSchema)
+      .default(() => new VehicleDynamicsSchema()),
+    extra: t.string().default("{}"),
+  },
+  "FloodVehicle",
+) {}
+
+export class CargoSchema extends schema(
+  {
+    id: t.string().default(""),
+    kind: t.string().default(""),
+    label: t.string().default(""),
+    loc: t.string().default("depot"),
+    parentId: t.string().default(""),
+    x: t.float32().default(0),
+    y: t.float32().default(0),
+    z: t.float32().default(0),
+    heading: t.float32().default(0),
+    scale: t.float32().default(1),
+    halfX: t.float32().default(0),
+    halfZ: t.float32().default(0),
+    height: t.float32().default(0),
+    sling: t.float32().default(0),
+    mass: t.float32().default(0),
+    depot: t.int8().default(-1),
+  },
+  "FloodCargo",
+) {}
+
+export class CraneSchema extends schema(
+  {
+    tz: t.float32().default(-83),
+    hy: t.float32().default(8),
+    vz: t.float32().default(0),
+    vy: t.float32().default(0),
+    swayZ: t.float32().default(0),
+    vsz: t.float32().default(0),
+    liftId: t.string().default(""),
+    tension: t.float32().default(0),
+    attachT: t.float32().default(0),
+    unhookT: t.float32().default(0),
+    note: t.string().default(""),
+    block: t.string().default(""),
+    mode: t.boolean().default(false),
+    owner: t.string().default(""),
+    done: t.float32().default(0),
+    hookHeld: t.boolean().default(false),
+  },
+  "FloodCrane",
+) {}
+
+export class TrafficSchema extends schema(
+  {
+    id: t.string().default(""),
+    x: t.float32().default(0),
+    y: t.float32().default(0),
+    z: t.float32().default(0),
+    heading: t.float32().default(0),
+    dir: t.int8().default(1),
+    pace: t.float32().default(0),
+    maxSpeed: t.float32().default(0),
+    length: t.float32().default(0),
+    width: t.float32().default(0),
+  },
+  "FloodTraffic",
+) {}
+
+export class FloodRoomState extends schema(
+  {
+    protocolVersion: t.string().default(PROTOCOL_VERSION),
+    code: t.string().default(""),
+    hostId: t.string().default(""),
+    missionId: t.uint8().default(1),
+    capacity: t.uint8().default(4),
+    isPublic: t.boolean().default(true),
+    truckVariant: t.uint8().default(0),
+    boatVariant: t.uint8().default(0),
+    phase: t.string().default("lobby"),
+    round: t.uint32().default(0),
+    simTime: t.float64().default(0),
+    serverTime: t.float64().default(0),
+    players: t.map(PlayerSchema),
+    vehicles: t.map(VehicleSchema),
+    items: t.map(CargoSchema),
+    crane: t.ref(CraneSchema).default(() => new CraneSchema()),
+    traffic: t.map(TrafficSchema),
+    revision: t.uint32().default(0),
+    hoverT: t.float32().default(0),
+    winchT: t.float32().default(0),
+    game: t.string().default(""),
+    coordination: t.string().default(""),
+  },
+  "FloodRoom",
+) {}

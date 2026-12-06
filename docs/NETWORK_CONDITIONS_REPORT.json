@@ -1,0 +1,130 @@
+{
+  "capturedAtUTC": "2026-12-05T22:28:33.094Z",
+  "protocolVersion": "1.2.0",
+  "scope": "Real local Colyseus HTTP matchmaking + four WebSocket clients through an ordered bidirectional delay/jitter relay. Original truck control, braking, shared mission facts, bounded client prediction and same-session reconnect.",
+  "conditions": [
+    {
+      "targetRttMs": 50,
+      "jitterPerDirectionMs": 6,
+      "measuredPingRttMs": [
+        58.14772500000004,
+        57.57962099999986
+      ],
+      "travelledMetres": 3.3414929647339022,
+      "maxStoppedClientDiscrepancyMetres": 0.005555464733902227,
+      "hostPresentation": {
+        "delayMs": 141.4991301140966,
+        "jitterMs": 16.309092220509207,
+        "intervalMs": 54.69819452076201,
+        "bufferedFrames": 5,
+        "unacknowledgedInputs": 2,
+        "replaySeconds": 0.06689287600000032,
+        "reconciliationErrorM": 0.000022155198621476302,
+        "stale": false
+      }
+    },
+    {
+      "targetRttMs": 100,
+      "jitterPerDirectionMs": 12,
+      "measuredPingRttMs": [
+        80.73237500000005,
+        104.60284699999966
+      ],
+      "travelledMetres": 3.124026715954301,
+      "maxStoppedClientDiscrepancyMetres": 0.013920559594453152,
+      "hostPresentation": {
+        "delayMs": 163.4331988149369,
+        "jitterMs": 18.397017646608738,
+        "intervalMs": 55.40403985824631,
+        "bufferedFrames": 4,
+        "unacknowledgedInputs": 4,
+        "replaySeconds": 0.09974600199999983,
+        "reconciliationErrorM": 0.00004840823396534688,
+        "stale": false
+      }
+    },
+    {
+      "targetRttMs": 150,
+      "jitterPerDirectionMs": 18,
+      "measuredPingRttMs": [
+        135.50175199999921,
+        137.55183099999977
+      ],
+      "travelledMetres": 3.1213355611193947,
+      "maxStoppedClientDiscrepancyMetres": 0.07446510508884785,
+      "hostPresentation": {
+        "delayMs": 186.20706563389666,
+        "jitterMs": 18.02615315060618,
+        "intervalMs": 56.10858455394335,
+        "bufferedFrames": 4,
+        "unacknowledgedInputs": 7,
+        "replaySeconds": 0.1979922029999998,
+        "reconciliationErrorM": 0.000041393126707589545,
+        "stale": false
+      }
+    },
+    {
+      "targetRttMs": 200,
+      "jitterPerDirectionMs": 24,
+      "measuredPingRttMs": [
+        229.5784220000005,
+        190.59512199999972
+      ],
+      "travelledMetres": 3.5787794257859105,
+      "maxStoppedClientDiscrepancyMetres": 0.03538564415600831,
+      "hostPresentation": {
+        "delayMs": 180.6743592567371,
+        "jitterMs": 15.4727325951076,
+        "intervalMs": 55.06690379699337,
+        "bufferedFrames": 4,
+        "unacknowledgedInputs": 7,
+        "replaySeconds": 0.23281691800000048,
+        "reconciliationErrorM": 0.000057854343140206765,
+        "stale": false
+      }
+    },
+    {
+      "targetRttMs": 300,
+      "jitterPerDirectionMs": 36,
+      "measuredPingRttMs": [
+        293.60378499999933,
+        324.36466500000097
+      ],
+      "travelledMetres": 3.577473212797031,
+      "maxStoppedClientDiscrepancyMetres": 0.07050045851553932,
+      "hostPresentation": {
+        "delayMs": 221.96409395402412,
+        "jitterMs": 19.748609567519402,
+        "intervalMs": 57.3601910988777,
+        "bufferedFrames": 4,
+        "unacknowledgedInputs": 11,
+        "replaySeconds": 0.299465877999999,
+        "reconciliationErrorM": 0.000070501557956959,
+        "stale": false
+      }
+    }
+  ],
+  "applicationLoss": {
+    "snapshots": 810,
+    "skippedSnapshots": 79,
+    "inputs": 1213,
+    "skippedInputs": 91,
+    "snapshotPolicy": "Every tenth complete snapshot withheld from presentation after SDK decoding.",
+    "inputPolicy": "Every thirteenth complete held input omitted before WebSocket send.",
+    "transportFramesDropped": 0
+  },
+  "reconnection": {
+    "targetRttMs": 150,
+    "jitterPerDirectionMs": 18,
+    "sameSession": true,
+    "players": 4,
+    "ownershipRestored": true,
+    "throttleOnRestore": 0
+  },
+  "limitations": [
+    "Loopback synthetic network conditions; not WAN, public-hosting or cross-region latency measurements.",
+    "Ordered reliable TCP/WebSocket transport was preserved; application frame omission does not reproduce TCP packet-loss head-of-line blocking.",
+    "No rendered browsers in this test; actual rescue/cargo mechanics and rendered multiplayer are covered separately.",
+    "Short runs, not multi-hour soak, congestion/capacity or mobile-network certification."
+  ]
+}

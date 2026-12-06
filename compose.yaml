@@ -1,0 +1,25 @@
+services:
+  multiplayer:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${PORT:-2567}:${PORT:-2567}"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: ${PORT:-2567}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?Set ALLOWED_ORIGINS in .env}
+      MAX_ROOMS: ${MAX_ROOMS:-100}
+      RECONNECT_SECONDS: ${RECONNECT_SECONDS:-30}
+      LOBBY_IDLE_MINUTES: ${LOBBY_IDLE_MINUTES:-30}
+      # Keep 0 for a directly published local port. Set 1 only when this port is
+      # private behind your own trusted TLS reverse proxy.
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3

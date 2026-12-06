@@ -1,0 +1,17 @@
+{
+  "test": "local trusted TLS reverse-proxy WSS smoke",
+  "completedAt": "2026-12-05T22:28:19.925Z",
+  "node": "v24.22.3",
+  "serverEntrypoint": "server-dist/index.mjs",
+  "serverMode": "production",
+  "protocol": "1.2.0",
+  "publicDeployment": false,
+  "certificate": "temporary localhost CA trusted through NODE_EXTRA_CA_CERTS; no TLS verification disabled",
+  "actualSecureWebSocketUpgrades": 3,
+  "clients": 2,
+  "drivingDistanceMetres": 1.48291015625,
+  "finalClientPositionDiscrepancyMetres": 0,
+  "reconnectionSameIdentity": true,
+  "healthCors": true,
+  "result": "PASS"
+}

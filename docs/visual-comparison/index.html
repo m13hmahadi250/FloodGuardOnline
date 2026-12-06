@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood Guard 1.1 — actual before and after</title>
+<style>
+  :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#102127;color:#ecede0}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:32px 22px 64px}header{max-width:850px;margin-bottom:32px}small{color:#efbd70;letter-spacing:.18em;font-weight:700}h1{font-size:clamp(30px,5vw,54px);margin:12px 0}h2{font-size:24px;margin:0 0 10px}p{line-height:1.65;color:#c7d7d6}a{color:#90d9d1}.note{padding:18px 20px;background:#1c343b;border-left:3px solid #e9b56b}.scene{margin:36px 0 52px}.compare{position:relative;width:100%;aspect-ratio:8/5;overflow:hidden;border-radius:12px;background:#081519;border:1px solid #39525a;--split:50%}.compare img{display:block;width:100%;height:100%;object-fit:cover}.after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}.divider{position:absolute;top:0;bottom:0;left:var(--split);border-left:2px solid #fff9;pointer-events:none}.label{position:absolute;top:14px;padding:8px 12px;background:#07191ce8;border:1px solid #ffffff35;border-radius:5px;font-size:13px;font-weight:700}.before-label{left:14px}.after-label{right:14px;background:#28534ce8}.slider{display:flex;align-items:center;gap:14px;margin:14px 0}.slider input{flex:1;accent-color:#e9b56b;min-width:100px}.links{display:flex;gap:20px;font-size:14px;flex-wrap:wrap}footer{border-top:1px solid #39525a;padding-top:24px;color:#aec1c1;font-size:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:600px){main{padding:24px 14px}.label{font-size:10px;top:8px;padding:5px 7px}.before-label{left:8px}.after-label{right:8px}.slider{font-size:12px}}
+</style>
+<main>
+<header><small>FLOOD GUARD · RELEASE 1.1</small><h1>The same game.<br>Visible, implemented changes.</h1><p>Drag a divider to compare actual browser screenshots of the retained co-op baseline with the upgraded game. All images come from the existing Three.js expedition; they are not concept art or generated mock-ups.</p></header>
+<p class="note">Captured at 1280 × 800, High quality, device scale 1, with adaptive resolution disabled and the same fixed camera for each pair. The HUD was hidden for model/world inspection. The separate runs have different render/loading times, so rain, waves and animation phase need not match pixel for pixel. These are visual evidence, not a frame-rate benchmark. The launch view uses the original single-player stage-selection debug fixture to expose the boat.</p>
+<div id="scenes"></div>
+<section class="scene"><h2>Four-browser rescue verification</h2><p>Actual screenshots from the passing four-rendered-client test. A server-only mission-2 landing fixture isolated supply delivery, original NPC boarding and shared victory; normal held controls performed those interactions. The small screenshot viewport is the 640 × 480 software-rendering test configuration, not a hardware performance demonstration.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px"><figure style="margin:0"><a href="shared-loaded-launch.png"><img src="shared-loaded-launch.png" alt="Four connected rescue crew with the original family aboard and cargo loaded" loading="lazy" style="width:100%;border-radius:10px"></a><figcaption>Shared launch, cargo and original NPC meshes.</figcaption></figure><figure style="margin:0"><a href="shared-rescue-victory.png"><img src="shared-rescue-victory.png" alt="Server-validated shared rescue victory" loading="lazy" style="width:100%;border-radius:10px"></a><figcaption>The same successful rescue result reached all four views.</figcaption></figure></div></section>
+<footer><p>Before: <code>coop-v1-baseline</code> / <code>f4acf95</code>. After: Flood Guard 1.1. Original mission layouts, assets and model roots were preserved. Added geometry, materials, animation, weather and rendering code are included in this ZIP.</p><p><a href="../../TEST_REPORT.md">Test report</a> · <a href="../../GRAPHICS_ARCHITECTURE.md">Graphics architecture</a> · <a href="../../PERFORMANCE_REPORT.md">Measured performance</a> · <a href="../../UPGRADE_STATUS.md">Scope and limitations</a> · <a href="capture-metadata.json">Capture metadata</a></p></footer>
+</main>
+<script>
+const scenes=[
+ ['truck-road','Rescue truck and road','Weathered paint, layered alloy wheels and tread, cab fittings, emergency lights, wipers and roadside detail. The original truck and cargo arrangement remain.'],
+ ['village-waterfront','Village waterfront','Original Bangladeshi homesteads and river layout with finer construction materials, damp surfaces, vegetation and atmospheric response.'],
+ ['ferry-crane','Ferry landing and crane','The same working dock, ferry and cargo crane with mechanical and environmental detail. Existing lifting and support geometry remains functional.'],
+ ['rescue-launch','Rescue launch','The original launch with safety gear, rails, rescue markings, fenders, controls and improved surface/water response.'],
+ ['helicopter-storm','Rescue helicopter','The original aircraft with a glazed furnished cabin, rotor/mechanical fittings, rescue markings and updated materials in the mission weather.'],
+];
+for(const [id,title,description] of scenes){
+ const section=document.createElement('section');section.className='scene';
+ const h=document.createElement('h2');h.textContent=title;
+ const p=document.createElement('p');p.textContent=description;
+ const compare=document.createElement('div');compare.className='compare';
+ const before=new Image();before.src=`before-${id}.png`;before.alt=`Before upgrade: ${title}`;before.loading='lazy';
+ const after=new Image();after.src=`after-${id}.png`;after.alt=`Implemented upgrade: ${title}`;after.loading='lazy';after.className='after';
+ const line=document.createElement('span');line.className='divider';
+ const a=document.createElement('span');a.className='label before-label';a.textContent='BEFORE · CO-OP 1.0';
+ const b=document.createElement('span');b.className='label after-label';b.textContent='AFTER · 1.1';
+ compare.append(before,after,line,a,b);
+ const label=document.createElement('label');label.className='slider';label.append('More upgrade');
+ const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.value='50';slider.setAttribute('aria-label',`${title}: before and after divider`);slider.oninput=()=>compare.style.setProperty('--split',slider.value+'%');
+ label.append(slider,'More baseline');
+ const links=document.createElement('div');links.className='links';
+ for(const phase of ['before','after']){const link=document.createElement('a');link.href=`${phase}-${id}.png`;link.textContent=`Open full ${phase} image`;links.append(link);}
+ section.append(h,p,compare,label,links);document.querySelector('#scenes').append(section);
+}
+</script>
+</html>

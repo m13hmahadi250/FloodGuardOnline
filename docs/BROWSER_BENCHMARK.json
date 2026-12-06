@@ -1,0 +1,14 @@
+{
+  "browser": "158.0.8127.0",
+  "viewport": "640x480",
+  "quality": "Custom, 0.75 pixel ratio, shadows/reflections off",
+  "renderedContexts": 4,
+  "connectedCrew": 4,
+  "frames": 3,
+  "seconds": 2.6246999999999097,
+  "fps": 1.1429877700309,
+  "medianFrameMs": 883.1999999999971,
+  "p95FrameMs": 916.7000000000044,
+  "environment": "One host, four independent browser contexts, ANGLE/SwiftShader software WebGL. This is not a consumer GPU benchmark.",
+  "measurement": "Short diagnostic of requestAnimationFrame intervals on one client while four worlds render. Only three frames sampled; no stable frame-rate or capacity inference."
+}
